@@ -1,0 +1,145 @@
+import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import { once } from "node:events";
+import { readFile, readdir, lstat } from "node:fs/promises";
+import { createServer } from "node:net";
+import { join, resolve } from "node:path";
+import process from "node:process";
+import { setTimeout } from "node:timers/promises";
+
+const { AbortSignal, fetch, URL, console } = globalThis;
+const base = (process.argv[2] ?? "/").replace(/\/*$/, "/");
+assert.match(
+  base,
+  /^\/(?!\/)[^?#\\]*$/u,
+  "Use um caminho base como / ou /projeto/.",
+);
+
+const output = resolve("dist");
+const privateNames = new Set([".git", ".github", ".private", "node_modules"]);
+const sourceDirectories = new Set(["docs", "Logo", "Referências"]);
+for (const entry of await readdir(output, {
+  recursive: true,
+  withFileTypes: true,
+})) {
+  const name = entry.name.toLowerCase();
+  const isSourceDirectory =
+    entry.parentPath === output && sourceDirectories.has(entry.name);
+  assert(
+    !isSourceDirectory &&
+      !privateNames.has(name) &&
+      !/^\.env(?:\.|$)/u.test(name),
+    `Arquivo ou diretório privado em dist/: ${entry.name}`,
+  );
+  assert(!entry.isSymbolicLink(), `Link simbólico em dist/: ${entry.name}`);
+  if (entry.isFile()) {
+    const { nlink } = await lstat(join(entry.parentPath, entry.name));
+    assert.equal(nlink, 1, `Link físico em dist/: ${entry.name}`);
+  }
+}
+
+const index = await readFile(join(output, "index.html"), "utf8");
+const notFound = await readFile(join(output, "404.html"), "utf8");
+const astroDir = resolve("node_modules/astro");
+const { bin } = JSON.parse(
+  await readFile(join(astroDir, "package.json"), "utf8"),
+);
+const astro = join(astroDir, typeof bin === "string" ? bin : bin.astro);
+
+const socket = createServer().listen(0, "127.0.0.1");
+await once(socket, "listening");
+const { port } = socket.address();
+await new Promise((done) => socket.close(done));
+
+const origin = `http://127.0.0.1:${port}`;
+const home = new URL(base, origin);
+const missing = new URL("rota-nao-existente-para-verificacao/", home);
+const preview = spawn(
+  process.execPath,
+  [
+    astro,
+    "preview",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    String(port),
+    "--base",
+    base,
+  ],
+  { stdio: ["ignore", "pipe", "pipe"] },
+);
+const closed = once(preview, "close");
+let log = "";
+for (const stream of [preview.stdout, preview.stderr]) {
+  stream.on("data", (chunk) => {
+    log += chunk;
+  });
+}
+
+function request(url) {
+  return fetch(url, { redirect: "manual", signal: AbortSignal.timeout(1500) });
+}
+
+async function waitForPreview(url) {
+  let lastError;
+  for (let attempt = 0; attempt < 60 && preview.exitCode === null; attempt++) {
+    try {
+      return await request(url);
+    } catch (error) {
+      lastError = error;
+      await setTimeout(100);
+    }
+  }
+  throw new Error("A prévia do Astro não respondeu.", { cause: lastError });
+}
+
+async function checkCss(html, page) {
+  const stylesheets = [
+    ...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/gu),
+  ];
+  assert(
+    stylesheets.length > 0 || /<style[^>]*>[^<]+<\/style>/u.test(html),
+    "CSS ausente.",
+  );
+  for (const [, href] of stylesheets) {
+    const url = new URL(href, page);
+    assert(
+      url.origin === origin && url.pathname.startsWith(base),
+      `CSS fora da base: ${href}`,
+    );
+    const response = await request(url);
+    assert.equal(response.status, 200, href);
+    assert.match(response.headers.get("content-type") ?? "", /^text\/css/u);
+    await response.arrayBuffer();
+  }
+}
+
+try {
+  const homeResponse = await waitForPreview(home);
+  assert.equal(homeResponse.status, 200);
+  assert.equal(await homeResponse.text(), index);
+
+  const missingResponse = await request(missing);
+  assert.equal(missingResponse.status, 404);
+  assert.equal(await missingResponse.text(), notFound);
+
+  const [, href] = notFound.match(/<a href="([^"]+)"/u) ?? [];
+  assert(href, "Link de retorno ausente na página 404.");
+  assert.equal(
+    new URL(href, missing).href,
+    home.href,
+    "Link de retorno incorreto.",
+  );
+
+  await checkCss(index, home);
+  await checkCss(notFound, missing);
+  console.log(
+    `Prévia validada em ${base}: HTTP 200, página 404, link de retorno e CSS.`,
+  );
+} catch (error) {
+  console.error(log);
+  throw error;
+} finally {
+  if (preview.exitCode === null) preview.kill();
+  await closed;
+}

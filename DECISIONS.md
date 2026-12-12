@@ -20,3 +20,6 @@
 | D014 | Aprovado no escopo | Executar 1.1, build local | O proprietário autorizou a base técnica local. A etapa 1.2 depende de autorização expressa. |
 | D015 | Adotado em 1.1 | Node 24.22.3, npm 11.19.1, Astro 7.5.1 e TypeScript 6.0.3 | Usar o npm que acompanha a distribuição oficial do Node escolhido. Fixar as dependências diretas, versionar o lockfile e passar o caminho base pelo CLI do Astro. |
 | D016 | Adotado em 1.1 | Ajuste temporário de `css-select` e `css-what` limitado ao SVGO 4.1.0 | Revisar ao atualizar Astro ou SVGO. Retirar o ajuste quando a cadeia padrão incluir a correção e passar na auditoria e na otimização de SVG. [Correções do css-what](https://github.com/fb55/css-what/releases/tag/v8.1.0). |
+| D017 | Aprovado no escopo | Iniciar 1.2, CI e hospedagem | Preparar e validar os workflows. A publicação do site tem autorização própria. |
+| D018 | Adotado em 1.2 | CI em `main`, publicação manual e ações fixadas por SHA completo | A CI usa permissão de leitura, valida a saída nos dois caminhos base e é obrigatória antes do build de publicação. Só o job de publicação tem permissão para gravar no Pages. |
+| D019 | Pendente | Criar o repositório GitHub | O proprietário informou que o repositório ainda não existe. O nome `dona-cristina` foi proposto. Confirmar conta, visibilidade e autenticação antes do primeiro push. |

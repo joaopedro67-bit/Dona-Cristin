@@ -20,6 +20,7 @@ npm run format:check
 npm run lint
 npm run check
 npm run build
+npm run check:preview
 npm run preview
 ```
 
@@ -29,10 +30,15 @@ O build grava o site em `dist/`. Abra a raiz exibida pelo servidor e acesse tamb
 
 ```sh
 npm run build -- --base /validacao-local/
+npm run check:preview -- /validacao-local/
 npm run preview -- --base /validacao-local/
 ```
 
 Abra `/validacao-local/` na origem local exibida. O novo build substitui o conteúdo de `dist/`. O prefixo de teste é local. O prefixo de produção depende do repositório GitHub real.
+
+## Integração contínua
+
+O [workflow de CI](.github/workflows/ci.yml) repete as verificações em GitHub Actions. O [guia de hospedagem](docs/DEPLOYMENT.md) descreve como confirmar o primeiro CI remoto e preparar a publicação manual.
 
 ## Organização
 

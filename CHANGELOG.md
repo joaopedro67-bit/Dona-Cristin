@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 1.2 — Preparação de CI e hospedagem — 11/12/2026
+
+- Workflow de CI em push e pull request para `main`, com build na raiz e em subdiretório.
+- Workflow manual de GitHub Pages que lê o destino real, reutiliza a CI e envia somente `dist/`.
+- Verificador de prévia e artefato executado localmente, com validação da sintaxe dos workflows. Criação do remoto e execução no GitHub pendentes.
+
 ## 1.1 — Build local — 11/12/2026
 
 - Base Astro estática com TypeScript, página técnica, 404 e suporte à base via CLI.

@@ -17,13 +17,18 @@ Confirmar o destino real e a visibilidade antes de configurar publicação. O Gi
 - **1.2:** configurar CI quando houver destino real, validar o artefato e deixar o deploy pronto para acionamento autorizado. Verificar o caminho público e o HTTPS após uma publicação autorizada.
 - **4.2:** propor a primeira publicação editorial depois da revisão de design, conteúdo, direitos, privacidade e finalidade do serviço. Se o lançamento exigir uma operação comercial incompatível com o Pages, reavaliar a hospedagem antes de publicar.
 
-## Workflow proposto
+## Workflows da etapa 1.2
 
-1. Configurar build reproduzível em GitHub Actions com a versão de Node escolhida, lockfile e verificações de formatação, lint, tipos e conteúdo.
-2. Rodar prévia do resultado com o caminho base real. Verificar links internos, fragmentos, imagens, CSS, fontes, URLs canônicas e sitemap.
-3. Gerar e validar o `404.html` na raiz do artefato. Verificar o status HTTP 404 e os links de recuperação no subdiretório.
-4. Configurar jobs de build e deploy separados, com permissões mínimas. O job de deploy usa o ambiente `github-pages`, `pages: write` e `id-token: write`. Ativar publicação só com autorização. Enviar apenas a saída do build.
-5. Validar HTTPS, ausência de conteúdo misto, visualização móvel e endereço final. Registrar o commit e a execução. Em caso de regressão, reverter o commit ou republicar artefato aprovado e repetir a validação.
+- [CI](../.github/workflows/ci.yml) roda em push para `main`, pull requests para `main` e acionamento manual. Instala as dependências pelo lockfile e verifica formatação, lint, tipos, build e prévia nas bases `/` e `/validacao-local/`.
+- [Publicação](../.github/workflows/pages.yml) tem acionamento manual em `main`. Reutiliza a CI e consulta o GitHub Pages para obter a origem e o caminho base reais. Usa esses valores no build, valida a prévia e envia somente `dist/`. O job de publicação usa o ambiente `github-pages`, com `pages: write` e `id-token: write`.
+- O [verificador da prévia](../scripts/check-preview.mjs) confere os arquivos da página técnica e da 404, a resposta HTTP, o link de retorno, a folha de estilos inicial e a ausência de links físicos e simbólicos no artefato. Estender a cobertura a rotas, imagens, fontes, canônicas e sitemap quando entrarem no build.
+
+## Operação no GitHub
+
+1. Confirmar a conta ou organização, o nome e a visibilidade do repositório. Verificar se `main` é a branch padrão e se Actions está habilitado. Após o primeiro push autorizado, conferir a execução da CI no commit enviado.
+2. Em **Settings → Pages → Build and deployment**, selecionar **GitHub Actions** como origem para permitir o workflow personalizado. Confirmar que o modelo de uso atende aos termos. A CI funciona independentemente dessa seleção.
+3. Com autorização de publicação, executar **Publicar no GitHub Pages** a partir de `main`. O workflow usa o caminho retornado pelo GitHub. A URL final aparece na execução de deploy.
+4. Depois do deploy autorizado, verificar HTTPS, a página inicial, uma URL inexistente com HTTP 404 e o link de retorno no domínio final. Registrar o commit e a execução. Em caso de regressão, preparar uma reversão e repetir a validação antes de publicar a correção.
 
 [Workflows do GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages). [HTTPS](https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https). [404 personalizada](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-custom-404-page-for-your-github-pages-site).
 

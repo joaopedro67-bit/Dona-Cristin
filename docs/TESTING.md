@@ -17,3 +17,9 @@ Após a implementação, execute a verificação pertinente antes de concluir ca
 - Build e prévia HTTP local em raiz e sob `/validacao-local/`. Verificações de status 200, resposta 404 com página personalizada, link de retorno, CSS e ausência de JavaScript nas páginas do build.
 - Otimização de um SVG simples com regra de classe após o ajuste transitivo descrito em [DECISIONS.md](../DECISIONS.md).
 - Comportamento no GitHub Pages, HTTPS e auditoria visual em dispositivos ficam para as etapas com ambiente remoto ou interface de produto.
+
+## Cobertura local da etapa 1.2
+
+- Sintaxe e expressões de ambos os workflows validadas com actionlint. Instalação limpa, formatação, lint e tipos executados localmente com os mesmos comandos da CI.
+- `npm run check:preview` verificou os builds em raiz, em `/validacao-local/` e com parâmetros de origem e base de teste. O verificador rejeitou o link de retorno quando executado com base diferente da compilada.
+- A execução no runner do GitHub e o HTTPS no endereço público dependem da criação e configuração do repositório e de publicação autorizada, respectivamente.
