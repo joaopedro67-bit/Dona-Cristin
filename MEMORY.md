@@ -1,0 +1,16 @@
+# Memória do projeto
+
+## Diretrizes aprovadas pelo proprietário
+
+- Criar uma plataforma brasileira de receitas e gastronomia com identidade, código, imagens e conteúdo próprios ou devidamente licenciados.
+- Manter continuidade e histórico no repositório. Trabalhar uma etapa por vez mediante autorização expressa.
+- Adotar GitHub para versionamento e planejar GitHub Pages gratuito em `github.io` para o início, sujeito às regras de uso do serviço.
+- Priorizar custo inicial zero, desempenho, SEO, acessibilidade, leitura no celular, manutenção simples e portabilidade.
+- Evitar backend complexo, banco remoto, autenticação e APIs pagas no início. Exigir autorização para serviços pagos.
+- Preservar o logotipo original fornecido. Submeter a identidade visual definitiva à aprovação do proprietário.
+- Trabalhar com conteúdo original e revisão humana. Tempos, avaliações, dados nutricionais, alergênicos e alegações editoriais exigem comprovação para publicação.
+- Tratar a memória como potencialmente pública. Guardar segredos, dados pessoais sensíveis e documentos privados em locais apropriados fora do repositório.
+
+## Convenção de estado
+
+**Aprovado** significa autorizado pelo proprietário. **Proposta** indica algo recomendado para avaliação. **Hipótese** indica algo a testar. **Pendente** indica ausência de evidência, definição ou autorização. **Verificado** descreve uma observação com evidência e escopo. Convenções operacionais adotadas para executar a documentação constam separadamente em [DECISIONS.md](DECISIONS.md).

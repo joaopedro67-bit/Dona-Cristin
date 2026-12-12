@@ -1,0 +1,23 @@
+# Segredos e arquivos locais
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.private/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Artefatos do futuro build local
+node_modules/
+dist/
+.astro/
+coverage/
+
+# Originais de marca preservados para revisão antes de versionar
+/Logo/*
+!/Logo/README.md
