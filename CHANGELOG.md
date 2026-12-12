@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 2.1 — Exploração de marca — 11/12/2026
+
+- Análise do logotipo original e comparação das direções Caderno da Cristina, Mesa brasileira e Cozinha cotidiana.
+- Medição de contraste dos pares propostos e provas de aplicação em telas de 320, 375 e 1024 px.
+- Recomendação de direção e registro das definições que aguardam aprovação.
+
 ## 1.2 — Preparação de CI e hospedagem — 11/12/2026
 
 - Workflow de CI em push e pull request para `main`, com build na raiz e em subdiretório.

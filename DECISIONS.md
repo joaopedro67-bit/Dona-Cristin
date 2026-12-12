@@ -24,3 +24,5 @@
 | D018 | Adotado em 1.2 | CI em `main`, publicação manual e ações fixadas por SHA completo | A CI usa permissão de leitura, valida a saída nos dois caminhos base e é obrigatória antes do build de publicação. Só o job de publicação tem permissão para gravar no Pages. |
 | D019 | Encerrado por D020 | Definir o repositório de destino | O proprietário criou o repositório e confirmou a visibilidade privada. |
 | D020 | Aprovado | Manter `joaopedro67-bit/Dona-Cristina` privado e enviar `main` após autenticação | O proprietário criou o repositório e confirmou o destino. Esta decisão resolve D019. O deploy e a próxima etapa continuam sujeitos a autorização expressa. |
+| D021 | Aprovado no escopo | Executar 2.1, exploração de marca | Comparar propostas usando a logo original. Definição e implementação do sistema visual pertencem à 2.2 após escolha e autorização expressa. |
+| D022 | Proposta | Adotar Caderno da Cristina como direção visual | Creme, vinho e tipografia editorial dialogam com a marca existente. O proprietário pode escolher ou solicitar ajustes nas três direções testadas. Consulte [design system](docs/DESIGN-SYSTEM.md). |
