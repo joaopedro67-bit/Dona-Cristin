@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## Busca inicial e ampliação do catálogo — 12/12/2026
+
+- Lupa no cabeçalho e busca estática por título, ingrediente, descrição e tipo de prato.
+- Seis fichas adicionais, com imagens ilustrativas e estimativas com fontes.
+- Verificação da configuração atual do GitHub Pages e registro das alternativas de publicação e comentários.
+
 ## 4.2 — Páginas de receita e lote piloto — 12/12/2026
 
 - Seis rascunhos próprios, dois por tipo de prato, com prévia editorial e rota de ficha individual.

@@ -21,3 +21,5 @@ Fichas indexáveis com fotografia principal recebem JSON-LD `Recipe` com os ingr
 ## Sitemap
 
 O [endpoint estático](../src/pages/[sitemap].xml.ts) gera `sitemap.xml` sob o caminho base quando o build recebe `--site` e o catálogo tem ao menos uma ficha publicada. O mapa inclui a home e as fichas indexáveis com URLs absolutas. Em cada ficha, `lastmod` usa a data de atualização ou, na ausência dela, a data de publicação. O verificador local compara o XML às canônicas das páginas indexáveis. A propriedade do Search Console depende da origem definitiva e do deploy autorizado. [Sitemaps no Google](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap).
+
+A página de busca usa `noindex` em todas as consultas. O índice da busca pública deriva somente das fichas publicadas e indexáveis. A busca editorial de desenvolvimento fica fora do build.

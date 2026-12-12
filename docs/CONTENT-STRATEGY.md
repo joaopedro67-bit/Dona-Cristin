@@ -28,3 +28,13 @@ As seis fichas foram redigidas para a prévia editorial. As quantidades são pro
 | [Bolo de fubá](../src/content/receitas/bolo-de-fuba.yaml) | Sobremesa | Tamanho da forma, ponto de forno, textura depois de morno e total de fatias |
 
 Para cada teste, anote a data, o equipamento usado, os ajustes de ingredientes, o tempo de preparo, o tempo de cozimento, a espera, o tempo total e o rendimento observado. Registre a dificuldade conforme o preparo executado. Fotografe o prato final e guarde o original e a autorização de uso. Nomeie a versão apta à publicação em `src/assets/receitas/` e registre na ficha as dimensões, o texto alternativo, o crédito e a referência da autorização.
+
+## Ampliação solicitada do catálogo
+
+Foram preparadas outras seis fichas em rascunho, duas por grupo. A expansão usa a mesma consulta local, o mesmo esquema e o mesmo roteiro editorial do lote piloto.
+
+| Grupo | Novas fichas |
+| --- | --- |
+| Pratos principais | [Cuscuz de milho com ovo mexido](../src/content/receitas/cuscuz-com-ovo.yaml) e [feijão-fradinho com vinagrete](../src/content/receitas/feijao-fradinho-com-vinagrete.yaml) |
+| Acompanhamentos | [Couve refogada com alho](../src/content/receitas/couve-refogada.yaml) e [mandioca cozida na manteiga](../src/content/receitas/mandioca-na-manteiga.yaml) |
+| Sobremesas | [Arroz-doce com canela](../src/content/receitas/arroz-doce.yaml) e [cocada de colher](../src/content/receitas/cocada-de-colher.yaml) |

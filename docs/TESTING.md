@@ -63,3 +63,9 @@ Após a implementação, execute a verificação pertinente antes de concluir ca
 - Fichas sintéticas foram usadas para validar o XML, as canônicas e `lastmod` na raiz e em subdiretório. O sitemap omitiu prévias, fichas aprovadas e fichas marcadas com `noindex`. Com a origem ausente ou com o catálogo só em rascunho, o endereço respondeu 404.
 - Prettier, ESLint, Astro Check e cinco testes de esquema passaram. Os dados pesquisados e as ilustrações são recursos da prévia e aguardam validação culinária do lote.
 - Na revisão do texto, o catálogo local e as seis fichas responderam com HTTP 200. A checagem confirmou a retirada dos avisos de teste, a presença dos atalhos, as fontes das estimativas e as legendas das imagens.
+
+## Cobertura local da busca e da ampliação
+
+- No Chrome, os doze cartões carregaram suas imagens em 320, 375 e 1280 px, na raiz e sob `/validacao-local/`. Foram verificados a abertura da lupa por teclado, a consulta sem acentos, a ausência de resultados, a restauração da consulta após recarregar e a lista em HTML com JavaScript desativado.
+- Um build isolado com fichas sintéticas confirmou a busca pública nos dois caminhos base. A página listou somente a ficha publicada e indexável. A rota de busca editorial respondeu 404 e nenhuma ilustração de rascunho entrou no artefato.
+- Prettier, ESLint, Astro Check e sete testes automatizados passaram, incluindo correspondência por ingrediente e prioridade para títulos.

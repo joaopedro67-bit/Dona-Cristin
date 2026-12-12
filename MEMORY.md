@@ -24,6 +24,7 @@
 - A prévia editorial de desenvolvimento usa `/previa-receitas/`. As rotas em `/receitas/<slug>/` e os cartões da home usam a mesma consulta de fichas publicadas. O SEO usa a origem configurada no build e as prévias ficam fora do artefato público.
 - A aplicação da logo oficial no cabeçalho foi autorizada. A cópia usada na interface fica em [src/assets/](src/assets/), com o original preservado em [Logo/](Logo/README.md).
 - Tempos estimados e imagens ilustrativas das fichas piloto são dados de prévia. A ficha publicada usa os campos verificados de preparo e fotografias do prato.
+- A lupa do cabeçalho abre a busca em português. A rota editorial `/previa-busca/` consulta as fichas em revisão e a rota pública `/busca/` consulta apenas fichas publicadas e indexáveis.
 
 ## Convenção de estado
 

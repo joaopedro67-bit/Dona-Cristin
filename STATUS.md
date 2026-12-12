@@ -13,15 +13,17 @@ Atualização de 12/12/2026.
 | Etapa 3.1 | Concluída. Mapa de navegação, taxonomia e fluxos registrados. Foram verificados 24 percursos de navegação em protótipo |
 | Etapa 3.2 | Concluída. Página inicial responsiva, navegação por teclado e prévia local dos três grupos |
 | Etapa 4.1 | Concluída. Coleção YAML, esquema, consulta de fichas publicadas e fluxo editorial |
-| Etapa 4.2 | Páginas individuais e sitemap validados localmente. O proprietário conferiu a experiência e pediu a retirada dos avisos de teste das seis fichas. O aceite editorial aguarda registros de preparo e fotos do prato |
+| Etapa 4.2 | Páginas individuais e sitemap validados localmente. Doze fichas ilustradas disponíveis no desenvolvimento. O aceite editorial aguarda registros de preparo e fotos do prato |
+| Busca da etapa 5.1 | Lupa e busca estática por nome, ingrediente e grupo, com teste local e de build. A validação do catálogo publicado depende da etapa 4.2 |
+| Comentários | Solicitados pelo proprietário. Aguardam a escolha entre GitHub Discussions e formulário moderado |
 | Verificações locais | Instalação pelo lockfile, Prettier, ESLint, Astro Check e actionlint aprovados. Builds e prévias passaram na raiz e em subdiretório. O Gitleaks não reportou credenciais na revisão pré-push |
 | Dependências | Auditoria final do npm com zero vulnerabilidades reportadas. O ajuste temporário de dependências do SVGO está registrado em D016 |
 | Git | `main` acompanha `origin/main`. O trabalho das etapas 2.1 a 4.2 permanece nos commits locais |
-| GitHub | Na última verificação, o repositório estava privado e a [CI do commit `6af6d33`](https://github.com/joaopedro67-bit/Dona-Cristina/actions/runs/48914011194) passou |
+| GitHub | Repositório privado confirmado via API. Pages inativo e consulta de configuração bloqueada com HTTP 403 pela permissão do token. Última [CI remota verificada](https://github.com/joaopedro67-bit/Dona-Cristina/actions/runs/48914011194) no commit `6af6d33` |
 | Marca | Logo oficial no cabeçalho, com variantes WebP e PNG original intacto. Consulte os [componentes e estilos](docs/DESIGN-SYSTEM.md) |
 | Referências | Sete fichas com fontes. Acesso parcial a Receiteria e Receitas Globo, detalhado nos registros respectivos |
-| Aplicação e publicação | Home e 404 no build atual. As seis fichas piloto estão em `/previa-receitas/` no desenvolvimento. O lançamento depende da revisão do lote, do destino confirmado e de autorização expressa |
+| Aplicação e publicação | Home, busca e 404 no build atual. O catálogo de desenvolvimento tem doze fichas em `/previa-receitas/`. A publicação depende da revisão do lote e da definição do destino |
 
 ## Próxima etapa
 
-Retomar a revisão das seis fichas da etapa 4.2 com as medidas, os tempos, o rendimento observado e as fotos. Com o lote revisado, validar a saída de produção no destino definido e propor o lançamento. A etapa 5.1 exige conclusão da etapa 4.2 e autorização expressa. Consulte o [fluxo editorial](docs/CONTENT-STRATEGY.md) e o [roadmap](ROADMAP.md).
+Definir o destino GitHub Pages e o funcionamento dos comentários, mantendo o código privado. Retomar a revisão das fichas com medidas, tempos, rendimentos e fotos. Validar a saída com as versões finais antes do lançamento. Consulte o [fluxo editorial](docs/CONTENT-STRATEGY.md) e o [plano de publicação](docs/DEPLOYMENT.md).

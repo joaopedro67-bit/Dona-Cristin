@@ -72,6 +72,60 @@ O ImageGen integrado gerou uma imagem para cada preparo em 12/12/2026. As versõ
 </details>
 
 
+## Ilustrações das seis receitas adicionais
+
+As seis imagens foram geradas com o ImageGen integrado em 12/12/2026 e otimizadas em WebP para cartões e fichas locais.
+
+- [cuscuz com ovo](../src/previews/assets/receitas/cuscuz-com-ovo-ilustracao.webp)
+- [feijao fradinho com vinagrete](../src/previews/assets/receitas/feijao-fradinho-com-vinagrete-ilustracao.webp)
+- [couve refogada](../src/previews/assets/receitas/couve-refogada-ilustracao.webp)
+- [mandioca na manteiga](../src/previews/assets/receitas/mandioca-na-manteiga-ilustracao.webp)
+- [arroz doce](../src/previews/assets/receitas/arroz-doce-ilustracao.webp)
+- [cocada de colher](../src/previews/assets/receitas/cocada-de-colher-ilustracao.webp)
+
+<details>
+<summary>cuscuz com ovo</summary>
+
+> Use case: photorealistic-natural. Original editorial photograph for a Brazilian home cooking blog. Brazilian steamed yellow flaked-corn cuscuz in a short molded round, broken open to show a soft crumb, beside moist scrambled eggs. No other food or garnishes. Horizontal 4:3 frame, three-quarter overhead view, plate centered with comfortable margins, warm wood or neutral linen surface, softly diffused natural window light, realistic texture and cream and terracotta tones. No text, logos, illustrations, people, hands, borders or watermarks.
+
+</details>
+
+<details>
+<summary>feijao fradinho com vinagrete</summary>
+
+> Use case: photorealistic-natural. Original editorial photograph for a Brazilian home cooking blog. A room-temperature salad of cream-colored black-eyed peas, finely diced red tomato, red onion and chopped parsley, tossed together with a subtle dressing, in a shallow ivory bowl. Horizontal 4:3 frame, three-quarter overhead view, plate centered with comfortable margins, warm wood or neutral linen surface, softly diffused natural window light, realistic texture and cream and terracotta tones. No text, logos, illustrations, people, hands, borders or watermarks.
+
+</details>
+
+<details>
+<summary>couve refogada</summary>
+
+> Use case: photorealistic-natural. Original editorial photograph for a Brazilian home cooking blog. Thin bright green ribbons of Brazilian collard greens lightly sautéed with a few small golden pieces of garlic, loosely heaped as a side dish on a small cream ceramic plate. Horizontal 4:3 frame, three-quarter overhead view, plate centered with comfortable margins, warm wood or neutral linen surface, softly diffused natural window light, realistic texture and cream and terracotta tones. No text, logos, illustrations, people, hands, borders or watermarks.
+
+</details>
+
+<details>
+<summary>mandioca na manteiga</summary>
+
+> Use case: photorealistic-natural. Original editorial photograph for a Brazilian home cooking blog. Chunky peeled ivory Brazilian cassava (yuca) roots cooked until tender and lightly glazed with butter. The pieces retain their shape and have a few rustic split edges. No fried crust or garnish. Horizontal 4:3 frame, three-quarter overhead view, plate centered with comfortable margins, warm wood or neutral linen surface, softly diffused natural window light, realistic texture and cream and terracotta tones. No text, logos, illustrations, people, hands, borders or watermarks.
+
+</details>
+
+<details>
+<summary>arroz doce</summary>
+
+> Use case: photorealistic-natural. Original editorial photograph for a Brazilian home cooking blog. A small ivory bowl of softly creamy Brazilian sweet rice pudding, distinct short rice grains in a pale cream base, a delicate dusting of ground cinnamon on the surface. Horizontal 4:3 frame, three-quarter overhead view, plate centered with comfortable margins, warm wood or neutral linen surface, softly diffused natural window light, realistic texture and cream and terracotta tones. No text, logos, illustrations, people, hands, borders or watermarks.
+
+</details>
+
+<details>
+<summary>cocada de colher</summary>
+
+> Use case: photorealistic-natural. Original editorial photograph for a Brazilian home cooking blog. A small cream dessert bowl of Brazilian spoonable coconut sweet, creamy and pale ivory with fine coconut strands visible. A small spoon rests beside the bowl, no caramel or toppings. Horizontal 4:3 frame, three-quarter overhead view, plate centered with comfortable margins, warm wood or neutral linen surface, softly diffused natural window light, realistic texture and cream and terracotta tones. No text, logos, illustrations, people, hands, borders or watermarks.
+
+</details>
+
+
 ## Marca
 
 O proprietário solicitou a aplicação da logo oficial no cabeçalho em 12/12/2026. A [cópia usada pelo Astro](../src/assets/logo-dona-cristina.png) tem os mesmos bytes do PNG original em [Logo/](../Logo/README.md). O Astro gera variantes menores em WebP para a exibição.

@@ -1,0 +1,49 @@
+id: dc-009
+slug: couve-refogada-com-alho
+title: Couve refogada com alho
+description: Couve cortada em tiras finas e passada rapidamente na frigideira com alho.
+categoryId: acompanhamentos
+authorId: dona-cristina
+ingredients:
+  - id: couve
+    name: couve-manteiga
+    quantity: { kind: exata, value: 200, unit: g }
+  - id: alho
+    name: dente de alho
+    quantity: { kind: exata, value: 2, unit: unidade }
+    note: cortado em lâminas
+  - id: azeite
+    name: azeite
+    quantity: { kind: exata, value: 1, unit: colher-de-sopa }
+  - id: sal
+    name: sal
+    quantity: { kind: texto, text: a gosto }
+steps:
+  - instruction: Lave e seque as folhas. Retire os talos grossos, empilhe as folhas, enrole e fatie bem fino.
+    ingredientIds: [couve]
+  - instruction: Aqueça o azeite em uma frigideira larga e mexa o alho até perfumar, sem deixar escurecer.
+    ingredientIds: [azeite, alho]
+  - instruction: Junte a couve e mexa até as tiras perderem volume e ficarem verde-vivas. Tempere com sal e transfira para a travessa.
+    ingredientIds: [couve, sal]
+estimate:
+  prepMinutes: [6, 10]
+  cookMinutes: [2, 4]
+  totalMinutes: [8, 14]
+  yield: 3 porções de acompanhamento
+  sources:
+    - title: Panelinha — preparo da couve refogada
+      url: https://panelinha.com.br/blog/pitadas/post/couve-a-verdura-nota-10
+photos:
+  - id: ilustracao
+    src: src/previews/assets/receitas/couve-refogada-ilustracao.webp
+    width: 1080
+    height: 810
+    alt: Tiras finas de couve refogada com lâminas de alho em um prato claro
+    credit: Dona Cristina
+    license:
+      name: Ilustração gerada para a prévia do Dona Cristina
+      reference: docs/CONTENT-LICENSING.md
+    role: principal
+    illustrative: true
+review:
+  status: rascunho

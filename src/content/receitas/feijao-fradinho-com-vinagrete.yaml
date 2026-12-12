@@ -1,0 +1,62 @@
+id: dc-008
+slug: feijao-fradinho-com-vinagrete
+title: Feijão-fradinho com vinagrete
+description: Salada de feijão-fradinho com tomate, cebola-roxa, salsinha e vinagre.
+categoryId: pratos-principais
+authorId: dona-cristina
+ingredients:
+  - id: feijao
+    name: feijão-fradinho seco
+    quantity: { kind: exata, value: 1, unit: xicara }
+  - id: agua
+    name: água
+    quantity: { kind: exata, value: 1, unit: l }
+  - id: tomate
+    name: tomate firme
+    quantity: { kind: exata, value: 2, unit: unidade }
+    note: cortado em cubos pequenos
+  - id: cebola
+    name: cebola-roxa
+    quantity: { kind: exata, value: "1/2", unit: unidade }
+    note: picada
+  - id: vinagre
+    name: vinagre de vinho branco
+    quantity: { kind: exata, value: 2, unit: colher-de-sopa }
+  - id: azeite
+    name: azeite
+    quantity: { kind: exata, value: 2, unit: colher-de-sopa }
+  - id: salsinha
+    name: salsinha picada
+    quantity: { kind: texto, text: a gosto }
+  - id: sal
+    name: sal
+    quantity: { kind: texto, text: a gosto }
+steps:
+  - instruction: Lave o feijão e cozinhe com a água na panela de pressão, seguindo as instruções do fabricante. Espere a pressão sair completamente antes de abrir. Quando os grãos estiverem macios e inteiros, escorra e deixe amornar.
+    ingredientIds: [feijao, agua]
+  - instruction: Misture o tomate e a cebola em uma tigela e tempere com vinagre, azeite e sal.
+    ingredientIds: [tomate, cebola, vinagre, azeite, sal]
+  - instruction: Envolva o feijão no vinagrete com cuidado para preservar os grãos. Termine com salsinha e acerte o sal antes de servir.
+    ingredientIds: [feijao, salsinha, sal]
+estimate:
+  prepMinutes: [10, 15]
+  cookMinutes: [10, 15]
+  totalMinutes: [30, 45]
+  yield: 3 porções
+  sources:
+    - title: Panelinha — vinagrete de feijão-fradinho na pressão
+      url: https://panelinha.com.br/receita/salada-feijao-fradinho-vinagrete
+photos:
+  - id: ilustracao
+    src: src/previews/assets/receitas/feijao-fradinho-com-vinagrete-ilustracao.webp
+    width: 1080
+    height: 810
+    alt: Feijão-fradinho com tomate, cebola-roxa e salsinha em uma tigela de cerâmica
+    credit: Dona Cristina
+    license:
+      name: Ilustração gerada para a prévia do Dona Cristina
+      reference: docs/CONTENT-LICENSING.md
+    role: principal
+    illustrative: true
+review:
+  status: rascunho

@@ -1,0 +1,52 @@
+id: dc-007
+slug: cuscuz-de-milho-com-ovo-mexido
+title: Cuscuz de milho com ovo mexido
+description: Cuscuz soltinho feito no vapor, servido com ovos mexidos na manteiga.
+categoryId: pratos-principais
+authorId: dona-cristina
+ingredients:
+  - id: flocao
+    name: flocão de milho
+    quantity: { kind: exata, value: 1, unit: xicara }
+  - id: agua
+    name: água
+    note: mais a necessária para a cuscuzeira
+    quantity: { kind: exata, value: "1/2", unit: xicara }
+  - id: ovos
+    name: ovo
+    quantity: { kind: exata, value: 3, unit: unidade }
+  - id: manteiga
+    name: manteiga
+    quantity: { kind: exata, value: 1, unit: colher-de-sopa }
+  - id: sal
+    name: sal
+    quantity: { kind: texto, text: a gosto }
+steps:
+  - instruction: Misture o flocão e uma pitada de sal em uma tigela. Umedeça com a água medida aos poucos e espere os flocos absorverem o líquido.
+    ingredientIds: [flocao, sal, agua]
+  - instruction: Ponha água na parte de baixo da cuscuzeira, sem deixar tocar o cesto. Espalhe os flocos úmidos no cesto sem compactar e cozinhe com a tampa fechada até ficarem macios.
+    ingredientIds: [flocao, agua]
+  - instruction: Bata os ovos com uma pitada de sal. Derreta a manteiga em fogo baixo e mexa os ovos com uma espátula até ficarem firmes, mantendo as dobras macias. Sirva com o cuscuz ainda quente.
+    ingredientIds: [ovos, manteiga, sal]
+estimate:
+  prepMinutes: [5, 8]
+  cookMinutes: [10, 15]
+  totalMinutes: [25, 35]
+  yield: 2 porções
+  sources:
+    - title: Panelinha — cuscuz de milho com ovo
+      url: https://panelinha.com.br/receita/cuscuz-milho-com-ovo-poche
+photos:
+  - id: ilustracao
+    src: src/previews/assets/receitas/cuscuz-com-ovo-ilustracao.webp
+    width: 1080
+    height: 810
+    alt: Cuscuz de milho amarelo servido ao lado de ovos mexidos
+    credit: Dona Cristina
+    license:
+      name: Ilustração gerada para a prévia do Dona Cristina
+      reference: docs/CONTENT-LICENSING.md
+    role: principal
+    illustrative: true
+review:
+  status: rascunho

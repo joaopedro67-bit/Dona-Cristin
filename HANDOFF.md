@@ -50,6 +50,12 @@ O [sitemap](docs/SEO.md) foi validado nas bases `/` e `/validacao-local/` com fi
 
 Depois de conferir a experiência local, o proprietário solicitou a retirada dos avisos de prévia e teste no catálogo e nas seis fichas. A rota local continua em `/previa-receitas/`, com tempos identificados como estimativas e imagens com indicação de origem.
 
+## Ampliação e busca — 12/12/2026
+
+O proprietário solicitou o endereço GitHub Pages, mais receitas com imagens, uma lupa e comentários. O catálogo local recebeu seis fichas adicionais e totaliza doze. O [registro de ativos](docs/CONTENT-LICENSING.md) reúne as imagens e os prompts. A busca abre em `/previa-busca/` no desenvolvimento e em `/busca/` na saída estática. A busca pública usa apenas as fichas publicadas e indexáveis.
+
+A consulta autenticada confirmou o repositório privado com Pages inativo. A API de configuração respondeu HTTP 403 pelo escopo da credencial atual. O proprietário recebeu as opções de publicar o artefato em um repositório público separado ou usar um plano elegível no repositório privado. Também foi consultado sobre comentários via GitHub Discussions ou por formulário moderado. Os dois itens dependem dessa definição e da configuração do destino.
+
 ## Retomada
 
 1. Siga o protocolo de [AGENTS.md](AGENTS.md) e reconcilie [STATUS.md](STATUS.md) com o Git local.

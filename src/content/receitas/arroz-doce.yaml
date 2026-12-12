@@ -1,0 +1,54 @@
+id: dc-011
+slug: arroz-doce-com-canela
+title: Arroz-doce com canela
+description: Arroz-doce de panela com leite, canela em pau e uma camada fina de canela em pó.
+categoryId: sobremesas
+authorId: dona-cristina
+ingredients:
+  - id: arroz
+    name: arroz branco
+    quantity: { kind: exata, value: "1/2", unit: xicara }
+  - id: agua
+    name: água
+    quantity: { kind: exata, value: 1, unit: xicara }
+  - id: leite
+    name: leite
+    quantity: { kind: exata, value: 500, unit: ml }
+  - id: acucar
+    name: açúcar
+    quantity: { kind: exata, value: "1/4", unit: xicara }
+  - id: pau-de-canela
+    name: pedaço de canela em pau
+    quantity: { kind: exata, value: 1, unit: unidade }
+  - id: canela
+    name: canela em pó
+    quantity: { kind: texto, text: a gosto }
+steps:
+  - instruction: Comece o arroz em uma panela alta com a água e a canela em pau. Cozinhe em fogo baixo até a maior parte da água ser absorvida.
+    ingredientIds: [arroz, agua, pau-de-canela]
+  - instruction: Junte o leite e o açúcar. Mantenha em fogo baixo e mexa com frequência, raspando o fundo, até os grãos ficarem macios e o leite ganhar corpo.
+    ingredientIds: [leite, acucar, arroz]
+  - instruction: Retire a canela em pau. Distribua em tigelas enquanto o arroz ainda estiver cremoso e polvilhe canela em pó ao servir.
+    ingredientIds: [pau-de-canela, canela]
+estimate:
+  prepMinutes: [5, 8]
+  cookMinutes: [25, 40]
+  totalMinutes: [30, 50]
+  yield: 4 porções pequenas
+  sources:
+    - title: Panelinha — arroz-doce tradicional
+      url: https://panelinha.com.br/receita/arroz-doce-tradicional
+photos:
+  - id: ilustracao
+    src: src/previews/assets/receitas/arroz-doce-ilustracao.webp
+    width: 1080
+    height: 810
+    alt: Arroz-doce cremoso em uma tigela com canela polvilhada
+    credit: Dona Cristina
+    license:
+      name: Ilustração gerada para a prévia do Dona Cristina
+      reference: docs/CONTENT-LICENSING.md
+    role: principal
+    illustrative: true
+review:
+  status: rascunho

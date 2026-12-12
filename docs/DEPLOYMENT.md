@@ -25,6 +25,8 @@ O lote precisa de testes de cozinha, revisão editorial e fotos com direitos reg
 
 Mantenha o repositório privado. A primeira opção continua sendo GitHub Pages se o plano atual da conta já aceitar Pages para repositórios privados. Caso o plano não ofereça essa opção, avaliar o envio manual do artefato estático para Cloudflare Workers Static Assets, com custos e termos verificados antes da escolha. [Disponibilidade do GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#who-can-use-this-feature). [Ativos estáticos do Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/).
 
+Em 12/12/2026, uma consulta autenticada confirmou que o repositório continua privado e o Pages está inativo. A API de Pages respondeu HTTP 403 por falta de permissão do token atual. A conta e o destino precisam liberar Pages antes de verificar uma URL pública. Se o plano for Free, a opção com GitHub Pages é um repositório público separado com somente o artefato estático revisado, sujeito à escolha do proprietário. [Permissões da API do GitHub Pages](https://docs.github.com/en/rest/pages/pages).
+
 ## Workflows da etapa 1.2
 
 - [CI](../.github/workflows/ci.yml) roda em push para `main`, pull requests para `main` e acionamento manual. Instala as dependências pelo lockfile e verifica formatação, lint, tipos, build e prévia nas bases `/` e `/validacao-local/`.

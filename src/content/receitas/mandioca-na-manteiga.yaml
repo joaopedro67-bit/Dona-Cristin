@@ -1,0 +1,49 @@
+id: dc-010
+slug: mandioca-cozida-na-manteiga
+title: Mandioca cozida na manteiga
+description: Mandioca de mesa cozida até ficar macia e finalizada com manteiga derretida.
+categoryId: acompanhamentos
+authorId: dona-cristina
+ingredients:
+  - id: mandioca
+    name: mandioca de mesa descascada
+    note: aipim ou macaxeira
+    quantity: { kind: exata, value: 500, unit: g }
+  - id: manteiga
+    name: manteiga
+    quantity: { kind: exata, value: 2, unit: colher-de-sopa }
+  - id: agua
+    name: água
+    quantity: { kind: texto, text: para cobrir na panela }
+  - id: sal
+    name: sal
+    quantity: { kind: texto, text: a gosto }
+steps:
+  - instruction: Corte a mandioca em pedaços e cubra com água em uma panela. Quando ferver, abaixe o fogo e cozinhe até o garfo atravessar o centro com facilidade.
+    ingredientIds: [mandioca, agua]
+  - instruction: Descarte a água e retire as fibras centrais mais grossas dos pedaços.
+    ingredientIds: [agua, mandioca]
+  - instruction: Derreta a manteiga em fogo baixo. Junte a mandioca escorrida e vire os pedaços com cuidado até ficarem envolvidos. Salgue e sirva quente.
+    ingredientIds: [mandioca, manteiga, sal]
+estimate:
+  prepMinutes: [5, 10]
+  cookMinutes: [35, 50]
+  totalMinutes: [45, 60]
+  yield: 4 porções de acompanhamento
+  sources:
+    - title: Panelinha — mandioca cozida
+      url: https://panelinha.com.br/glossario/mandioca
+photos:
+  - id: ilustracao
+    src: src/previews/assets/receitas/mandioca-na-manteiga-ilustracao.webp
+    width: 1080
+    height: 810
+    alt: Pedaços de mandioca cozida com manteiga em uma travessa clara
+    credit: Dona Cristina
+    license:
+      name: Ilustração gerada para a prévia do Dona Cristina
+      reference: docs/CONTENT-LICENSING.md
+    role: principal
+    illustrative: true
+review:
+  status: rascunho

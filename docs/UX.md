@@ -41,11 +41,14 @@ Todos os caminhos abaixo são relativos à base do Astro. Em um host com subdire
 | Ingredientes, Modo de preparo | `#ingredientes`, `#modo-de-preparo` | Atalhos no topo da ficha, antes das instruções. |
 | Todas as receitas | `/#receitas` | Retorno explícito da ficha ao catálogo inicial. |
 | Voltar ao início | `/` | Recuperação na página 404 existente. |
-| Busca, páginas de categoria e filtros | Fase 5 | Inserir na navegação quando houver conteúdo e destinos operacionais. |
+| Buscar receitas | `/busca/` | Lupa no cabeçalho. A busca encontra nomes, ingredientes e tipos de prato com ou sem acento. |
+| Páginas de categoria e filtros | Fase 5.2 | Inserir na navegação quando houver conteúdo e destinos operacionais. |
 
 A página inicial apresenta o caderno e leva à seção **As primeiras receitas estão em preparação** enquanto o catálogo está vazio. O cabeçalho oferece **Pular para o conteúdo** antes da navegação principal. Quando a página recebe cartões com destinos disponíveis, a chamada principal leva à seção **Receitas** e os atalhos aparecem somente para os grupos preenchidos.
 
 A rota `/previa-inicio/` demonstra a navegação com cartões de exemplo. A rota `/previa-receitas/` usa as fichas piloto em revisão e abre as páginas individuais em uma prévia de desenvolvimento. As fichas liberadas aparecem na home e em `/receitas/<slug>/`.
+
+O catálogo de desenvolvimento usa `/previa-busca/` para consultar as fichas em revisão. A busca pública conserva a consulta em `?q=`, prioriza ocorrências no título e anuncia a quantidade de resultados. O HTML mantém a lista de receitas navegável com JavaScript desativado.
 
 ### Taxonomia inicial
 

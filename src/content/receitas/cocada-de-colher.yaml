@@ -1,0 +1,44 @@
+id: dc-012
+slug: cocada-de-colher
+title: Cocada de colher
+description: Doce cremoso de coco ralado, servido em porções de colher.
+categoryId: sobremesas
+authorId: dona-cristina
+ingredients:
+  - id: coco
+    name: coco fresco ralado
+    quantity: { kind: exata, value: 100, unit: g }
+  - id: leite-condensado
+    name: leite condensado
+    quantity: { kind: exata, value: 200, unit: g }
+  - id: leite
+    name: leite
+    quantity: { kind: exata, value: 120, unit: ml }
+steps:
+  - instruction: Misture o coco, o leite condensado e o leite em uma panela ainda fora do fogo.
+    ingredientIds: [coco, leite-condensado, leite]
+  - instruction: Leve ao fogo baixo e mexa continuamente, passando a espátula pelo fundo e pelos cantos. Desligue quando a mistura engrossar e ainda cair da espátula em porções macias.
+    ingredientIds: [coco, leite-condensado, leite]
+  - instruction: Divida em tigelinhas e espere amornar antes de servir. A cocada ganha consistência conforme esfria.
+estimate:
+  prepMinutes: [5, 8]
+  cookMinutes: [12, 18]
+  totalMinutes: [25, 35]
+  yield: 4 porções pequenas
+  sources:
+    - title: Receitas Nestlé — cocada de colher
+      url: https://www.receitasnestle.com.br/receitas/cocada-de-colher
+photos:
+  - id: ilustracao
+    src: src/previews/assets/receitas/cocada-de-colher-ilustracao.webp
+    width: 1080
+    height: 810
+    alt: Cocada cremosa com lascas finas de coco em uma tigela de cerâmica
+    credit: Dona Cristina
+    license:
+      name: Ilustração gerada para a prévia do Dona Cristina
+      reference: docs/CONTENT-LICENSING.md
+    role: principal
+    illustrative: true
+review:
+  status: rascunho
