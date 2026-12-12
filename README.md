@@ -2,9 +2,37 @@
 
 Plataforma brasileira de receitas e gastronomia, com conteúdo próprio, curadoria editorial e foco em uma experiência acessível no celular.
 
-## Como trabalhar nesta etapa
+## Execução local
 
-Esta etapa contém documentação de fundação. Para consultar os arquivos, abra a pasta em um editor com suporte a Markdown. Use `git status --short --branch` e `git log -5 --oneline` para consultar o estado local. Os comandos de instalação, desenvolvimento, build e prévia serão definidos quando a infraestrutura técnica for autorizada.
+Use o Node 24.22.3, fixado em [.node-version](.node-version). A distribuição oficial inclui o npm 11.19.1, registrado em [package.json](package.json).
+
+```sh
+npm ci
+npm run dev
+```
+
+Abra o endereço local exibido pelo Astro. A página inicial desta etapa identifica o ambiente de validação técnica.
+
+### Verificações
+
+```sh
+npm run format:check
+npm run lint
+npm run check
+npm run build
+npm run preview
+```
+
+O build grava o site em `dist/`. Abra a raiz exibida pelo servidor e acesse também um caminho inexistente para verificar a página 404 e o link de retorno. Encerre a prévia com Ctrl+C antes de gerar outra versão.
+
+### Prévia em subdiretório
+
+```sh
+npm run build -- --base /validacao-local/
+npm run preview -- --base /validacao-local/
+```
+
+Abra `/validacao-local/` na origem local exibida. O novo build substitui o conteúdo de `dist/`. O prefixo de teste é local. O prefixo de produção depende do repositório GitHub real.
 
 ## Organização
 

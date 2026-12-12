@@ -1,5 +1,12 @@
 # Histórico de alterações
 
+## 1.1 — Build local — 11/12/2026
+
+- Base Astro estática com TypeScript, página técnica, 404 e suporte à base via CLI.
+- Node e npm fixados, dependências diretas com versões exatas, lockfile e comandos de desenvolvimento, build e prévia.
+- Prettier, ESLint e Astro Check configurados e executados. Build e prévia verificados em raiz e subdiretório.
+- Ajuste temporário na cadeia de dependências do SVGO e auditoria final sem vulnerabilidades reportadas.
+
 ## 0.2 — Aprovação do plano — 11/12/2026
 
 - Atualização da comparação técnica com validação de dados, formato editorial e critérios de migração.

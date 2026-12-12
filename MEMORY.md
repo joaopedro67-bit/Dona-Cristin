@@ -11,6 +11,7 @@
 - Trabalhar com conteúdo original e revisão humana. Tempos, avaliações, dados nutricionais, alergênicos e alegações editoriais exigem comprovação para publicação.
 - Tratar a memória como potencialmente pública. Guardar segredos, dados pessoais sensíveis e documentos privados em locais apropriados fora do repositório.
 - O plano da 0.2 aprovado pelo proprietário prevê Astro estático com TypeScript, navegação para celular e primeira entrega editorial gratuita com seis receitas revisadas em três grupos. Busca e filtros pertencem à fase 5. Consultar [produto](docs/PRODUCT.md) e [roadmap](ROADMAP.md).
+- A base local da 1.1 usa o Node fixado em [.node-version](.node-version) e o npm que acompanha a distribuição oficial. Use o lockfile e mantenha o caminho base configurável pela opção `--base` do Astro.
 
 ## Convenção de estado
 

@@ -10,3 +10,10 @@
 | Qualidade | Dispositivos móveis, navegadores principais, acessibilidade e desempenho | Relatório com escopo, ambiente e limitações |
 
 Após a implementação, execute a verificação pertinente antes de concluir cada etapa. Use automação para problemas repetíveis e revisão manual para preparo, leitura, voz editorial e fluxos de uso. Registre lacunas de cobertura no [estado do projeto](../STATUS.md).
+
+## Cobertura da etapa 1.1
+
+- Instalação limpa com `npm ci --strict-peer-deps`, auditoria do npm, verificação de formatação, lint e tipos.
+- Build e prévia HTTP local em raiz e sob `/validacao-local/`. Verificações de status 200, resposta 404 com página personalizada, link de retorno, CSS e ausência de JavaScript nas páginas do build.
+- Otimização de um SVG simples com regra de classe após o ajuste transitivo descrito em [DECISIONS.md](../DECISIONS.md).
+- Comportamento no GitHub Pages, HTTPS e auditoria visual em dispositivos ficam para as etapas com ambiente remoto ou interface de produto.

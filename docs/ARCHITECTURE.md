@@ -26,7 +26,8 @@ Astro reúne tipagem de coleções, componentes e saída estática no mesmo flux
 | Caminho | Finalidade | Criar quando |
 | --- | --- | --- |
 | `Logo/`, `Referências/`, `docs/` | Marca original, pesquisa e decisões | 0.1 |
-| `src/pages/`, `src/layouts/`, `src/components/`, `src/styles/` | Rotas, estrutura de página, componentes e CSS | Conforme a primeira entrega técnica ou visual |
+| `src/pages/`, `src/layouts/`, `src/styles/` | Rotas, estrutura de página e CSS | Base criada em 1.1 |
+| `src/components/` | Componentes reutilizáveis | Quando houver componentes para compartilhar |
 | `src/content/`, `src/content.config.ts` | Catálogo, fontes editoriais e esquema do Astro | Ao adotar coleções estruturadas |
 | `src/data/`, `src/lib/` | Taxonomia e regras reutilizáveis, como URLs e medidas | Quando houver dados compartilhados ou regras comuns |
 | `src/assets/`, `public/` | Imagens processadas no build e arquivos públicos que exigem caminho fixo | Quando houver ativos aptos a publicação |
