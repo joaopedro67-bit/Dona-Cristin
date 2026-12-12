@@ -19,6 +19,12 @@ O repositório `joaopedro67-bit/Dona-Cristina` deve permanecer privado. Isso per
 - **1.2:** configurar CI quando houver destino real, validar o artefato e deixar o deploy pronto para acionamento autorizado. Verificar o caminho público e o HTTPS após uma publicação autorizada.
 - **4.2:** propor a primeira publicação editorial depois da revisão de design, conteúdo, direitos, privacidade e finalidade do serviço. Se o lançamento exigir uma operação comercial incompatível com o Pages, reavaliar a hospedagem antes de publicar.
 
+## Preparação de lançamento da etapa 4.2
+
+O lote precisa de testes de cozinha, revisão editorial e fotos com direitos registrados. A relação de testes por ficha está no [fluxo editorial](CONTENT-STRATEGY.md). Após a liberação do lote, validar o sitemap, as canônicas e as imagens com a origem confirmada. O primeiro deploy depende de autorização expressa.
+
+Mantenha o repositório privado. A primeira opção continua sendo GitHub Pages se o plano atual da conta já aceitar Pages para repositórios privados. Caso o plano não ofereça essa opção, avaliar o envio manual do artefato estático para Cloudflare Workers Static Assets, com custos e termos verificados antes da escolha. [Disponibilidade do GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#who-can-use-this-feature). [Ativos estáticos do Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/).
+
 ## Workflows da etapa 1.2
 
 - [CI](../.github/workflows/ci.yml) roda em push para `main`, pull requests para `main` e acionamento manual. Instala as dependências pelo lockfile e verifica formatação, lint, tipos, build e prévia nas bases `/` e `/validacao-local/`.

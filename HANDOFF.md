@@ -36,10 +36,18 @@ O [fluxo editorial](docs/CONTENT-STRATEGY.md) diferencia aprovação de publica�
 
 Os testes em uma cópia temporária do projeto exercitaram os cinco estados, colisões de ID e slug, publicação incompleta e recuperação após remover uma ficha inválida. Consulte a [cobertura](docs/TESTING.md). Esta etapa foi versionada localmente. A última CI remota verificada continua sendo a de `6af6d33`.
 
+## Páginas de receita e lote piloto — 12/12/2026
+
+A [página individual](src/components/recipe-page.astro) renderiza ingredientes, preparo e dados verificados da ficha. Em desenvolvimento, abra `/previa-receitas/` para ler as seis fichas piloto. A home pública e a rota `/receitas/<slug>/` consultam apenas fichas com estado `publicado`.
+
+As seis fichas permanecem em rascunho. O [lote piloto e o roteiro de teste](docs/CONTENT-STRATEGY.md) registram o que precisa ser medido na cozinha e quais fotografias e direitos faltam. Concluir a revisão e confirmar a hospedagem antes de obter a liberação editorial. Validar sitemap e origem na preparação do primeiro deploy.
+
+A CI remota de `6af6d33` segue como última execução verificada. O trabalho da etapa 4.2 ficou em `main` local. O plano de [publicação](docs/DEPLOYMENT.md) preserva a visibilidade privada e mantém o deploy sujeito a autorização.
+
 ## Retomada
 
 1. Siga o protocolo de [AGENTS.md](AGENTS.md) e reconcilie [STATUS.md](STATUS.md) com o Git local.
 2. Leia a [comparação de arquiteturas](docs/ARCHITECTURE.md), o [plano de hospedagem](docs/DEPLOYMENT.md), a [proposta de dados](docs/DATA-MODEL.md) e o [roadmap](ROADMAP.md).
 3. Consulte as duas fichas com acesso parcial no [índice de referências](Referências/README.md) se uma decisão exigir detalhes de suas páginas iniciais.
-4. Confira [DECISIONS.md](DECISIONS.md) e [STATUS.md](STATUS.md). Aguarde autorização expressa para a etapa 4.2. Nela, prepare e revise o lote piloto, implemente as páginas individuais e valide o percurso a partir da home. Preserve a visibilidade privada e obtenha autorização própria para o deploy.
+4. Confira [DECISIONS.md](DECISIONS.md) e [STATUS.md](STATUS.md). Retome a etapa 4.2 pela revisão do lote com os registros de cozinha e os ativos autorizados. Revalide a saída com as versões finais. Mantenha o repositório privado e obtenha autorização expressa para o deploy e para a etapa 5.1.
 5. Na próxima atualização do Astro ou do SVGO, reavalie o ajuste temporário registrado em D016 e repita a auditoria e o teste de otimização.

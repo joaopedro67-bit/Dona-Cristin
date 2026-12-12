@@ -1,0 +1,39 @@
+id: dc-002
+slug: macarrao-com-molho-de-tomate-e-abobrinha
+title: Macarrão com molho de tomate e abobrinha
+description: Abobrinha dourada e tomate desmanchado formam um molho leve para macarrão curto.
+categoryId: pratos-principais
+authorId: dona-cristina
+ingredients:
+  - id: macarrao
+    name: macarrão curto
+    quantity: { kind: exata, value: 250, unit: g }
+  - id: abobrinha
+    name: abobrinha pequena
+    quantity: { kind: exata, value: 1, unit: unidade }
+    note: em meias-luas finas
+  - id: tomate
+    name: tomate maduro
+    quantity: { kind: exata, value: 350, unit: g }
+    note: cortado em cubos
+  - id: alho
+    name: dente de alho
+    quantity: { kind: exata, value: 1, unit: unidade }
+    note: picado
+  - id: azeite
+    name: azeite
+    quantity: { kind: exata, value: 2, unit: colher-de-sopa }
+  - id: sal
+    name: sal
+    quantity: { kind: texto, text: a gosto }
+steps:
+  - instruction: Cozinhe o macarrão em bastante água salgada até ficar firme ao morder. Reserve um pouco da água do cozimento e escorra.
+    ingredientIds: [macarrao, sal]
+  - instruction: Aqueça o azeite em uma frigideira larga e doure a abobrinha dos dois lados sem amontoar. Retire para um prato.
+    ingredientIds: [abobrinha, azeite]
+  - instruction: Na mesma frigideira, refogue o alho até perfumar. Junte o tomate e uma pitada de sal, mexendo até o tomate se desfazer e o molho engrossar.
+    ingredientIds: [tomate, alho, sal]
+  - instruction: Volte a abobrinha para a frigideira, misture o macarrão e adicione a água reservada aos poucos, só até o molho envolver a massa.
+    ingredientIds: [abobrinha, macarrao]
+review:
+  status: rascunho

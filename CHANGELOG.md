@@ -1,5 +1,12 @@
 # Histórico de alterações
 
+## 4.2 — Páginas de receita e lote piloto — 12/12/2026
+
+- Seis rascunhos próprios, dois por tipo de prato, com prévia editorial e rota de ficha individual.
+- Páginas estáticas para publicações liberadas, com atalhos para ingredientes e preparo, retorno ao catálogo e capa responsiva quando disponível.
+- Metadados individuais e dados estruturados condicionados à origem e à elegibilidade da ficha.
+- Verificador de prévia ampliado para conferir o percurso e as âncoras das fichas publicadas.
+
 ## 4.1 — Catálogo estruturado — 12/12/2026
 
 - Coleção YAML tipada com validação de IDs, slugs, medidas, referências entre campos, estados e evidências editoriais.

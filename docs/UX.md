@@ -45,7 +45,7 @@ Todos os caminhos abaixo são relativos à base do Astro. Em um host com subdire
 
 A página inicial apresenta o caderno e leva à seção **As primeiras receitas estão em preparação** enquanto o catálogo está vazio. O cabeçalho oferece **Pular para o conteúdo** antes da navegação principal. Quando a página recebe cartões com destinos disponíveis, a chamada principal leva à seção **Receitas** e os atalhos aparecem somente para os grupos preenchidos.
 
-A rota `/previa-inicio/` exercita esse segundo cenário com cartões identificados como exemplos no servidor de desenvolvimento. A etapa 4.2 verifica os fluxos com receitas próprias e revisadas nas páginas individuais.
+A rota `/previa-inicio/` demonstra a navegação com cartões de exemplo. A rota `/previa-receitas/` usa as fichas piloto em revisão e abre as páginas individuais em uma prévia de desenvolvimento. As fichas liberadas aparecem na home e em `/receitas/<slug>/`.
 
 ### Taxonomia inicial
 
@@ -59,7 +59,7 @@ Os três tipos de prato foram aprovados no [recorte de produto](PRODUCT.md). Cad
 
 Se uma preparação servir a mais de um contexto, mantenha a categoria coerente com a apresentação da ficha. As seis receitas piloto podem começar com duas em cada grupo, sujeito à revisão editorial. Ocasião, região e técnica são eixos de descoberta a avaliar conforme o catálogo crescer. Subcategorias exigem vínculo com uma categoria principal e podem ser omitidas nas fichas iniciais. Consulte o [modelo de dados](DATA-MODEL.md).
 
-### Fluxos a implementar
+### Fluxos das páginas de receita
 
 1. **Quem entra pelo início.** Aciona **Receitas**, escolhe um tipo de prato ou percorre os cartões e abre uma receita pelo título. Os cabeçalhos dos grupos seguem a mesma ordem dos atalhos.
 2. **Quem chega por um link externo.** Encontra o título e o resumo da receita, então escolhe **Ingredientes** ou **Modo de preparo**. O conteúdo essencial e os atalhos funcionam com links HTML nativos.

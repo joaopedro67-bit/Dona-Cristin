@@ -15,6 +15,8 @@ Abra o endereço local exibido pelo Astro para ver a página inicial do Caderno 
 
 No servidor de desenvolvimento, abra `/previa-inicio/` para explorar a navegação com cartões de exemplo e `/design-system/` para conferir os componentes, a ficha de demonstração e seus estados. As duas rotas ficam fora do build.
 
+Abra `/previa-receitas/` para ler as seis fichas piloto do Caderno da Cristina. Cada ficha mostra os ingredientes e o modo de preparo em revisão. O build estático inclui somente fichas com estado `publicado`.
+
 ### Verificações
 
 ```sh

@@ -48,3 +48,10 @@ Após a implementação, execute a verificação pertinente antes de concluir ca
 - Em uma cópia temporária, fichas de teste percorreram os cinco estados editoriais. O build normal gerou apenas a home e a 404. Uma rota temporária alimentada pela consulta retornou somente a ficha publicada, sem dados das outras fichas no artefato. O build rejeitou IDs duplicados, slugs duplicados e a publicação incompleta, e foi recuperado após a remoção da ficha inválida.
 - Prettier, ESLint, Astro Check, build e prévia HTTP local aprovados na raiz e em `/validacao-local/`. O verificador aceitou a folha embutida com comparação de largura em media query. O aviso de coleção vazia é esperado até a primeira ficha.
 - A validade editorial do lote, a existência e as dimensões das fotos e a renderização das páginas de receita dependem do conteúdo e das rotas da etapa 4.2.
+
+## Cobertura local da etapa 4.2
+
+- Em quatro larguras no Chrome (320, 375, 1024 e 1280 px), foram verificados 48 percursos por teclado a partir do catálogo de prévia, na raiz e em `/validacao-local/`, com JavaScript desativado. As seis fichas mostraram ingredientes e preparo, com foco nos destinos, sem rolagem horizontal e com retorno ao catálogo.
+- O build regular passou na raiz e em subdiretório, com a home e a 404. As prévias e os seis rascunhos ficaram fora da saída.
+- Em cópia isolada, um registro sintético publicado percorreu o build e a prévia nas duas bases. O teste conferiu status HTTP, links, canônica, variante responsiva da foto, Open Graph e equivalência entre o JSON-LD e o preparo visível. Os outros cinco slugs retornaram 404, o ativo de rascunho ficou fora do build e a divergência de dimensões da foto bloqueou a compilação.
+- Formatação, lint, tipos e testes de esquema passaram. A validação de leitores de tela e do lote em uma cozinha permanece pendente.

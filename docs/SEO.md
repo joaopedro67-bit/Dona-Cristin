@@ -11,3 +11,9 @@
 ## Qualidade editorial e técnica
 
 Use conteúdo original que responda à tarefa de quem cozinha. Informe autoria, revisão, fontes e correções relevantes. Conecte receitas a categorias, guias e coleções com links úteis. Otimize dimensões, formatos e carregamento das imagens e acompanhe [Core Web Vitals](PERFORMANCE.md). Após publicação, revisar cobertura, resultados avançados e páginas de baixo valor no Search Console. A política editorial exclui spam, palavras-chave artificiais, avaliações falsas e produção em massa sem revisão.
+
+## Implementação inicial nas fichas
+
+O HTML da ficha inclui título e descrição. Quando o build recebe a origem oficial, a ficha publicada ganha canônica absoluta e Open Graph. O título social usa os metadados da ficha e a foto principal serve de imagem social quando uma foto específica estiver ausente. Páginas de prévia, a 404 e a home com catálogo vazio usam `noindex`.
+
+Fichas indexáveis com fotografia principal recebem JSON-LD `Recipe` com os ingredientes, as instruções e as informações de preparo visíveis. O build valida a existência e as dimensões das fotos que a ficha renderiza. Antes do lançamento, conferir reciprocidade entre canônicas e sitemap, URLs de imagens e elegibilidade dos dados estruturados no destino. [Requisitos de Recipe no Google](https://developers.google.com/search/docs/appearance/structured-data/recipe).

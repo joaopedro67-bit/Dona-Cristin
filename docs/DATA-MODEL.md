@@ -32,4 +32,4 @@ A coleção [`receitas`](../src/content.config.ts) carrega uma ficha `.yaml` ou 
 
 A [consulta do catálogo](../src/lib/recipe-catalog.ts) seleciona somente fichas com estado `publicado`. Reutilize-a na geração de páginas, sitemap e índice de busca quando esses consumidores forem implementados. A home passa a listar as fichas quando as rotas individuais estiverem disponíveis.
 
-O build verifica a estrutura, a unicidade e as referências internas. A revisão humana verifica o preparo, a origem dos dados, os direitos, o histórico de mudanças de estado e os arquivos de imagem. A etapa 4.2 verifica também imagens e dimensões na saída e a elegibilidade do conteúdo para dados estruturados [Recipe](SEO.md). Consulte o [fluxo editorial](CONTENT-STRATEGY.md).
+O build verifica a estrutura, a unicidade e as referências internas. As páginas conferem a existência e as dimensões das fotos principais e sociais que renderizam. A revisão humana verifica o preparo, a origem dos dados, os direitos, o histórico de mudanças de estado e a correspondência entre imagem e preparo. Consulte o [fluxo editorial](CONTENT-STRATEGY.md) e as condições dos dados estruturados [Recipe](SEO.md).

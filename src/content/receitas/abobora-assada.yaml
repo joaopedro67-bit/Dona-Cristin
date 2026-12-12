@@ -1,0 +1,29 @@
+id: dc-004
+slug: abobora-assada-com-alecrim
+title: Abóbora assada com alecrim
+description: Abóbora cabotiá em pedaços macios por dentro, com bordas douradas e perfume de alecrim.
+categoryId: acompanhamentos
+authorId: dona-cristina
+ingredients:
+  - id: abobora
+    name: abóbora cabotiá limpa
+    quantity: { kind: exata, value: 500, unit: g }
+    note: sem as sementes e as fibras do centro
+  - id: azeite
+    name: azeite
+    quantity: { kind: exata, value: 1, unit: colher-de-sopa }
+  - id: alecrim
+    name: alecrim fresco
+    quantity: { kind: texto, text: a gosto }
+  - id: sal
+    name: sal
+    quantity: { kind: texto, text: a gosto }
+steps:
+  - instruction: Aqueça o forno a 200 °C. Corte a abóbora em pedaços de espessura parecida para que assem por igual.
+    ingredientIds: [abobora]
+  - instruction: Misture os pedaços com o azeite, o sal e as folhas de alecrim. Distribua em uma assadeira com espaço entre eles.
+    ingredientIds: [abobora, azeite, alecrim, sal]
+  - instruction: Asse até dourar a parte em contato com a assadeira. Vire os pedaços e continue até que um garfo entre no centro com facilidade.
+    ingredientIds: [abobora]
+review:
+  status: rascunho

@@ -1,0 +1,32 @@
+id: dc-003
+slug: farofa-de-cebola
+title: Farofa de cebola
+description: Farinha de mandioca tostada na manteiga com cebola dourada e cheiro-verde.
+categoryId: acompanhamentos
+authorId: dona-cristina
+ingredients:
+  - id: farinha
+    name: farinha de mandioca torrada
+    quantity: { kind: exata, value: 1, unit: xicara }
+  - id: cebola
+    name: cebola
+    quantity: { kind: exata, value: 1, unit: unidade }
+    note: em tiras finas
+  - id: manteiga
+    name: manteiga
+    quantity: { kind: exata, value: 2, unit: colher-de-sopa }
+  - id: cheiro-verde
+    name: cheiro-verde picado
+    quantity: { kind: texto, text: a gosto }
+  - id: sal
+    name: sal
+    quantity: { kind: texto, text: a gosto }
+steps:
+  - instruction: Derreta a manteiga em fogo médio-baixo. Junte a cebola e mexa até as tiras ficarem macias e douradas nas bordas.
+    ingredientIds: [manteiga, cebola]
+  - instruction: Abaixe o fogo e adicione a farinha aos poucos, mexendo para misturar com a manteiga. Continue até a farinha ficar solta e perfumada.
+    ingredientIds: [farinha, manteiga]
+  - instruction: Desligue o fogo, acerte o sal e misture o cheiro-verde antes de servir.
+    ingredientIds: [sal, cheiro-verde]
+review:
+  status: rascunho

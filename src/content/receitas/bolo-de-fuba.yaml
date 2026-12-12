@@ -1,0 +1,41 @@
+id: dc-006
+slug: bolo-de-fuba
+title: Bolo de fubá
+description: Bolo simples de fubá para cortar em fatias e servir com café.
+categoryId: sobremesas
+authorId: dona-cristina
+ingredients:
+  - id: fuba
+    name: fubá mimoso
+    quantity: { kind: exata, value: "1 1/2", unit: xicara }
+  - id: farinha
+    name: farinha de trigo
+    quantity: { kind: exata, value: "1/2", unit: xicara }
+  - id: acucar
+    name: açúcar
+    quantity: { kind: exata, value: 1, unit: xicara }
+  - id: ovos
+    name: ovo
+    quantity: { kind: exata, value: 3, unit: unidade }
+  - id: leite
+    name: leite
+    quantity: { kind: exata, value: 1, unit: xicara }
+  - id: oleo
+    name: óleo vegetal
+    quantity: { kind: exata, value: "1/2", unit: xicara }
+  - id: fermento
+    name: fermento químico em pó
+    quantity: { kind: exata, value: 1, unit: colher-de-sopa }
+  - id: forma
+    name: manteiga e fubá
+    quantity: { kind: texto, text: para untar e polvilhar a forma }
+steps:
+  - instruction: Aqueça o forno a 180 °C. Unte uma forma de furo central com manteiga e polvilhe com fubá.
+    ingredientIds: [forma]
+  - instruction: Bata os ovos com o açúcar em uma tigela. Misture o óleo e o leite. Incorpore o fubá e a farinha aos poucos, até que a massa fique uniforme.
+    ingredientIds: [ovos, acucar, oleo, leite, fuba, farinha]
+  - instruction: Misture o fermento com movimentos suaves e transfira a massa para a forma.
+    ingredientIds: [fermento]
+  - instruction: Asse até a superfície dourar e um palito sair limpo do centro. Deixe amornar antes de desenformar.
+review:
+  status: rascunho

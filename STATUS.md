@@ -12,15 +12,16 @@ Atualização de 12/12/2026.
 | Etapa 2.2 | Concluída. Tokens, componentes, estados e prévia local do sistema visual disponíveis |
 | Etapa 3.1 | Concluída. Mapa de navegação, taxonomia e fluxos registrados. Foram verificados 24 percursos de navegação em protótipo |
 | Etapa 3.2 | Concluída. Página inicial responsiva, navegação por teclado e prévia local dos três grupos |
-| Etapa 4.1 | Concluída. Coleção YAML, esquema, consulta de fichas publicadas e fluxo editorial. A coleção começa vazia |
+| Etapa 4.1 | Concluída. Coleção YAML, esquema, consulta de fichas publicadas e fluxo editorial |
+| Etapa 4.2 | Páginas individuais implementadas e validadas localmente. Seis fichas em rascunho. O aceite editorial aguarda testes de cozinha, fotos e revisão humana |
 | Verificações locais | Instalação pelo lockfile, Prettier, ESLint, Astro Check e actionlint aprovados. Builds e prévias passaram na raiz e em subdiretório. O Gitleaks não reportou credenciais na revisão pré-push |
 | Dependências | Auditoria final do npm com zero vulnerabilidades reportadas. O ajuste temporário de dependências do SVGO está registrado em D016 |
-| Git | `main` acompanha `origin/main`. As etapas 2.1 a 4.1 foram versionadas localmente |
-| GitHub | Na última verificação, o repositório estava privado e a [CI do commit `6af6d33`](https://github.com/joaopedro67-bit/Dona-Cristina/actions/runs/48914011194) passou. A etapa 4.1 foi validada localmente |
+| Git | `main` acompanha `origin/main`. O trabalho das etapas 2.1 a 4.2 permanece nos commits locais |
+| GitHub | Na última verificação, o repositório estava privado e a [CI do commit `6af6d33`](https://github.com/joaopedro67-bit/Dona-Cristina/actions/runs/48914011194) passou |
 | Marca | PNG original intacto. Creme, vinho e tipografia editorial aplicados nos [componentes e estilos](docs/DESIGN-SYSTEM.md) |
 | Referências | Sete fichas com fontes. Acesso parcial a Receiteria e Receitas Globo, detalhado nos registros respectivos |
-| Aplicação e publicação | Página inicial e 404 disponíveis no build. Exemplos acessíveis em `/previa-inicio/` e `/design-system/` no desenvolvimento. O deploy e a verificação de HTTPS público aguardam autorização |
+| Aplicação e publicação | Home e 404 no build atual. As seis fichas piloto estão em `/previa-receitas/` no desenvolvimento. O lançamento depende da revisão do lote, do destino confirmado e de autorização expressa |
 
 ## Próxima etapa
 
-A etapa 4.2, páginas de receita e preparação do lançamento, aguarda autorização expressa. Nela, preparar e revisar o lote piloto, gerar fichas individuais e testar os links da home. O deploy depende de autorização própria. Consulte o [fluxo editorial](docs/CONTENT-STRATEGY.md) e o [roadmap](ROADMAP.md).
+Retomar a revisão das seis fichas da etapa 4.2 com as medidas, os tempos, o rendimento observado e as fotos. Com o lote revisado, validar a saída de produção no destino definido e propor o lançamento. A etapa 5.1 exige conclusão da etapa 4.2 e autorização expressa. Consulte o [fluxo editorial](docs/CONTENT-STRATEGY.md) e o [roadmap](ROADMAP.md).

@@ -1,0 +1,26 @@
+id: dc-005
+slug: banana-dourada-com-canela
+title: Banana dourada com canela
+description: Banana madura dourada na frigideira com manteiga e canela, servida ainda morna.
+categoryId: sobremesas
+authorId: dona-cristina
+ingredients:
+  - id: banana
+    name: banana-prata
+    quantity: { kind: exata, value: 2, unit: unidade }
+    note: madura e ainda firme
+  - id: manteiga
+    name: manteiga
+    quantity: { kind: exata, value: 1, unit: colher-de-cha }
+  - id: canela
+    name: canela em pó
+    quantity: { kind: texto, text: a gosto }
+steps:
+  - instruction: Descasque as bananas e corte ao meio no sentido do comprimento.
+    ingredientIds: [banana]
+  - instruction: Derreta a manteiga em uma frigideira em fogo médio. Coloque as metades com o lado cortado para baixo e espere dourar antes de virar.
+    ingredientIds: [banana, manteiga]
+  - instruction: Doure o outro lado, passe para um prato e polvilhe a canela. Sirva morna.
+    ingredientIds: [banana, canela]
+review:
+  status: rascunho

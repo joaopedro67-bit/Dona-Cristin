@@ -13,3 +13,18 @@ Começar com um conjunto aprovado de receitas brasileiras úteis no dia a dia. A
 5. **Arquivado.** Alterar para `arquivado` quando a ficha for retirada do catálogo. Conservar identificador, slug e histórico editorial. Planejar o tratamento da URL se a página chegou a ser publicada.
 
 A geração assistida pode apoiar pautas e revisão. Todo texto publicável passa por validação humana. Use um registro de pauta com responsável, evidência, direitos e data de revisão. Para conteúdo econômico, registrar moeda, praça, data e método de cálculo antes de exibir valores.
+
+## Lote piloto da etapa 4.2
+
+As seis fichas foram redigidas para a prévia editorial. As quantidades são propostas de preparo. O teste de cozinha determina as medidas finais, os tempos, o rendimento e a dificuldade. Cada ficha permanece em `rascunho` até haver evidência da revisão.
+
+| Ficha | Tipo de prato | O que observar no teste |
+| --- | --- | --- |
+| [Arroz de lentilha com cebola dourada](../src/content/receitas/arroz-de-lentilha.yaml) | Prato principal | Ponto da lentilha antes de misturar, proporção de água e textura final dos grãos |
+| [Macarrão com molho de tomate e abobrinha](../src/content/receitas/macarrao-com-abobrinha.yaml) | Prato principal | Espessura da abobrinha, redução do tomate e quantidade de água usada para envolver a massa |
+| [Abóbora assada com alecrim](../src/content/receitas/abobora-assada.yaml) | Acompanhamento | Espessura dos pedaços, ponto interno, rendimento limpo e aproveitamento da casca |
+| [Farofa de cebola](../src/content/receitas/farofa-de-cebola.yaml) | Acompanhamento | Dourado da cebola e proporção de manteiga para deixar a farinha solta |
+| [Banana dourada com canela](../src/content/receitas/banana-dourada.yaml) | Sobremesa | Maturação da banana, ponto de virar e porção servida |
+| [Bolo de fubá](../src/content/receitas/bolo-de-fuba.yaml) | Sobremesa | Tamanho da forma, ponto de forno, textura depois de morno e total de fatias |
+
+Para cada teste, anote a data, o equipamento usado, os ajustes de ingredientes, o tempo de preparo, o tempo de cozimento, a espera, o tempo total e o rendimento observado. Registre a dificuldade conforme o preparo executado. Fotografe o prato final e guarde o original e a autorização de uso. Nomeie a versão apta à publicação em `src/assets/receitas/` e registre na ficha as dimensões, o texto alternativo, o crédito e a referência da autorização.

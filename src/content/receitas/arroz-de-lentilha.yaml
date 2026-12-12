@@ -1,0 +1,42 @@
+id: dc-001
+slug: arroz-de-lentilha-com-cebola-dourada
+title: Arroz de lentilha com cebola dourada
+description: Arroz e lentilha cozidos juntos, com cebola dourada na frigideira para finalizar.
+categoryId: pratos-principais
+authorId: dona-cristina
+ingredients:
+  - id: arroz
+    name: arroz branco
+    quantity: { kind: exata, value: 1, unit: xicara }
+  - id: lentilha
+    name: lentilha seca
+    quantity: { kind: exata, value: "1/2", unit: xicara }
+  - id: cebola
+    name: cebola
+    quantity: { kind: exata, value: 1, unit: unidade }
+    note: em meias-luas finas
+  - id: alho
+    name: dente de alho
+    quantity: { kind: exata, value: 1, unit: unidade }
+    note: picado
+  - id: azeite
+    name: azeite
+    quantity: { kind: exata, value: 2, unit: colher-de-sopa }
+  - id: agua
+    name: água quente
+    quantity: { kind: exata, value: 2, unit: xicara }
+    note: além da água para pré-cozer a lentilha
+  - id: sal
+    name: sal
+    quantity: { kind: texto, text: a gosto }
+steps:
+  - instruction: Lave a lentilha e cozinhe em uma panela com água suficiente para cobrir os grãos. Quando começarem a ceder ao apertar, mas ainda estiverem firmes, escorra.
+    ingredientIds: [lentilha]
+  - instruction: Aqueça metade do azeite, refogue o alho até perfumar e misture o arroz. Acrescente a lentilha escorrida, a água quente medida e o sal.
+    ingredientIds: [azeite, alho, arroz, lentilha, agua, sal]
+  - instruction: Cozinhe em fogo baixo com a panela parcialmente tampada. Quando o arroz estiver macio e a água tiver secado, desligue, tampe e deixe descansar enquanto termina a cebola.
+    ingredientIds: [arroz, cebola]
+  - instruction: Na frigideira, doure a cebola em fogo médio com o restante do azeite, mexendo sempre que começar a pegar no fundo. Solte os grãos com um garfo e distribua a cebola por cima.
+    ingredientIds: [cebola, azeite]
+review:
+  status: rascunho
