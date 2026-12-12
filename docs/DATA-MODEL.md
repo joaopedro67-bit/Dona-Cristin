@@ -7,7 +7,7 @@ O plano técnico da etapa 0.2 adota uma ficha YAML por receita em coleção est�
 | `id` | Identificador textual imutável | Único e independente de slug, categoria ou fonte |
 | `slug` | Texto em minúsculas, sem acentos, com hífens | Único entre receitas públicas. Registrar alias e destino para mudanças de URL |
 | `title`, `description` | Texto editorial | Título, descrição própria e úteis para identificação |
-| `categoryId`, `subcategoryId` | Identificadores de taxonomia | Uma categoria principal entre `pratos-principais`, `acompanhamentos` e `sobremesas` no lançamento. Subcategoria opcional e vinculada à principal. Consulte a [taxonomia inicial](UX.md) |
+| `categoryId`, `subcategoryId` | Identificadores de taxonomia | Uma categoria principal entre `pratos-principais`, `acompanhamentos` e `sobremesas` no lançamento. Subcategoria opcional e vinculada à principal. Reutilize o [vocabulário da home](../src/data/recipe-categories.ts) e consulte a [taxonomia inicial](UX.md) |
 | `ingredients[]` | Ingrediente com ID local, nome, quantidade, unidade, grupo e observação | Aceitar quantidade exata ou intervalo. Medidas livres, como a gosto, usam texto qualitativo explícito |
 | `steps[]` | Lista ordenada com instrução e referências opcionais a ingredientes e imagens | Pelo menos um passo. Referências válidas, com instrução compreensível sem fotografia |
 | `prepMinutes`, `cookMinutes`, `totalMinutes` | Minutos inteiros verificados | Valores não negativos. Documentar espera e sobreposição de atividades. Zero explicita que a etapa foi dispensada |

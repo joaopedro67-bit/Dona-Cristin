@@ -6,7 +6,7 @@ export default defineConfig({
   trailingSlash: "always",
   integrations: [
     {
-      name: "dona-cristina-design-preview",
+      name: "dona-cristina-development-previews",
       hooks: {
         "astro:config:setup": ({ command, injectRoute }) => {
           if (command === "dev") {
@@ -16,6 +16,10 @@ export default defineConfig({
                 "./src/previews/design-system.astro",
                 import.meta.url,
               ),
+            });
+            injectRoute({
+              pattern: "/previa-inicio",
+              entrypoint: new URL("./src/previews/home.astro", import.meta.url),
             });
           }
         },

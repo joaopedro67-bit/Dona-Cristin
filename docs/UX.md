@@ -43,7 +43,9 @@ Todos os caminhos abaixo são relativos à base do Astro. Em um host com subdire
 | Voltar ao início | `/` | Recuperação na página 404 existente. |
 | Busca, páginas de categoria e filtros | Fase 5 | Inserir na navegação quando houver conteúdo e destinos operacionais. |
 
-Na etapa 3.2, criar a estrutura da página inicial e os estados de apresentação. Quando o catálogo estiver vazio, manter conteúdo útil sobre o projeto e omitir os atalhos para grupos vazios. Usar dados demonstrativos identificados na prévia de desenvolvimento para verificar a navegação. Na fase 4, preencher a estrutura com receitas próprias e revisadas. A etapa 4.2 verifica os fluxos com as páginas reais antes do primeiro lançamento editorial.
+A página inicial apresenta o caderno e leva à seção **As primeiras receitas estão em preparação** enquanto o catálogo está vazio. O cabeçalho oferece **Pular para o conteúdo** antes da navegação principal. Quando a página recebe cartões com destinos disponíveis, a chamada principal leva à seção **Receitas** e os atalhos aparecem somente para os grupos preenchidos.
+
+A rota `/previa-inicio/` exercita esse segundo cenário com cartões identificados como exemplos no servidor de desenvolvimento. A etapa 4.2 verifica os fluxos com receitas próprias e revisadas nas páginas individuais.
 
 ### Taxonomia inicial
 

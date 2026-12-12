@@ -45,7 +45,7 @@ Na comparação visual a 172 px, o fundo escuro `#231B17` reduziu a legibilidade
 ## Sistema visual da etapa 2.2
 
 - Os [tokens CSS](../src/styles/tokens.css) reúnem a paleta aprovada, a escala de espaçamento de 4 a 48 px na raiz padrão e a largura de leitura de 66 caracteres. As margens internas variam de 16 a 48 px. A grade editorial da amostra passa para uma coluna em telas de até 48 rem.
-- O [cartão de receita](../src/components/recipe-card.astro) aceita título, categoria, descrição, destino e uma imagem opcional. Use-o em uma seção com título de nível 2. Quando a foto estiver presente, forneça texto alternativo e dimensões. A ordem visual segue a ordem do HTML, e o link do título é o ponto de interação do cartão.
+- O [cartão de receita](../src/components/recipe-card.astro) aceita título, categoria, descrição, destino e uma imagem opcional. O título usa nível 3 por padrão e nível 4 dentro dos grupos de receitas da home. Quando a foto estiver presente, forneça texto alternativo e dimensões. A ordem visual segue a ordem do HTML, e o link do título é o ponto de interação do cartão.
 - A [seção de receita](../src/components/recipe-section.astro) identifica ingredientes ou preparo pelo título e admite listas semânticas. As listas ordenadas deixam a sequência compreensível independentemente da cor. As seções da amostra usam títulos de nível 3 dentro da ficha, cujo título é de nível 2.
 - Os [estilos base](../src/styles/base.css) oferecem ação principal, foco visível, botão desabilitado e aviso com título e corpo. Ações, títulos clicáveis de cartão e atalhos da ficha têm altura mínima de 44 px na raiz padrão. Para carregamento, use um rótulo explícito e sinalize o estado com `aria-busy`. Para erro inserido dinamicamente, use uma região anunciável de acordo com a interação. A prévia mostra estados estáticos.
 - Em componentes futuros, usar ícones de traço simples acompanhados de texto ou nome acessível. Setas, sucesso e erro devem ter significado compreensível pela estrutura, pelo rótulo ou pela forma. A primeira versão usa os marcadores semânticos do HTML.
@@ -62,6 +62,10 @@ A [foto de demonstração](../src/previews/assets/bolo-de-fuba-demonstracao.webp
 > Use case: photorealistic-natural. Asset type: single editorial food photo for a private Brazilian recipe blog component preview. Subject: a round Brazilian bolo de fubá with a sun-yellow cornmeal crumb and one visibly cut slice on a plain cream ceramic plate, on a light warm linen table. Landscape image, around 4:3, camera at three-quarter angle, cake centred with comfortable margins for responsive cropping. Soft window light from the left, realistic porous crumb, matte surfaces, a restrained warm ivory and terracotta background. Looks like a genuinely homemade unglazed cake. Frame only the plate, cake and one neutral linen napkin. No text, logos, people, hands, frosting, flowers, watermark or decorative props.
 
 </details>
+
+## Página inicial
+
+A [home](../src/components/home-page.astro) aplica as cores e a tipografia do caderno ao cabeçalho, à capa e à seção editorial. Em telas estreitas, o texto antecede a fotografia em uma única coluna. O [layout](../src/layouts/document.astro) oferece um atalho visível ao receber foco para pular ao conteúdo quando há cabeçalho.
 
 ## Pendências visuais
 

@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 3.2 — Página inicial e navegação — 12/12/2026
+
+- Página inicial responsiva no estilo Caderno da Cristina, com capa ilustrativa otimizada e apresentação do futuro catálogo.
+- Atalho para pular ao conteúdo, destinos focáveis e agrupamento de cartões pela taxonomia aprovada.
+- Prévia local com exemplos em `/previa-inicio/` e cobertura automatizada para garantir que ambas as rotas de demonstração fiquem fora do build.
+
 ## 3.1 — Arquitetura da informação — 12/12/2026
 
 - Mapa de navegação da home até as fichas e os atalhos de ingredientes e preparo.

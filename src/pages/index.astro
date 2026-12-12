@@ -1,17 +1,5 @@
 ---
-import Document from "../layouts/document.astro";
-
-const designPreview = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/design-system/`;
+import HomePage from "../components/home-page.astro";
 ---
 
-<Document title="Dona Cristina">
-  <h1>Dona Cristina</h1>
-  <p>Ambiente de validação técnica do projeto.</p>
-  {import.meta.env.DEV && (
-    <p>
-      <a class="action" href={designPreview}>
-        Ver a prévia do blog de receitas
-      </a>
-    </p>
-  )}
-</Document>
+<HomePage />

@@ -35,3 +35,9 @@ Após a implementação, execute a verificação pertinente antes de concluir ca
 - No Chrome, um protótipo em HTML sem JavaScript foi verificado por teclado em 320, 375, 1024 e 1280 px, na raiz e sob `/validacao-local/`. Nas oito combinações, os percursos dos três grupos chegaram à ficha, a ingredientes, ao modo de preparo e ao retorno ao catálogo, sem rolagem horizontal.
 - A prova também cobriu chegada direta à ficha, recuperação da 404, ausência de atalhos quando o catálogo está vazio, link para pular ao conteúdo e foco nos destinos de navegação.
 - A prova foi técnica, com destinos simulados. Repetir a validação com as páginas implementadas e realizar a revisão com leitores de tela e pessoas do público-alvo nas fases correspondentes.
+
+## Cobertura local da etapa 3.2
+
+- Prettier, ESLint e Astro Check aprovados. O build e o teste de prévia passaram na raiz e sob `/validacao-local/`. O verificador conferiu a 404, o link de retorno, o CSS e a ausência de `/design-system/` e `/previa-inicio/` na saída estática.
+- No Chrome, a home e a 404 passaram em 320, 375, 1024 e 1280 px, na raiz e em subdiretório, com JavaScript desativado. Foram conferidos ausência de rolagem horizontal, carregamento da variante responsiva da capa, atalho de teclado, foco no conteúdo e funcionamento dos links.
+- Na prévia de desenvolvimento, os 24 percursos pelos três grupos chegaram ao respectivo cartão, ao destino de demonstração e de volta à lista. A revisão com leitores de tela e fichas reais segue pendente.

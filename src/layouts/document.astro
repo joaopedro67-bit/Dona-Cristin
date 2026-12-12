@@ -18,7 +18,17 @@ const { title, wide = false } = Astro.props;
     <title>{title}</title>
   </head>
   <body>
-    <main class:list={["page-shell", wide && "page-shell--wide"]}>
+    {Astro.slots.has("header") && (
+      <a class="skip-link" href="#conteudo">
+        Pular para o conteúdo
+      </a>
+    )}
+    <slot name="header" />
+    <main
+      id="conteudo"
+      tabindex="-1"
+      class:list={["page-shell", wide && "page-shell--wide"]}
+    >
       <slot />
     </main>
   </body>

@@ -17,6 +17,10 @@
 - O proprietário aprovou Caderno da Cristina como direção visual de blog de receitas, com creme e vinho, títulos em Georgia e texto em fonte do sistema. Consulte o [design system](docs/DESIGN-SYSTEM.md) para aplicar a identidade aprovada.
 - A navegação inicial organiza as receitas em três grupos na home e usa uma ficha por slug. A [arquitetura da informação](docs/UX.md) registra os rótulos, os destinos relativos à base e a classificação editorial.
 
+## Convenções de implementação
+
+- O [vocabulário de categorias](src/data/recipe-categories.ts) registra os identificadores usados pelos cartões e pelas âncoras da home. Os cartões ilustrativos ficam nas prévias de desenvolvimento. O catálogo deve alimentar a home quando houver fichas liberadas com destinos disponíveis.
+
 ## Convenção de estado
 
 **Aprovado** significa autorizado pelo proprietário. **Proposta** indica algo recomendado para avaliação. **Hipótese** indica algo a testar. **Pendente** indica ausência de evidência, definição ou autorização. **Verificado** descreve uma observação com evidência e escopo. Convenções operacionais adotadas para executar a documentação constam separadamente em [DECISIONS.md](DECISIONS.md).

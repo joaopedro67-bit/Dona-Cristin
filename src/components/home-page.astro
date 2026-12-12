@@ -1,0 +1,276 @@
+---
+import { Image } from "astro:assets";
+import cover from "../assets/mesa-brasileira.webp";
+import {
+  recipeCategories,
+  type RecipeCategoryId,
+} from "../data/recipe-categories";
+import Document from "../layouts/document.astro";
+import RecipeCard from "./recipe-card.astro";
+
+interface Props {
+  homeHref?: string;
+  demonstration?: boolean;
+  recipes?: readonly {
+    categoryId: RecipeCategoryId;
+    title: string;
+    description: string;
+    href: string;
+  }[];
+}
+
+const {
+  homeHref = import.meta.env.BASE_URL,
+  demonstration = false,
+  recipes = [],
+} = Astro.props;
+
+const groups = recipeCategories
+  .map((category) => ({
+    ...category,
+    recipes: recipes.filter((recipe) => recipe.categoryId === category.id),
+  }))
+  .filter((group) => group.recipes.length > 0);
+const hasRecipes = groups.length > 0;
+---
+
+<Document
+  title={
+    demonstration
+      ? "Prévia da página inicial | Dona Cristina"
+      : "Dona Cristina — Receitas de casa"
+  }
+  wide
+>
+  <header slot="header" class="site-header">
+    <nav aria-label="Principal">
+      <a class="site-name" href={homeHref} aria-current="page">
+        Dona Cristina
+      </a>
+      {hasRecipes && <a href={`${homeHref}#receitas`}>Receitas</a>}
+    </nav>
+  </header>
+
+  {demonstration && (
+    <p class="preview-label">Prévia de navegação com receitas de exemplo.</p>
+  )}
+
+  <section class="home-hero" aria-labelledby="home-title">
+    <div class="home-hero__body">
+      <p class="eyebrow">Cozinha brasileira</p>
+      <h1 id="home-title">Receitas de casa</h1>
+      <p class="home-hero__summary">
+        Um caderno de receitas brasileiras para cozinhar no dia a dia, do prato
+        principal ao doce do café da tarde.
+      </p>
+      <a class="action" href={hasRecipes ? "#receitas" : "#sobre-o-caderno"}>
+        {hasRecipes ? "Explorar receitas" : "Conheça o caderno"}
+      </a>
+    </div>
+
+    <figure class="home-hero__figure">
+      <Image
+        src={cover}
+        alt="Prato com arroz, feijão, frango assado e couve em uma mesa de madeira"
+        widths={[360, 720, 1080]}
+        sizes="(max-width: 48rem) 92vw, (max-width: 68rem) 50vw, 540px"
+        loading="eager"
+        fetchpriority="high"
+      />
+      <figcaption>Imagem ilustrativa</figcaption>
+    </figure>
+  </section>
+
+  {hasRecipes ? (
+    <section class="home-catalog" aria-labelledby="receitas">
+      <h2 id="receitas" tabindex="-1">
+        Receitas
+      </h2>
+      <nav class="category-nav" aria-label="Tipos de prato">
+        <ul>
+          {groups.map((group) => (
+            <li>
+              <a href={`#${group.id}`}>{group.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      {groups.map((group) => (
+        <section class="recipe-group" aria-labelledby={group.id}>
+          <h3 id={group.id} tabindex="-1">
+            {group.label}
+          </h3>
+          <div class="recipe-grid">
+            {group.recipes.map((recipe) => (
+              <RecipeCard
+                title={recipe.title}
+                category={group.label}
+                description={recipe.description}
+                href={recipe.href}
+                heading="h4"
+              />
+            ))}
+          </div>
+        </section>
+      ))}
+    </section>
+  ) : (
+    <section class="home-editorial" aria-labelledby="sobre-o-caderno">
+      <h2 id="sobre-o-caderno" tabindex="-1">
+        As primeiras receitas estão em preparação
+      </h2>
+      <div class="home-editorial__body">
+        <p>
+          O caderno vai reunir pratos principais, acompanhamentos e sobremesas.
+          Cada receita terá ingredientes e modo de preparo organizados para
+          consultar na cozinha.
+        </p>
+        <ul aria-label="Tipos de prato previstos">
+          {recipeCategories.map((category) => (
+            <li>{category.label}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+  <slot />
+</Document>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid var(--dc-line);
+    background: var(--dc-surface);
+  }
+
+  .site-header nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--dc-space-2) var(--dc-space-6);
+    max-inline-size: var(--dc-layout-width);
+    margin-inline: auto;
+    padding: var(--dc-space-2) var(--dc-gutter);
+  }
+
+  .site-header a,
+  .category-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--dc-touch-target);
+  }
+
+  .site-name {
+    font: 400 clamp(1.45rem, 3vw, 1.9rem) / 1.2 var(--dc-font-heading);
+    text-decoration: none;
+  }
+
+  .site-name:hover {
+    text-decoration: underline;
+  }
+
+  .preview-label {
+    margin: 0 0 var(--dc-space-6);
+    color: var(--dc-text-muted);
+  }
+
+  .home-hero,
+  .home-editorial {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: clamp(var(--dc-space-6), 5vw, var(--dc-space-12));
+  }
+
+  .home-hero {
+    align-items: center;
+    padding-block: 0 var(--dc-space-12);
+  }
+
+  .home-hero :is(h1, p),
+  .home-catalog h2,
+  .recipe-group h3,
+  .home-editorial :is(h2, p) {
+    margin: 0;
+  }
+
+  .home-hero h1 {
+    max-inline-size: 11ch;
+    margin-block: var(--dc-space-2) var(--dc-space-4);
+  }
+
+  .home-hero__summary {
+    max-inline-size: 43ch;
+  }
+
+  .home-hero .action {
+    margin-block-start: var(--dc-space-6);
+  }
+
+  .home-hero__figure {
+    margin: 0;
+    border: 1px solid var(--dc-line);
+    background: var(--dc-surface);
+  }
+
+  .home-hero__figure img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .home-hero__figure figcaption {
+    padding: var(--dc-space-2) var(--dc-space-3);
+    color: var(--dc-text-muted);
+    font-size: 0.8rem;
+  }
+
+  .home-catalog,
+  .home-editorial {
+    padding-block: var(--dc-space-8);
+    border-top: 1px solid var(--dc-line);
+  }
+
+  .home-editorial__body {
+    max-inline-size: var(--dc-measure);
+  }
+
+  .home-editorial__body ul {
+    padding-inline-start: var(--dc-space-6);
+  }
+
+  .category-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--dc-space-2) var(--dc-space-6);
+    padding: 0;
+    list-style: none;
+  }
+
+  .recipe-group {
+    margin-block-start: var(--dc-space-8);
+  }
+
+  .recipe-group h3 {
+    margin-block-end: var(--dc-space-3);
+    font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  }
+
+  .recipe-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: var(--dc-space-4);
+  }
+
+  @media (max-width: 48rem) {
+    .home-hero,
+    .home-editorial {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .home-hero h1 {
+      max-inline-size: none;
+    }
+  }
+</style>

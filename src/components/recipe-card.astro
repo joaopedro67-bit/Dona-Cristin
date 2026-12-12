@@ -4,9 +4,16 @@ interface Props {
   category: string;
   description: string;
   href: string;
+  heading?: "h3" | "h4";
 }
 
-const { title, category, description, href } = Astro.props;
+const {
+  title,
+  category,
+  description,
+  href,
+  heading: Heading = "h3",
+} = Astro.props;
 ---
 
 <article class="recipe-card">
@@ -17,9 +24,9 @@ const { title, category, description, href } = Astro.props;
   )}
   <div class="recipe-card__content">
     <p class="eyebrow">{category}</p>
-    <h3>
+    <Heading class="recipe-card__title">
       <a href={href}>{title}</a>
-    </h3>
+    </Heading>
     <p>{description}</p>
   </div>
 </article>
@@ -37,15 +44,16 @@ const { title, category, description, href } = Astro.props;
     padding: var(--dc-space-4) var(--dc-space-6) var(--dc-space-6);
   }
 
-  .recipe-card__content :is(h3, p) {
+  .recipe-card__content :is(.recipe-card__title, p) {
     margin: 0;
   }
 
-  .recipe-card__content h3 {
-    font-size: clamp(1.35rem, 3vw, 2rem);
+  .recipe-card__title {
+    font: 400 clamp(1.35rem, 3vw, 2rem) / 1.12 var(--dc-font-heading);
+    overflow-wrap: anywhere;
   }
 
-  .recipe-card__content h3 a {
+  .recipe-card__title a {
     display: inline-flex;
     align-items: center;
     min-block-size: var(--dc-touch-target);

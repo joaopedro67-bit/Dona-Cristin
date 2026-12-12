@@ -35,3 +35,5 @@
 | --- | --- | --- | --- |
 | D025 | Aprovado no escopo | Executar 3.1, arquitetura da informação | Planejar a navegação e validar os percursos em protótipo antes de implementar a home na etapa 3.2. |
 | D026 | Adotado como base de implementação | Uma categoria principal por receita, três grupos na home e ficha com slug próprio | Manter a navegação inicial curta e oferecer acesso direto à leitura. Páginas de categorias, busca e filtros ficam na fase 5. Consulte [UX.md](docs/UX.md). |
+| D027 | Aprovado no escopo | Executar 3.2, página inicial e navegação | Aplicar a direção visual Caderno da Cristina e o mapa da etapa 3.1. |
+| D028 | Adotado em 3.2 | Apresentar o caderno enquanto o catálogo está em preparação e isolar os cartões de exemplo em `/previa-inicio/` | A navegação mostra apenas destinos disponíveis e a prévia verifica a organização por grupo antes da fase 4. |

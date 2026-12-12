@@ -1,0 +1,42 @@
+---
+import HomePage from "../components/home-page.astro";
+
+const home = `${import.meta.env.BASE_URL}previa-inicio/`;
+const examples = [
+  {
+    categoryId: "pratos-principais",
+    title: "Frango assado",
+    description: "Exemplo de cartão de prato principal.",
+    href: "#amostra-frango-assado",
+  },
+  {
+    categoryId: "acompanhamentos",
+    title: "Farofa de cebola",
+    description: "Exemplo de cartão de acompanhamento.",
+    href: "#amostra-farofa",
+  },
+  {
+    categoryId: "sobremesas",
+    title: "Bolo de fubá",
+    description: "Exemplo de cartão de sobremesa.",
+    href: "#amostra-bolo",
+  },
+] as const;
+---
+
+<HomePage homeHref={home} recipes={examples} demonstration>
+  <section aria-labelledby="destinos-de-teste">
+    <h2 id="destinos-de-teste">Destinos de navegação da prévia</h2>
+    {examples.map((example) => (
+      <section>
+        <h3 id={example.href.slice(1)} tabindex="-1">
+          {example.title}
+        </h3>
+        <p>Destino de demonstração do cartão.</p>
+        <a class="action" href="#receitas">
+          Todas as receitas
+        </a>
+      </section>
+    ))}
+  </section>
+</HomePage>

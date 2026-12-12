@@ -11,9 +11,9 @@ npm ci
 npm run dev
 ```
 
-Abra o endereço local exibido pelo Astro. A página inicial desta etapa identifica o ambiente de validação técnica.
+Abra o endereço local exibido pelo Astro para ver a página inicial do Caderno da Cristina. Ela apresenta o projeto enquanto as primeiras receitas estão em preparação.
 
-Use o link **Ver a prévia do blog de receitas** ou abra `/design-system/` nesse endereço para conferir os cartões, a ficha de receita e os estados dos componentes. O exemplo está disponível apenas no servidor de desenvolvimento.
+No servidor de desenvolvimento, abra `/previa-inicio/` para explorar a navegação com cartões de exemplo e `/design-system/` para conferir os componentes, a ficha de demonstração e seus estados. As duas rotas ficam fora do build.
 
 ### Verificações
 

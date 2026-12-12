@@ -23,6 +23,23 @@ body {
   max-inline-size: var(--dc-layout-width);
 }
 
+.skip-link {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: var(--dc-space-2);
+  inset-inline-start: var(--dc-space-2);
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--dc-touch-target);
+  padding-inline: var(--dc-space-4);
+  border: 1px solid var(--dc-line);
+  background: var(--dc-surface);
+}
+
+.skip-link:not(:focus) {
+  clip-path: inset(50%);
+}
+
 h1,
 h2,
 h3 {

@@ -20,10 +20,18 @@ A etapa 2.2 formalizou tokens, estilos base, cartão e seção de receita. Execu
 
 A etapa 3.1 registrou o mapa de navegação em [UX.md](docs/UX.md). O cabeçalho usa o link da marca e a entrada Receitas quando houver conteúdo disponível. A home usa âncoras para os três grupos. A ficha futura tem atalhos para ingredientes e preparo e retorno ao catálogo. Um protótipo sem JavaScript confirmou os fluxos em celular, desktop, raiz e subdiretório.
 
+## Página inicial e navegação — 12/12/2026
+
+A etapa 3.2 implementou a [página inicial](src/components/home-page.astro) com capa ilustrativa, atalho de teclado e conteúdo sobre o caderno. Por enquanto, o catálogo está em preparação. O componente pode receber cartões de fichas disponíveis, agrupados pelo [vocabulário de categorias](src/data/recipe-categories.ts).
+
+Execute `npm run dev` para ver a raiz e a rota `/previa-inicio/`, que demonstra os cartões e os destinos. O build entrega a home e a 404. As duas prévias de desenvolvimento retornam 404 na saída estática. Os testes locais de navegação, foco e imagem passaram em quatro larguras, com JavaScript desativado, na raiz e em subdiretório. Consulte a [cobertura](docs/TESTING.md).
+
+O trabalho da etapa 3.2 está em `main` local. Na última verificação remota, `origin/main` estava em `6af6d33`, a CI desse commit passou e o repositório permaneceu privado. O deploy tem autorização própria.
+
 ## Retomada
 
 1. Siga o protocolo de [AGENTS.md](AGENTS.md) e reconcilie [STATUS.md](STATUS.md) com o Git local.
 2. Leia a [comparação de arquiteturas](docs/ARCHITECTURE.md), o [plano de hospedagem](docs/DEPLOYMENT.md), a [proposta de dados](docs/DATA-MODEL.md) e o [roadmap](ROADMAP.md).
 3. Consulte as duas fichas com acesso parcial no [índice de referências](Referências/README.md) se uma decisão exigir detalhes de suas páginas iniciais.
-4. Confira [DECISIONS.md](DECISIONS.md) e [STATUS.md](STATUS.md). Aguarde autorização expressa para a etapa 3.2. Implemente a home com os componentes aprovados, preserve o caminho base e mostre apenas links com destino disponível. Preserve a visibilidade privada e mantenha o deploy sujeito a autorização própria.
+4. Confira [DECISIONS.md](DECISIONS.md) e [STATUS.md](STATUS.md). Aguarde autorização expressa para a etapa 4.1. Nela, valide a proposta de dados e prepare a coleção e o fluxo editorial. As fichas e o fluxo com receitas reais pertencem à 4.2. Preserve a visibilidade privada e mantenha o deploy sujeito a autorização própria.
 5. Na próxima atualização do Astro ou do SVGO, reavalie o ajuste temporário registrado em D016 e repita a auditoria e o teste de otimização.
