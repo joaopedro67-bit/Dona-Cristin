@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## Preparação da publicação e dos comentários — 12/12/2026
+
+- Integração opcional de comentários e reações pelo GitHub Discussions com giscus.
+- Renderização editorial de estimativas com fontes e imagens ilustrativas identificadas para fichas liberadas com revisão por referências.
+- Preparação da entrega em repositório público separado, com marcador para publicar os ativos Astro pelo GitHub Pages.
+
 ## Busca inicial e ampliação do catálogo — 12/12/2026
 
 - Lupa no cabeçalho e busca estática por título, ingrediente, descrição e tipo de prato.

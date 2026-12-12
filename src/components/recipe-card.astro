@@ -27,15 +27,20 @@ const cover = photo && (await getRecipePhoto(photo, true, previewAsset));
 
 <article class="recipe-card">
   {cover ? (
-    <img
-      class="recipe-card__cover"
-      {...cover.attributes}
-      src={cover.src}
-      srcset={cover.srcSet.attribute}
-      alt=""
-      loading="lazy"
-      decoding="async"
-    />
+    <figure class="recipe-card__media">
+      <img
+        class="recipe-card__cover"
+        {...cover.attributes}
+        src={cover.src}
+        srcset={cover.srcSet.attribute}
+        alt=""
+        loading="lazy"
+        decoding="async"
+      />
+      {cover.illustrative && (
+        <figcaption>Imagem ilustrativa gerada por IA</figcaption>
+      )}
+    </figure>
   ) : (
     Astro.slots.has("image") && (
       <div class="recipe-card__media">
@@ -80,9 +85,15 @@ const cover = photo && (await getRecipePhoto(photo, true, previewAsset));
     min-block-size: var(--dc-touch-target);
   }
 
-  .recipe-card__media,
-  .recipe-card__cover {
+  .recipe-card__media {
     border-bottom: 1px solid var(--dc-line);
+    margin: 0;
+  }
+
+  .recipe-card__media figcaption {
+    padding: var(--dc-space-1) var(--dc-space-4);
+    color: var(--dc-text-muted);
+    font-size: 0.8rem;
   }
 
   .recipe-card__cover {

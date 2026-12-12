@@ -69,3 +69,9 @@ Após a implementação, execute a verificação pertinente antes de concluir ca
 - No Chrome, os doze cartões carregaram suas imagens em 320, 375 e 1280 px, na raiz e sob `/validacao-local/`. Foram verificados a abertura da lupa por teclado, a consulta sem acentos, a ausência de resultados, a restauração da consulta após recarregar e a lista em HTML com JavaScript desativado.
 - Um build isolado com fichas sintéticas confirmou a busca pública nos dois caminhos base. A página listou somente a ficha publicada e indexável. A rota de busca editorial respondeu 404 e nenhuma ilustração de rascunho entrou no artefato.
 - Prettier, ESLint, Astro Check e sete testes automatizados passaram, incluindo correspondência por ingrediente e prioridade para títulos.
+
+## Preparação do lançamento público
+
+- Um build isolado no caminho planejado gerou as doze receitas, a busca, a home, a 404, `.nojekyll` e treze canônicas no sitemap. As estimativas e as ilustrações receberam identificação e ficaram fora de JSON-LD Recipe.
+- Com identificadores de teste do giscus, o Chrome confirmou que a abertura da seção dispara uma única solicitação, usa o ID da receita e oferece um link alternativo quando o carregamento falha. A verificação no serviço real depende da instalação no repositório público.
+- Prettier, ESLint, Astro Check e oito testes automatizados passaram. O build padrão continua excluindo o catálogo editorial de desenvolvimento.

@@ -99,11 +99,11 @@ const photo = z
   })
   .refine(
     ({ src, illustrative }) =>
-      src.startsWith("src/previews/") === Boolean(illustrative),
+      !src.startsWith("src/previews/") || illustrative === true,
     {
       path: ["src"],
       message:
-        "Guarde ilustrações na pasta de prévia e fotos verificadas nos ativos públicos.",
+        "Uma imagem na pasta de prévia deve ser identificada como ilustrativa.",
     },
   );
 
@@ -139,13 +139,10 @@ const review = z.strictObject({
   reviewerId: identifier.optional(),
   reviewedAt: date.optional(),
   evidenceRef: identifier.optional(),
+  basis: z.enum(["referencias", "preparo-observado"]).optional(),
 });
 
-const editorialFields = {
-  description: text,
-  categoryId: z.enum(recipeCategories.map(({ id }) => id)),
-  ingredients: z.array(ingredient).min(1),
-  steps: z.array(step).min(1),
+const preparationFields = {
   prepMinutes: minutes,
   cookMinutes: minutes,
   totalMinutes: minutes,
@@ -155,6 +152,13 @@ const editorialFields = {
     note: text.optional(),
   }),
   difficulty: z.enum(["facil", "media", "dificil"]),
+};
+
+const editorialFields = {
+  description: text,
+  categoryId: z.enum(recipeCategories.map(({ id }) => id)),
+  ingredients: z.array(ingredient).min(1),
+  steps: z.array(step).min(1),
   authorId: identifier,
   origin: z.strictObject({
     kind: z.enum(["propria", "licenciada"]),
@@ -166,6 +170,7 @@ const editorialFields = {
 export const recipeSchema = z
   .strictObject({
     ...z.object(editorialFields).partial().shape,
+    ...z.object(preparationFields).partial().shape,
     id: identifier,
     slug: identifier,
     title: text,
@@ -195,9 +200,13 @@ export const recipeSchema = z
 
     const { status } = recipe.review;
     if (status === "aprovado" || status === "publicado") {
+      const expectedFields =
+        recipe.review.basis === "referencias"
+          ? { ...editorialFields, estimate }
+          : { ...editorialFields, ...preparationFields };
       for (const field of Object.keys(
-        editorialFields,
-      ) as (keyof typeof editorialFields)[]) {
+        expectedFields,
+      ) as (keyof typeof recipe)[]) {
         if (recipe[field] === undefined) {
           issue([field], "Campo obrigatório para ficha aprovada ou publicada.");
         }

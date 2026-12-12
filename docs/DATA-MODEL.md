@@ -12,15 +12,15 @@ A coleção [`receitas`](../src/content.config.ts) carrega uma ficha `.yaml` ou 
 | `steps[]` | Lista em ordem de preparo | Cada passo tem `instruction` e pode incluir `ingredientIds` e `photoIds`. Os IDs devem existir na mesma ficha |
 | `prepMinutes`, `cookMinutes`, `totalMinutes` | Minutos inteiros, a partir de zero | O total deve cobrir a etapa mais longa. Se diferir da soma, `timeNote` explica espera ou sobreposição |
 | `yield` | `quantity`, `unit` e `note` opcional | Quantidade positiva e unidade conforme rendimento observado |
-| `estimate` | Intervalos de preparo, cozimento e tempo total, rendimento em texto e fontes HTTPS | Estimativas de planejamento exibidas só na prévia. Os campos verificados da ficha continuam obrigatórios para aprovação e publicação |
+| `estimate` | Intervalos de preparo, cozimento e tempo total, rendimento em texto e fontes HTTPS | Estimativas para prévias e fichas publicadas com `review.basis: referencias`. A ficha identifica os valores como estimativas e oferece os links das fontes |
 | `difficulty` | `facil`, `media` ou `dificil` | Critérios editoriais pendentes de calibração com o lote piloto |
-| `photos[]` | `id`, `src`, dimensões, `alt`, `credit`, `license`, `role` e `illustrative` opcional | IDs únicos, até uma foto `principal` e papéis adicionais `preparo` e `galeria`. Guarde ilustrações em `src/previews/assets/receitas/` e fotos liberadas em `src/assets/receitas/`. O caminho `src` é relativo à raiz, com nome em minúsculas e extensão WebP, AVIF, JPEG ou PNG |
+| `photos[]` | `id`, `src`, dimensões, `alt`, `credit`, `license`, `role` e `illustrative` opcional | IDs únicos, até uma foto `principal` e papéis adicionais `preparo` e `galeria`. O caminho `src` é relativo à raiz. Mantenha as ilustrações de prévia em `src/previews/assets/receitas/` e os ativos liberados em `src/assets/receitas/`. A legenda identifica ilustrações publicadas |
 | `nutrition` | `basis`, `source`, `method`, `verifiedAt` e uma lista `values` de valores com `name`, `value` e `unit` | Opcional. Registrar a base e o método de cálculo ou medição. Omitir estimativas sem verificação |
 | `dietary[]`, `allergens[]` | Alegação ou alergênico com `evidence` contendo `source` e `verifiedAt` | Ausência de registro significa desconhecido. A ficha distingue `presente`, `risco-contato-cruzado` e `ausencia-verificada` |
 | `authorId`, `origin`, `license` | Identificador editorial do autor, origem com `kind` e `reference`, licença com `name` e `reference` | Origem `propria` ou `licenciada`. Direitos registrados para aprovação e publicação. As fotos usam a mesma estrutura de licença |
 | `publishedAt`, `updatedAt` | Datas de calendário em `AAAA-MM-DD` | Data obrigatória para `publicado` e mantida em fichas publicadas que forem arquivadas. A atualização e a última revisão seguem ordem cronológica |
 | `seo` | `title`, `description`, `socialPhotoId` e `indexable`, todos opcionais | Foto social deve existir na ficha. A indexabilidade fica separada da liberação editorial. As rotas futuras cuidam de canônicas e indexação |
-| `review` | `status`, `reviewerId`, `reviewedAt` e `evidenceRef` | Estados `rascunho`, `em-revisao`, `aprovado`, `publicado` e `arquivado`. Responsável, data e referência são obrigatórios para aprovar ou publicar |
+| `review` | `status`, `reviewerId`, `reviewedAt`, `evidenceRef` e `basis` opcional | Estados `rascunho`, `em-revisao`, `aprovado`, `publicado` e `arquivado`. Responsável, data e referência são obrigatórios para aprovar ou publicar. Use `referencias` para fichas com estimativas apoiadas em fontes e `preparo-observado` para dados medidos. Quando `basis` está ausente, a ficha aprovada ou publicada exige os dados medidos |
 
 ## Quantidades
 

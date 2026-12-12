@@ -20,7 +20,7 @@ A [capa da página inicial](../src/assets/mesa-brasileira.webp) foi criada para 
 
 ## Ilustrações das seis receitas piloto
 
-O ImageGen integrado gerou uma imagem para cada preparo em 12/12/2026. As versões WebP de 1080 × 810 px aparecem nos cartões e nas fichas da prévia editorial. Cada ficha identifica a imagem como gerada por IA. O campo `illustrative` restringe essas imagens à prévia e preserva a exigência de revisão da fotografia para o lançamento.
+O ImageGen integrado gerou uma imagem para cada preparo em 12/12/2026. As versões WebP de 1080 × 810 px aparecem nos cartões e nas fichas da prévia editorial. Cada ficha identifica a imagem como gerada por IA. O campo `illustrative` controla a legenda. Uma versão liberada para publicação deve sair da pasta de ativos da prévia e manter a indicação de origem.
 
 - [arroz de lentilha](../src/previews/assets/receitas/arroz-de-lentilha-ilustracao.webp)
 - [macarrao com abobrinha](../src/previews/assets/receitas/macarrao-com-abobrinha-ilustracao.webp)

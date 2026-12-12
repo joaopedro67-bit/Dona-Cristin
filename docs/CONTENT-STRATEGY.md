@@ -14,6 +14,8 @@ Começar com um conjunto aprovado de receitas brasileiras úteis no dia a dia. A
 
 A geração assistida pode apoiar pautas e revisão. Todo texto publicável passa por validação humana. Use um registro de pauta com responsável, evidência, direitos e data de revisão. Para conteúdo econômico, registrar moeda, praça, data e método de cálculo antes de exibir valores.
 
+Quando o preparo foi revisado por referências, use `review.basis: referencias` e registre as fontes junto aos tempos e rendimentos estimados. Imagens ilustrativas liberadas devem ter legenda de origem. Quando houver medições em cozinha, registre os dados observados na ficha e use `review.basis: preparo-observado`.
+
 ## Lote piloto da etapa 4.2
 
 As seis fichas foram redigidas para a prévia editorial. As quantidades são propostas de preparo. Os tempos e rendimentos são estimativas próprias com referências de receitas semelhantes, consultadas em 12/12/2026 e vinculadas em cada ficha. O tempo total contempla esperas e etapas simultâneas quando aplicáveis. As imagens dos pratos foram geradas para ilustrar os rascunhos. O teste de cozinha determina as medidas finais, os tempos, o rendimento e a dificuldade. Cada ficha permanece em `rascunho` até a revisão.

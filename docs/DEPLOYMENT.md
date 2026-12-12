@@ -21,11 +21,21 @@ O repositório `joaopedro67-bit/Dona-Cristina` deve permanecer privado. Isso per
 
 ## Preparação de lançamento da etapa 4.2
 
-O lote precisa de testes de cozinha, revisão editorial e fotos com direitos registrados. A relação de testes por ficha está no [fluxo editorial](CONTENT-STRATEGY.md). Após a liberação do lote, validar o sitemap, as canônicas e as imagens com a origem confirmada. O primeiro deploy depende de autorização expressa.
+O lote usa revisão editorial e ativos com direitos registrados. As fichas baseadas em referências mostram tempos estimados e identificam imagens ilustrativas. A relação de testes para substituir estimativas por medidas está no [fluxo editorial](CONTENT-STRATEGY.md). Após a liberação do lote, validar o sitemap, as canônicas e as imagens com a origem confirmada.
 
 Mantenha o repositório privado. A primeira opção continua sendo GitHub Pages se o plano atual da conta já aceitar Pages para repositórios privados. Caso o plano não ofereça essa opção, avaliar o envio manual do artefato estático para Cloudflare Workers Static Assets, com custos e termos verificados antes da escolha. [Disponibilidade do GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#who-can-use-this-feature). [Ativos estáticos do Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/).
 
 Em 12/12/2026, uma consulta autenticada confirmou que o repositório continua privado e o Pages está inativo. A API de Pages respondeu HTTP 403 por falta de permissão do token atual. A conta e o destino precisam liberar Pages antes de verificar uma URL pública. Se o plano for Free, a opção com GitHub Pages é um repositório público separado com somente o artefato estático revisado, sujeito à escolha do proprietário. [Permissões da API do GitHub Pages](https://docs.github.com/en/rest/pages/pages).
+
+## Destino público autorizado
+
+O proprietário autorizou tornar o site público em 12/12/2026. O destino escolhido é um repositório de entrega separado, com o nome planejado `joaopedro67-bit/Dona-Cristina-Site`. O repositório de código, o histórico de trabalho e os rascunhos permanecem no ambiente privado. A tentativa de criar o repositório pelo token atual recebeu HTTP 403. O navegador abriu a página de login do GitHub.
+
+Após a autenticação do proprietário, criar o projeto de entrega e confirmar nome, visibilidade e caminho base. Publicar apenas o conteúdo de `dist/` no repositório de entrega. Para publicação a partir da raiz de uma branch, manter `.nojekyll` no artefato, como já prevê a pasta `public/`. Essa configuração preserva os arquivos de `_astro/`. Verificar o HTTPS, a lupa, o sitemap, as imagens e a 404 no endereço que o Pages retornar. [Criar um site do GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site).
+
+## Configuração dos comentários
+
+Ativar GitHub Discussions no repositório de entrega, instalar o giscus apenas nesse repositório e criar uma categoria de comentários de receitas. Obter os valores pelo configurador oficial e passá-los ao build como `PUBLIC_GISCUS_REPO`, `PUBLIC_GISCUS_REPO_ID`, `PUBLIC_GISCUS_CATEGORY` e `PUBLIC_GISCUS_CATEGORY_ID`. São identificadores da integração e devem conter somente os valores públicos necessários. O identificador permanente da receita liga a ficha à discussão. A ficha envia a primeira solicitação ao giscus ao abrir **Comentários e elogios**. [Configurar o giscus](https://giscus.app/).
 
 ## Workflows da etapa 1.2
 

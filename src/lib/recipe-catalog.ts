@@ -39,8 +39,8 @@ export function publishedRecipeBase(home: string) {
 
 export function principalPhoto(recipe: Recipe, preview: boolean) {
   return recipe.photos?.find(
-    ({ role, illustrative }) =>
-      role === "principal" && (preview || !illustrative),
+    ({ role, src }) =>
+      role === "principal" && (preview || !src.startsWith("src/previews/")),
   );
 }
 

@@ -9,6 +9,7 @@ import {
 } from "../lib/recipe-catalog";
 import { formatIngredient, groupIngredients } from "../lib/recipe-ingredients";
 import { getRecipePhoto } from "../lib/recipe-photo";
+import RecipeComments from "./recipe-comments.astro";
 import RecipeSection from "./recipe-section.astro";
 import SiteHeader from "./site-header.astro";
 
@@ -21,7 +22,8 @@ interface Props {
 
 const { recipe, homeHref, preview = false, previewAsset } = Astro.props;
 const searchHref = `${import.meta.env.BASE_URL}${preview ? "previa-busca/" : "busca/"}`;
-const estimate = preview ? recipe.estimate : undefined;
+const fromReferences = recipe.review.basis === "referencias";
+const estimate = preview || fromReferences ? recipe.estimate : undefined;
 function minuteRange([min, max]: [number, number]) {
   return min === max ? `${min} min` : `${min} a ${max} min`;
 }
@@ -68,7 +70,7 @@ const socialImage =
     : undefined;
 
 const structuredData =
-  indexable && canonical && photo
+  indexable && canonical && photo && !photo.illustrative && !fromReferences
     ? JSON.stringify({
         "@context": "https://schema.org",
         "@type": "Recipe",
@@ -160,7 +162,8 @@ const structuredData =
             ))}
           </dl>
         )}
-        {recipe.prepMinutes !== undefined &&
+        {!estimate &&
+          recipe.prepMinutes !== undefined &&
           recipe.cookMinutes !== undefined && (
             <p class="recipe-note">
               {recipe.prepMinutes} min de preparo e {recipe.cookMinutes} min de
@@ -230,6 +233,9 @@ const structuredData =
         </ol>
       </RecipeSection>
     </div>
+    {!preview && recipe.review.status === "publicado" && (
+      <RecipeComments recipeId={recipe.id} />
+    )}
     <a class="catalog-return" href={`${homeHref}#receitas`}>
       Todas as receitas
     </a>

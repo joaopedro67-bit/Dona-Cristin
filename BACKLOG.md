@@ -13,5 +13,5 @@ Itens propostos para triagem. Consulte o [roadmap](ROADMAP.md) para dependência
 | 7 | Favoritos e preferências locais, com opção de limpeza |
 | 8 | Coleções temáticas, sugestões de refeições, guias regionais e conteúdo editorial |
 | 9–10 | Monitorar indexação, desempenho, acessibilidade e revisão de conteúdo |
-| 11 | Comentários e elogios por receita, com escolha do serviço e da moderação pendentes |
+| 11 | Ativar o giscus no repositório público de entrega e verificar a moderação das discussões |
 | 11 | Planejamento semanal, substituições de ingredientes revisadas e avaliação de recursos adicionais |

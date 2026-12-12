@@ -10,8 +10,8 @@ Minimizar a coleta. Propor a primeira versão sem conta, rastreadores próprios,
 - Avaliar cookies e ferramentas de terceiros antes de adotá-los. Definir sinalização e mecanismos de escolha adequados às finalidades e bases legais.
 - Guardar dados privados fora dos fontes publicáveis e revisar o build. Usar este documento como registro de planejamento. Elaborar o aviso de privacidade com os fatos do serviço.
 
-## Comentários e reações em avaliação
+## Comentários e reações
 
-O proprietário solicitou comentários nas receitas. Uma opção é GitHub Discussions com giscus em um repositório público separado do código. Visitantes precisariam de conta GitHub, e perfil e comentário seriam públicos. A equipe moderaria as discussões no GitHub. A alternativa sem conta GitHub exige um serviço de recebimento e moderação para tratar spam e pedidos de remoção. A configuração e o aviso de privacidade dependem da opção escolhida. [Requisitos do giscus](https://giscus.app/).
+Os comentários das receitas usam GitHub Discussions com giscus quando a integração está configurada. Visitantes entram com conta GitHub, e perfil e comentário são públicos. A equipe modera as discussões no GitHub. A ficha informa a natureza pública dos comentários e carrega o recurso quando o visitante abre a seção. Antes da publicação, registrar o endereço, os dados efetivamente tratados e o canal para pedidos de remoção. [Requisitos do giscus](https://giscus.app/).
 
 [Texto oficial da LGPD](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm).

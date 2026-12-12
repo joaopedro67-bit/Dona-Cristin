@@ -16,7 +16,7 @@ Use conteúdo original que responda à tarefa de quem cozinha. Informe autoria, 
 
 O HTML da ficha inclui título e descrição. Quando o build recebe a origem oficial, a ficha publicada ganha canônica absoluta e Open Graph. O título social usa os metadados da ficha e a foto principal serve de imagem social quando uma foto específica estiver ausente. Páginas de prévia, a 404 e a home com catálogo vazio usam `noindex`.
 
-Fichas indexáveis com fotografia principal recebem JSON-LD `Recipe` com os ingredientes, as instruções e as informações de preparo visíveis. O build valida a existência e as dimensões das fotos que a ficha renderiza. As estimativas e as imagens ilustrativas do piloto ficam nas prévias. Antes do lançamento, conferir canônicas, URLs de imagens e elegibilidade dos dados estruturados no destino. [Requisitos de Recipe no Google](https://developers.google.com/search/docs/appearance/structured-data/recipe).
+Fichas indexáveis com preparo observado e fotografia do prato recebem JSON-LD `Recipe` com os ingredientes, as instruções e as informações de preparo visíveis. Fichas baseadas em referências podem exibir estimativas com fontes e imagens ilustrativas identificadas no HTML. Essas fichas ficam fora da geração de JSON-LD `Recipe`. O build valida a existência e as dimensões das imagens que renderiza. Antes do lançamento, conferir canônicas, URLs de imagens e elegibilidade dos dados estruturados no destino. [Requisitos de Recipe no Google](https://developers.google.com/search/docs/appearance/structured-data/recipe).
 
 ## Sitemap
 

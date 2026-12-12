@@ -186,3 +186,35 @@ test("mantém estimativas de planejamento separadas de dados verificados", () =>
     "yield",
   );
 });
+
+test("permite publicação baseada em referências com estimativas explícitas", () => {
+  const recipe = { ...complete };
+  for (const field of [
+    "prepMinutes",
+    "cookMinutes",
+    "totalMinutes",
+    "yield",
+    "difficulty",
+  ]) {
+    delete recipe[field];
+  }
+  const estimate = {
+    prepMinutes: [5, 5],
+    cookMinutes: [0, 0],
+    totalMinutes: [5, 5],
+    yield: "2 porções",
+    sources: [
+      { title: "Referência de teste", url: "https://receita.example/" },
+    ],
+  };
+  const withReferences = {
+    ...recipe,
+    estimate,
+    review: { ...recipe.review, basis: "referencias" },
+  };
+  const published = recipeSchema.parse(withReferences);
+  assert.equal(published.totalMinutes, undefined);
+  assert.equal(published.difficulty, undefined);
+  assert.equal(published.estimate.yield, estimate.yield);
+  expectErrors({ ...withReferences, estimate: undefined }, "estimate");
+});

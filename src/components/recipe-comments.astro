@@ -1,0 +1,108 @@
+---
+interface Props {
+  recipeId: string;
+}
+
+const { recipeId } = Astro.props;
+const {
+  PUBLIC_GISCUS_REPO: repo,
+  PUBLIC_GISCUS_REPO_ID: repoId,
+  PUBLIC_GISCUS_CATEGORY: category,
+  PUBLIC_GISCUS_CATEGORY_ID: categoryId,
+} = import.meta.env;
+const configured =
+  repo && /^[\w-]+\/[\w.-]+$/u.test(repo) && repoId && category && categoryId;
+---
+
+{configured && (
+  <details
+    class="recipe-comments"
+    data-comments
+    data-repo={repo}
+    data-repo-id={repoId}
+    data-category={category}
+    data-category-id={categoryId}
+    data-term={recipeId}
+  >
+    <summary>Comentários e elogios</summary>
+    <p>
+      Os comentários são públicos. Entre com sua conta do GitHub para escrever.
+    </p>
+    <p role="status" data-comments-status></p>
+    <a
+      href={`https://github.com/${repo}/discussions`}
+      data-comments-fallback
+      hidden
+    >
+      Abrir discussões no GitHub
+    </a>
+    <noscript>
+      <a href={`https://github.com/${repo}/discussions`}>
+        Abrir discussões no GitHub
+      </a>
+    </noscript>
+    <div class="giscus"></div>
+    <script is:inline>
+      const comments = document.currentScript.closest("[data-comments]");
+      function loadComments() {
+        if (!comments.open) return;
+        comments.removeEventListener("toggle", loadComments);
+
+        const status = comments.querySelector("[data-comments-status]");
+        const fallback = comments.querySelector("[data-comments-fallback]");
+        const widget = document.createElement("script");
+        widget.src = "https://giscus.app/client.js";
+        widget.crossOrigin = "anonymous";
+        widget.async = true;
+        Object.assign(widget.dataset, {
+          repo: comments.dataset.repo,
+          repoId: comments.dataset.repoId,
+          category: comments.dataset.category,
+          categoryId: comments.dataset.categoryId,
+          term: comments.dataset.term,
+          mapping: "specific",
+          strict: "1",
+          reactionsEnabled: "1",
+          emitMetadata: "0",
+          inputPosition: "top",
+          theme: "light",
+          lang: "pt",
+        });
+        status.textContent = "Carregando comentários…";
+        widget.addEventListener("load", () => {
+          status.textContent = "";
+        });
+        widget.addEventListener("error", () => {
+          status.textContent = "Os comentários estão indisponíveis.";
+          fallback.hidden = false;
+        });
+        comments.append(widget);
+      }
+      comments.addEventListener("toggle", loadComments);
+    </script>
+  </details>
+)}
+
+<style>
+  .recipe-comments {
+    margin-block-start: var(--dc-space-6);
+    padding: var(--dc-space-4);
+    border-block-start: 1px solid var(--dc-line);
+  }
+
+  .recipe-comments summary {
+    min-block-size: var(--dc-touch-target);
+    padding-block: var(--dc-space-2);
+    color: var(--dc-action);
+    font: 400 1.4rem/1.2 var(--dc-font-heading);
+    cursor: pointer;
+  }
+
+  .recipe-comments p {
+    margin-block: var(--dc-space-2);
+  }
+
+  [data-comments-status]:empty {
+    display: none;
+  }
+</style>

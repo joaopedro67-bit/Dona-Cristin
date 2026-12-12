@@ -56,10 +56,16 @@ O proprietário solicitou o endereço GitHub Pages, mais receitas com imagens, u
 
 A consulta autenticada confirmou o repositório privado com Pages inativo. A API de configuração respondeu HTTP 403 pelo escopo da credencial atual. O proprietário recebeu as opções de publicar o artefato em um repositório público separado ou usar um plano elegível no repositório privado. Também foi consultado sobre comentários via GitHub Discussions ou por formulário moderado. Os dois itens dependem dessa definição e da configuração do destino.
 
+## Publicação autorizada — 12/12/2026
+
+O proprietário autorizou que o site seja público. O destino planejado é `joaopedro67-bit/Dona-Cristina-Site`, separado do código. O token salvo recebeu HTTP 403 ao tentar criá-lo. A aba de login do GitHub ficou aberta para o proprietário se autenticar. Retomar pela criação desse repositório, configurar Pages e Discussions e instalar o giscus apenas ali.
+
+O código já aceita fichas revisadas com referências, mantendo estimativas e ilustrações identificadas. Um build de teste exercitou as doze receitas sob o caminho de entrega planejado e a configuração do giscus com valores sintéticos. As fichas reais continuam em rascunho no repositório local até a preparação do artefato definitivo. Consulte as [instruções de entrega](docs/DEPLOYMENT.md).
+
 ## Retomada
 
 1. Siga o protocolo de [AGENTS.md](AGENTS.md) e reconcilie [STATUS.md](STATUS.md) com o Git local.
 2. Leia a [comparação de arquiteturas](docs/ARCHITECTURE.md), o [plano de hospedagem](docs/DEPLOYMENT.md), a [proposta de dados](docs/DATA-MODEL.md) e o [roadmap](ROADMAP.md).
 3. Consulte as duas fichas com acesso parcial no [índice de referências](Referências/README.md) se uma decisão exigir detalhes de suas páginas iniciais.
-4. Confira [DECISIONS.md](DECISIONS.md) e [STATUS.md](STATUS.md). Retome a etapa 4.2 pela revisão do lote com os registros de cozinha e os ativos autorizados. Revalide a saída com as versões finais. Mantenha o repositório privado e obtenha autorização expressa para o deploy e para a etapa 5.1.
+4. Confira [DECISIONS.md](DECISIONS.md) e [STATUS.md](STATUS.md). Retome a etapa 4.2 pela aba de login e pelo destino de entrega autorizado. Revalide as fichas e a configuração dos comentários no endereço efetivo antes de encerrar o lançamento.
 5. Na próxima atualização do Astro ou do SVGO, reavalie o ajuste temporário registrado em D016 e repita a auditoria e o teste de otimização.
