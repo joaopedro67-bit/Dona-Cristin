@@ -1,15 +1,71 @@
 # Experiência de uso
 
-## Fluxos propostos
+## Arquitetura da informação da primeira versão
 
-1. Encontrar uma receita pela navegação ou por um link de pesquisa externa.
-2. Ver informações essenciais e pular para ingredientes ou preparo.
-3. Acompanhar os passos no celular e voltar à navegação sem perder o contexto.
-4. Em fase posterior, pesquisar no catálogo, usar filtros e recuperar favoritos autorizados.
+O percurso atende quem cozinha em casa e consulta o Dona Cristina no celular. A entrada é a página inicial ou, quando o conteúdo estiver publicado e indexado, um link externo para uma receita.
 
-## Critérios a validar
+```mermaid
+flowchart TD
+    home["Início"]
+    recipes["Receitas na página inicial"]
+    main["Pratos principais"]
+    sides["Acompanhamentos"]
+    desserts["Sobremesas"]
+    recipe["Página da receita"]
+    ingredients["Ingredientes"]
+    method["Modo de preparo"]
+    outside["Link externo após publicação"]
+    home --> recipes
+    recipes --> main
+    recipes --> sides
+    recipes --> desserts
+    main --> recipe
+    sides --> recipe
+    desserts --> recipe
+    outside --> recipe
+    recipe --> ingredients
+    recipe --> method
+    recipe -->|Todas as receitas| recipes
+```
 
-- Priorizar ações culinárias no topo da página de receita. Usar rótulos específicos, títulos previsíveis e ordem de leitura coerente.
-- Evitar navegação dependente de hover. Manter alvos utilizáveis com toque e foco visível. Oferecer recuperação clara em resultados vazios, páginas 404 e ausência de JavaScript.
-- Testar acesso a ingredientes e preparo com teclado, leitor de tela, zoom e tela estreita. Na validação com pessoas, registrar se completam as tarefas, onde hesitam e quais termos geram confusão.
-- Hipótese de taxonomia inicial por tipo de prato e ocasião. Validar rótulos e agrupamentos antes de transformar em rotas públicas.
+### Navegação e destinos
+
+Todos os caminhos abaixo são relativos à base do Astro. Em um host com subdiretório, preservar o prefixo também nos links entre páginas. Uma âncora leva a uma seção da página existente.
+
+| Rótulo ou entrada | Destino relativo à base | Quando exibir |
+| --- | --- | --- |
+| Dona Cristina | `/` | Link da marca para o início. Usar o nome em texto enquanto o uso do PNG em ativos públicos depender de autorização. |
+| Receitas | `/#receitas` | Quando houver ao menos uma receita disponível. Agrupar os cartões por tipo de prato na home. |
+| Pratos principais, Acompanhamentos, Sobremesas | `/#pratos-principais`, `/#acompanhamentos`, `/#sobremesas` | Exibir somente grupos com receitas disponíveis. |
+| Título da receita | `/receitas/<slug>/` | Quando a ficha correspondente estiver liberada. A primeira entrega de páginas individuais está na fase 4. |
+| Ingredientes, Modo de preparo | `#ingredientes`, `#modo-de-preparo` | Atalhos no topo da ficha, antes das instruções. |
+| Todas as receitas | `/#receitas` | Retorno explícito da ficha ao catálogo inicial. |
+| Voltar ao início | `/` | Recuperação na página 404 existente. |
+| Busca, páginas de categoria e filtros | Fase 5 | Inserir na navegação quando houver conteúdo e destinos operacionais. |
+
+Na etapa 3.2, criar a estrutura da página inicial e os estados de apresentação. Quando o catálogo estiver vazio, manter conteúdo útil sobre o projeto e omitir os atalhos para grupos vazios. Usar dados demonstrativos identificados na prévia de desenvolvimento para verificar a navegação. Na fase 4, preencher a estrutura com receitas próprias e revisadas. A etapa 4.2 verifica os fluxos com as páginas reais antes do primeiro lançamento editorial.
+
+### Taxonomia inicial
+
+Os três tipos de prato foram aprovados no [recorte de produto](PRODUCT.md). Cada receita tem uma categoria principal. A classificação considera o papel que o prato cumpre na refeição conforme o texto editorial.
+
+| Rótulo | Identificador | O que entra |
+| --- | --- | --- |
+| Pratos principais | `pratos-principais` | Preparações apresentadas como a parte central da refeição. |
+| Acompanhamentos | `acompanhamentos` | Guarnições e preparações apresentadas para acompanhar outro prato. |
+| Sobremesas | `sobremesas` | Doces e preparações apresentadas como sobremesa, incluindo bolos doces do recorte inicial. |
+
+Se uma preparação servir a mais de um contexto, mantenha a categoria coerente com a apresentação da ficha. As seis receitas piloto podem começar com duas em cada grupo, sujeito à revisão editorial. Ocasião, região e técnica são eixos de descoberta a avaliar conforme o catálogo crescer. Subcategorias exigem vínculo com uma categoria principal e podem ser omitidas nas fichas iniciais. Consulte o [modelo de dados](DATA-MODEL.md).
+
+### Fluxos a implementar
+
+1. **Quem entra pelo início.** Aciona **Receitas**, escolhe um tipo de prato ou percorre os cartões e abre uma receita pelo título. Os cabeçalhos dos grupos seguem a mesma ordem dos atalhos.
+2. **Quem chega por um link externo.** Encontra o título e o resumo da receita, então escolhe **Ingredientes** ou **Modo de preparo**. O conteúdo essencial e os atalhos funcionam com links HTML nativos.
+3. **Quem quer continuar explorando.** Usa **Todas as receitas** para voltar à seção de receitas da home. Se abriu um endereço indisponível, usa **Voltar ao início** na 404.
+
+### Critérios de navegação
+
+- Usar o início da marca e **Receitas** na navegação principal. Manter o menu visível e permitir quebra de linha em vez de esconder um único destino em menu recolhível.
+- Nomear as regiões de navegação pelo propósito, como **Principal**, **Tipos de prato** e **Seções da receita**. Preservar a ordem de leitura e o foco visível e incluir **Pular para o conteúdo** quando houver navegação repetida.
+- Usar títulos focáveis por fragmento quando necessário, com `tabindex="-1"`, e manter os atalhos e links de retorno acessíveis por teclado.
+- Na etapa de implementação, revisar rótulos em desktop e celular e testar o conteúdo em zoom e com leitor de tela. Em testes com pessoas, observar se completam a tarefa, quais rótulos geram hesitação e como voltam ao catálogo.

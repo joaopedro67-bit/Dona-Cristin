@@ -1,6 +1,6 @@
 # Estado do projeto
 
-Atualização de 11/12/2026.
+Atualização de 12/12/2026.
 
 | Item | Estado |
 | --- | --- |
@@ -10,6 +10,7 @@ Atualização de 11/12/2026.
 | Etapa 1.2 | Concluída. CI verificada no GitHub e verificador do artefato validado em raiz e subdiretório |
 | Etapa 2.1 | Concluída. Caderno da Cristina escolhido pelo proprietário para o blog de receitas |
 | Etapa 2.2 | Concluída. Tokens, componentes, estados e prévia local do sistema visual disponíveis |
+| Etapa 3.1 | Concluída. Mapa de navegação, taxonomia e fluxos registrados. Foram verificados 24 percursos de navegação em protótipo |
 | Verificações locais | Instalação pelo lockfile, Prettier, ESLint, Astro Check e actionlint aprovados. Builds e prévias passaram na raiz e em subdiretório. O Gitleaks não reportou credenciais na revisão pré-push |
 | Dependências | Auditoria final do npm com zero vulnerabilidades reportadas. O ajuste temporário de dependências do SVGO está registrado em D016 |
 | Git | `main` acompanha `origin/main`. O primeiro push foi validado pela igualdade do commit e da árvore completa de 51 arquivos |
@@ -20,4 +21,4 @@ Atualização de 11/12/2026.
 
 ## Próxima etapa
 
-A etapa 3.1, arquitetura da informação, aguarda autorização expressa. Ela mapeará a navegação, os grupos de receitas e os caminhos de descoberta com a direção visual aprovada. Consulte [ROADMAP.md](ROADMAP.md).
+A etapa 3.2, página inicial e navegação, aguarda autorização expressa. Ela aplica o Caderno da Cristina e o [mapa de navegação](docs/UX.md). As fichas reais entram na fase 4. Consulte [ROADMAP.md](ROADMAP.md).

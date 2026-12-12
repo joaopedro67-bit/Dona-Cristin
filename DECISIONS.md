@@ -28,3 +28,10 @@
 | D022 | Aprovada em D023 | Adotar Caderno da Cristina como direção visual | Creme, vinho e tipografia editorial dialogam com a marca existente. Consulte [design system](docs/DESIGN-SYSTEM.md). |
 | D023 | Aprovado | Caderno da Cristina com visual de blog de receitas e execução da etapa 2.2 | O proprietário confirmou a direção e as cores da proposta. Os tokens e componentes são a base para as etapas posteriores. |
 | D024 | Adotado em 2.2 | Isolar os exemplos do sistema visual em uma rota de desenvolvimento | A revisão de cartões, fotos ilustrativas e estados pode ocorrer em `/design-system/`. A rota e a imagem de demonstração ficam fora do artefato estático. |
+
+## 12/12/2026
+
+| ID | Estado | Decisão ou questão | Motivo e acompanhamento |
+| --- | --- | --- | --- |
+| D025 | Aprovado no escopo | Executar 3.1, arquitetura da informação | Planejar a navegação e validar os percursos em protótipo antes de implementar a home na etapa 3.2. |
+| D026 | Adotado como base de implementação | Uma categoria principal por receita, três grupos na home e ficha com slug próprio | Manter a navegação inicial curta e oferecer acesso direto à leitura. Páginas de categorias, busca e filtros ficam na fase 5. Consulte [UX.md](docs/UX.md). |

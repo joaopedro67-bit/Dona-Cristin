@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 3.1 — Arquitetura da informação — 12/12/2026
+
+- Mapa de navegação da home até as fichas e os atalhos de ingredientes e preparo.
+- Definição dos rótulos, dos identificadores dos três grupos e dos caminhos para retorno e recuperação.
+- Prova de navegação por teclado em quatro larguras de tela, na raiz e em subdiretório.
+
 ## 2.2 — Sistema visual Caderno da Cristina — 11/12/2026
 
 - Formalização das cores de creme e vinho, da tipografia editorial, do espaçamento responsivo e dos estados de interface.

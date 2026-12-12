@@ -8,7 +8,7 @@ O Dona Cristina é uma plataforma brasileira de receitas e gastronomia, com cont
 
 **Público inicial.** Pessoas que cozinham em casa no Brasil e consultam receitas no celular.
 
-**Primeira entrega editorial.** Página inicial, navegação básica e seis receitas próprias e revisadas, distribuídas entre pratos principais, acompanhamentos e sobremesas. Usar os grupos para organizar os links na home. A taxonomia final e seus rótulos serão validados na etapa 3.1. Páginas de categorias, busca e filtros pertencem à fase 5. Ferramentas de cozinha, favoritos e contas ficam para avaliação nas fases correspondentes.
+**Primeira entrega editorial.** Página inicial, navegação básica e seis receitas próprias e revisadas, distribuídas entre pratos principais, acompanhamentos e sobremesas. Os grupos organizam os links na home conforme a [arquitetura da informação](UX.md). Páginas de categorias, busca e filtros pertencem à fase 5. Ferramentas de cozinha, favoritos e contas ficam para avaliação nas fases correspondentes.
 
 **Critério de aceite.** Em uma tela estreita e por teclado, a pessoa encontra uma receita na página inicial e chega a ingredientes e preparo por links diretos. Cada receita traz medidas, tempos e rendimento testados, autoria e origem, fotografia com direitos verificados e instruções legíveis. O conteúdo culinário essencial está disponível sem JavaScript. Se a produção das seis receitas exigir um prazo maior, revisar a quantidade com o proprietário antes de redefinir a entrega.
 

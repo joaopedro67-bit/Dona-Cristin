@@ -15,6 +15,7 @@
 - A CI valida o build na raiz e em subdiretório. A publicação no Pages tem acionamento manual, usa a origem e a base informadas pelo GitHub e depende de autorização do proprietário. Consulte [o guia de operação](docs/DEPLOYMENT.md).
 - O repositório de destino é `joaopedro67-bit/Dona-Cristina`. Sua visibilidade deve permanecer privada conforme decisão do proprietário.
 - O proprietário aprovou Caderno da Cristina como direção visual de blog de receitas, com creme e vinho, títulos em Georgia e texto em fonte do sistema. Consulte o [design system](docs/DESIGN-SYSTEM.md) para aplicar a identidade aprovada.
+- A navegação inicial organiza as receitas em três grupos na home e usa uma ficha por slug. A [arquitetura da informação](docs/UX.md) registra os rótulos, os destinos relativos à base e a classificação editorial.
 
 ## Convenção de estado
 

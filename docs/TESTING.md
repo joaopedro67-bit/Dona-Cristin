@@ -29,3 +29,9 @@ Após a implementação, execute a verificação pertinente antes de concluir ca
 - Prettier, ESLint e Astro Check aprovados. Builds estáticos e prévias em raiz e subdiretório conferidos. `/design-system/` retornou 404 na prévia de produção e a amostra de fotografia ficou fora de `dist/`.
 - No Chrome, a prévia de desenvolvimento passou em 320, 375, 1024 e 1280 px na raiz e em 375 px sob `/validacao-local/`. Foram conferidos os estilos computados, o texto alternativo e o carregamento da foto, a ausência de rolagem horizontal e a navegação por teclado com JavaScript desativado.
 - Botões desabilitados, estado de carregamento e aviso de erro foram inspecionados na amostra. Navegação e testes de leitores de tela da aplicação serão retomados quando houver fluxos reais.
+
+## Cobertura local da etapa 3.1
+
+- No Chrome, um protótipo em HTML sem JavaScript foi verificado por teclado em 320, 375, 1024 e 1280 px, na raiz e sob `/validacao-local/`. Nas oito combinações, os percursos dos três grupos chegaram à ficha, a ingredientes, ao modo de preparo e ao retorno ao catálogo, sem rolagem horizontal.
+- A prova também cobriu chegada direta à ficha, recuperação da 404, ausência de atalhos quando o catálogo está vazio, link para pular ao conteúdo e foco nos destinos de navegação.
+- A prova foi técnica, com destinos simulados. Repetir a validação com as páginas implementadas e realizar a revisão com leitores de tela e pessoas do público-alvo nas fases correspondentes.

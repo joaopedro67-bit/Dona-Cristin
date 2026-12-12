@@ -2,7 +2,7 @@
 
 ## Arquitetura e indexação propostas
 
-- Renderizar HTML semântico em `pt-BR`, com título principal, landmarks e links navegáveis. Organizar categorias, subcategorias e receitas com rótulos consistentes e breadcrumbs visíveis. Proposta de caminhos sob a base do site, `receitas/<slug>/` e `categorias/<slug>/`, sujeita à validação de taxonomia.
+- Renderizar HTML semântico em `pt-BR`, com título principal, landmarks e links navegáveis. Usar `receitas/<slug>/` sob a base do site para fichas e âncoras na home para os grupos iniciais. Páginas próprias em `categorias/<slug>/` ficam para a fase 5. Tratar fragmentos como navegação dentro da página e registrar no sitemap apenas a URL canônica da página. Consulte a [arquitetura da informação](UX.md).
 - Definir título, descrição, canônica absoluta e Open Graph por página elegível. Gerar imagens compartilháveis com URL absoluta e texto alternativo quando aplicável. Padronizar barra final, evitar versões duplicadas e alinhar links e canônicas ao sitemap.
 - Gerar sitemap XML com URLs públicas, canônicas e indexáveis. Excluir rascunhos, 404 e páginas combinatórias de filtros sem curadoria. Enviar o sitemap na propriedade de prefixo de URL do Search Console quando o destino estiver confirmado. [Sitemaps](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap).
 - Publicar `robots.txt` na raiz da origem quando controlada. Em um projeto Pages servido sob subdiretório, um arquivo sob a base do projeto não serve como regra da origem. Se a raiz estiver fora do controle, enviar o sitemap pelo Search Console e aplicar controles de indexação por página quando pertinentes. [Localização do robots.txt](https://developers.google.com/crawling/docs/robots-txt/create-robots-txt).
