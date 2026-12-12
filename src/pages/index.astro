@@ -10,4 +10,8 @@ const entries = await getPublishedRecipes();
 const home = import.meta.env.BASE_URL;
 ---
 
-<HomePage recipes={recipeCards(entries, publishedRecipeBase(home))} indexable />
+<HomePage
+  recipes={recipeCards(entries, publishedRecipeBase(home))}
+  searchHref={`${home}busca/`}
+  indexable
+/>

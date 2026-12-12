@@ -13,4 +13,8 @@ const recipes = await Promise.all(
 );
 ---
 
-<HomePage homeHref={home} recipes={recipes} />
+<HomePage
+  homeHref={home}
+  recipes={recipes}
+  searchHref={`${import.meta.env.BASE_URL}previa-busca/`}
+/>

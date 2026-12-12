@@ -1,0 +1,179 @@
+---
+import type { Recipe } from "../lib/recipe-catalog";
+import Document from "../layouts/document.astro";
+import { recipeCategories } from "../data/recipe-categories";
+import SiteHeader from "./site-header.astro";
+
+interface Props {
+  recipes: readonly Recipe[];
+  homeHref: string;
+  searchHref: string;
+  recipeBase: string;
+  hasRecipes: boolean;
+}
+
+const { recipes, homeHref, searchHref, recipeBase, hasRecipes } = Astro.props;
+const items = recipes.toSorted((a, b) =>
+  a.title.localeCompare(b.title, "pt-BR"),
+);
+---
+
+<Document title="Buscar receitas | Dona Cristina">
+  <SiteHeader
+    slot="header"
+    homeHref={homeHref}
+    searchHref={searchHref}
+    hasRecipes={hasRecipes}
+    isSearch
+  />
+  <h1>Buscar receitas</h1>
+  {items.length > 0 ? (
+    <div data-recipe-search>
+      <form role="search" hidden>
+        <label for="consulta">Nome, ingrediente ou tipo de prato</label>
+        <div class="search-field">
+          <input
+            id="consulta"
+            name="q"
+            type="search"
+            autocomplete="off"
+            maxlength="100"
+          />
+          <button class="action" type="submit">
+            Buscar
+          </button>
+        </div>
+      </form>
+      <p data-count role="status"></p>
+      <ul class="search-results">
+        {items.map((recipe) => {
+          const category = recipeCategories.find(
+            ({ id }) => id === recipe.categoryId,
+          )?.label;
+          return (
+            <li
+              data-result
+              data-title={recipe.title}
+              data-category={category}
+              data-description={recipe.description}
+              data-ingredients={recipe.ingredients
+                .map(({ name }) => name)
+                .join(" ")}
+            >
+              <h2>
+                <a href={`${recipeBase}${recipe.slug}/`}>{recipe.title}</a>
+              </h2>
+              <p class="eyebrow">{category}</p>
+              <p>{recipe.description}</p>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  ) : (
+    <p>As receitas ainda estão em preparação.</p>
+  )}
+</Document>
+
+<script>
+  import { searchRecipes } from "../lib/recipe-search";
+
+  const root = document.querySelector("[data-recipe-search]");
+  const form = root?.querySelector("form");
+  const input = form?.querySelector("input");
+  const results = root?.querySelector(".search-results");
+  const status = root?.querySelector("[data-count]");
+
+  if (form && input && results && status) {
+    const cards = Array.from(
+      results.querySelectorAll<HTMLElement>("[data-result]"),
+    );
+    const entries = cards.map(({ dataset }) => ({
+      title: dataset.title ?? "",
+      category: dataset.category ?? "",
+      description: dataset.description ?? "",
+      ingredients: dataset.ingredients ?? "",
+    }));
+    input.value =
+      new URL(window.location.href).searchParams
+        .get("q")
+        ?.slice(0, input.maxLength) ?? "";
+    form.hidden = false;
+
+    const filter = () => {
+      const query = input.value.trim();
+      const matches = searchRecipes(query, entries).map(
+        (index) => cards[index],
+      );
+      results.replaceChildren(...matches);
+      status.textContent =
+        matches.length === 0
+          ? "Nenhuma receita encontrada."
+          : `${matches.length} ${matches.length === 1 ? "receita encontrada" : "receitas encontradas"}.`;
+      const url = new URL(window.location.href);
+      if (query) url.searchParams.set("q", query);
+      else url.searchParams.delete("q");
+      if (url.href !== window.location.href)
+        window.history.replaceState(null, "", url);
+    };
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      filter();
+    });
+    input.addEventListener("input", filter);
+    filter();
+  }
+</script>
+
+<style>
+  h1 {
+    margin-block: var(--dc-space-4);
+  }
+
+  label {
+    display: block;
+    margin-block-end: var(--dc-space-2);
+  }
+
+  .search-field {
+    display: flex;
+    gap: var(--dc-space-2);
+  }
+
+  input {
+    flex: 1;
+    min-inline-size: 0;
+    min-block-size: var(--dc-touch-target);
+    padding: var(--dc-space-2) var(--dc-space-3);
+    border: 1px solid var(--dc-line);
+    background: var(--dc-surface);
+    color: var(--dc-text);
+    font: inherit;
+  }
+
+  .search-results {
+    margin-block: 0;
+    padding-inline-start: 0;
+    list-style: none;
+  }
+
+  .search-results li {
+    padding-block: var(--dc-space-4);
+    border-block-start: 1px solid var(--dc-line);
+  }
+
+  .search-results :is(h2, p) {
+    margin-block: 0 var(--dc-space-1);
+  }
+
+  .search-results h2 {
+    font-size: 1.45rem;
+  }
+
+  .search-results h2 a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--dc-touch-target);
+  }
+</style>

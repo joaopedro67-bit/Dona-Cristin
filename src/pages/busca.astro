@@ -1,0 +1,20 @@
+---
+import RecipeSearch from "../components/recipe-search.astro";
+import {
+  getPublishedRecipes,
+  isIndexableRecipe,
+  publishedRecipeBase,
+} from "../lib/recipe-catalog";
+
+const home = import.meta.env.BASE_URL;
+const entries = await getPublishedRecipes();
+const recipes = entries.map(({ data }) => data).filter(isIndexableRecipe);
+---
+
+<RecipeSearch
+  recipes={recipes}
+  homeHref={home}
+  searchHref={`${home}busca/`}
+  recipeBase={publishedRecipeBase(home)}
+  hasRecipes={entries.length > 0}
+/>

@@ -13,6 +13,7 @@ import SiteHeader from "./site-header.astro";
 
 interface Props {
   homeHref?: string;
+  searchHref?: string;
   previewMessage?: string;
   indexable?: boolean;
   recipes?: readonly {
@@ -27,6 +28,7 @@ interface Props {
 
 const {
   homeHref = import.meta.env.BASE_URL,
+  searchHref,
   previewMessage,
   indexable = false,
   recipes = [],
@@ -59,6 +61,7 @@ const canonical =
   <SiteHeader
     slot="header"
     homeHref={homeHref}
+    searchHref={searchHref}
     hasRecipes={hasRecipes}
     isHome
   />

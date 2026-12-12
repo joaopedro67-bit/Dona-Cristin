@@ -20,6 +20,7 @@ interface Props {
 }
 
 const { recipe, homeHref, preview = false, previewAsset } = Astro.props;
+const searchHref = `${import.meta.env.BASE_URL}${preview ? "previa-busca/" : "busca/"}`;
 const estimate = preview ? recipe.estimate : undefined;
 function minuteRange([min, max]: [number, number]) {
   return min === max ? `${min} min` : `${min} a ${max} min`;
@@ -109,7 +110,12 @@ const structuredData =
   socialImage={socialImage}
   wide
 >
-  <SiteHeader slot="header" homeHref={homeHref} hasRecipes />
+  <SiteHeader
+    slot="header"
+    homeHref={homeHref}
+    searchHref={searchHref}
+    hasRecipes
+  />
   {structuredData && (
     <script
       slot="metadata"

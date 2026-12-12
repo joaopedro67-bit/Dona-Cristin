@@ -141,7 +141,12 @@ try {
   assert.equal(missingResponse.status, 404);
   assert.equal(await missingResponse.text(), notFound);
 
-  for (const path of ["design-system/", "previa-inicio/", "previa-receitas/"]) {
+  for (const path of [
+    "design-system/",
+    "previa-inicio/",
+    "previa-receitas/",
+    "previa-busca/",
+  ]) {
     const privatePreview = await request(new URL(path, home));
     assert.equal(
       privatePreview.status,
@@ -161,6 +166,16 @@ try {
 
   await checkCss(index, home);
   await checkCss(notFound, missing);
+  const search = new URL("busca/", home);
+  assert(
+    links(index, home).some(({ href }) => href === search.href),
+    "A lupa deve levar à busca dentro da base.",
+  );
+  const searchResponse = await request(search);
+  assert.equal(searchResponse.status, 200, search.href);
+  const searchPage = await searchResponse.text();
+  assert(searchPage.includes('<meta name="robots" content="noindex"'));
+  await checkCss(searchPage, search);
 
   const expectedSitemapUrls = [];
   const homeCanonical = indexableCanonical(index);

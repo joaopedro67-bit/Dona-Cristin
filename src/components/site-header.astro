@@ -6,9 +6,17 @@ interface Props {
   homeHref: string;
   hasRecipes: boolean;
   isHome?: boolean;
+  searchHref?: string;
+  isSearch?: boolean;
 }
 
-const { homeHref, hasRecipes, isHome = false } = Astro.props;
+const {
+  homeHref,
+  hasRecipes,
+  isHome = false,
+  searchHref,
+  isSearch = false,
+} = Astro.props;
 ---
 
 <header class="site-header">
@@ -28,7 +36,41 @@ const { homeHref, hasRecipes, isHome = false } = Astro.props;
         loading="eager"
       />
     </a>
-    {hasRecipes && <a href={`${homeHref}#receitas`}>Receitas</a>}
+    {(hasRecipes || searchHref) && (
+      <div class="site-links">
+        {hasRecipes && <a href={`${homeHref}#receitas`}>Receitas</a>}
+        {searchHref && (
+          <a
+            class="search-link"
+            href={searchHref}
+            aria-label="Buscar receitas"
+            aria-current={isSearch ? "page" : undefined}
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+            >
+              <circle
+                cx="10.5"
+                cy="10.5"
+                r="6.5"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+              <path
+                d="m16 16 4 4"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </a>
+        )}
+      </div>
+    )}
   </nav>
 </header>
 
@@ -53,6 +95,22 @@ const { homeHref, hasRecipes, isHome = false } = Astro.props;
     display: inline-flex;
     align-items: center;
     min-block-size: var(--dc-touch-target);
+  }
+
+  .site-links {
+    display: flex;
+    align-items: center;
+    gap: var(--dc-space-2);
+  }
+
+  .search-link {
+    justify-content: center;
+    min-inline-size: var(--dc-touch-target);
+  }
+
+  .search-link:hover,
+  .search-link[aria-current="page"] {
+    background: var(--dc-background);
   }
 
   .site-name img {
