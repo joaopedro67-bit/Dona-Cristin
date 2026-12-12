@@ -13,7 +13,7 @@ Atualização de 12/12/2026.
 | Etapa 3.1 | Concluída. Mapa de navegação, taxonomia e fluxos registrados. Foram verificados 24 percursos de navegação em protótipo |
 | Etapa 3.2 | Concluída. Página inicial responsiva, navegação por teclado e prévia local dos três grupos |
 | Etapa 4.1 | Concluída. Coleção YAML, esquema, consulta de fichas publicadas e fluxo editorial |
-| Etapa 4.2 | Páginas individuais e sitemap implementados e validados localmente. Seis fichas com estimativas e ilustrações de prévia. O aceite editorial aguarda testes de cozinha, fotos do preparo e revisão humana |
+| Etapa 4.2 | Páginas individuais e sitemap validados localmente. O proprietário conferiu a experiência e pediu a retirada dos avisos de teste das seis fichas. O aceite editorial aguarda registros de preparo e fotos do prato |
 | Verificações locais | Instalação pelo lockfile, Prettier, ESLint, Astro Check e actionlint aprovados. Builds e prévias passaram na raiz e em subdiretório. O Gitleaks não reportou credenciais na revisão pré-push |
 | Dependências | Auditoria final do npm com zero vulnerabilidades reportadas. O ajuste temporário de dependências do SVGO está registrado em D016 |
 | Git | `main` acompanha `origin/main`. O trabalho das etapas 2.1 a 4.2 permanece nos commits locais |

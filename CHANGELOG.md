@@ -8,6 +8,7 @@
 - Verificador de prévia ampliado para conferir o percurso e as âncoras das fichas publicadas.
 - Seis ilustrações dos pratos e referências de tempo e rendimento exibidas na prévia editorial, com a logo oficial no cabeçalho.
 - Sitemap estático com URLs canônicas, caminho base configurável e exclusão de fichas fora do índice.
+- Retirada dos avisos de prévia e teste da interface do catálogo local e das fichas piloto, após a conferência do proprietário.
 
 ## 4.1 — Catálogo estruturado — 12/12/2026
 

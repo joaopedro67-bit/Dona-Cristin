@@ -124,11 +124,6 @@ const structuredData =
         <p class="eyebrow">{category?.label}</p>
         <h1 id="titulo-da-receita">{recipe.title}</h1>
         <p class="recipe-description">{recipe.description}</p>
-        {preview && (
-          <p class="notice">
-            Prévia editorial. Medidas e preparo aguardam teste de cozinha.
-          </p>
-        )}
         {!preview && author && <p class="recipe-author">Por {author}</p>}
       </div>
       {photo && (

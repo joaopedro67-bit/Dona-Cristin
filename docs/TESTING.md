@@ -62,3 +62,4 @@ Após a implementação, execute a verificação pertinente antes de concluir ca
 - A comparação SHA-256 confirmou que a cópia da logo é idêntica ao original. O build gera variantes WebP e mantém as seis ilustrações do piloto fora da saída, inclusive em um teste com ficha sintética publicada e foto carregada na home e na receita.
 - Fichas sintéticas foram usadas para validar o XML, as canônicas e `lastmod` na raiz e em subdiretório. O sitemap omitiu prévias, fichas aprovadas e fichas marcadas com `noindex`. Com a origem ausente ou com o catálogo só em rascunho, o endereço respondeu 404.
 - Prettier, ESLint, Astro Check e cinco testes de esquema passaram. Os dados pesquisados e as ilustrações são recursos da prévia e aguardam validação culinária do lote.
+- Na revisão do texto, o catálogo local e as seis fichas responderam com HTTP 200. A checagem confirmou a retirada dos avisos de teste, a presença dos atalhos, as fontes das estimativas e as legendas das imagens.

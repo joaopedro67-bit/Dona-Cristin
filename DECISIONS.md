@@ -46,3 +46,4 @@
 | D035 | Adotado em 4.2 | Gerar sitemap somente com origem configurada e catálogo publicado disponível | A home e as fichas indexáveis usam URLs canônicas sob o caminho base. O XML exclui qualquer ficha com `noindex`. |
 | D036 | Aprovado | Aplicar a logo oficial no cabeçalho | O proprietário pediu a logo na interface. O Astro usa cópia idêntica do PNG, com variantes de entrega que preservam o desenho. |
 | D037 | Adotado em 4.2 | Exibir referências de preparo e imagens geradas na prévia editorial | O proprietário pediu pesquisa de tempos e imagens para as seis fichas. Estimativas e ilustrações ficam identificadas na prévia até a verificação do lote. |
+| D038 | Aprovado | Retirar os avisos de prévia e teste da interface das seis fichas e do catálogo local | O proprietário conferiu a experiência e solicitou a retirada dos avisos. A interface identifica os tempos estimados e a origem das imagens. |

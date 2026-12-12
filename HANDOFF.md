@@ -48,6 +48,8 @@ Na continuação da etapa 4.2, o proprietário pediu pesquisa de tempos, imagens
 
 O [sitemap](docs/SEO.md) foi validado nas bases `/` e `/validacao-local/` com fichas sintéticas isoladas. Em um build só com rascunhos ou sem origem configurada, o arquivo fica ausente. A CI remota e o deploy permanecem pendentes de autorização para sincronização e publicação.
 
+Depois de conferir a experiência local, o proprietário solicitou a retirada dos avisos de prévia e teste no catálogo e nas seis fichas. A rota local continua em `/previa-receitas/`, com tempos identificados como estimativas e imagens com indicação de origem.
+
 ## Retomada
 
 1. Siga o protocolo de [AGENTS.md](AGENTS.md) e reconcilie [STATUS.md](STATUS.md) com o Git local.
