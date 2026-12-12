@@ -1,0 +1,14 @@
+---
+import HomePage from "../components/home-page.astro";
+import { recipeCards } from "../lib/recipe-catalog";
+import { getReviewRecipes } from "./review-recipes";
+
+const home = `${import.meta.env.BASE_URL}previa-receitas/`;
+const recipes = recipeCards(await getReviewRecipes(), home);
+---
+
+<HomePage
+  homeHref={home}
+  recipes={recipes}
+  previewMessage="Prévia editorial das receitas piloto. As fichas ainda estão em revisão."
+/>

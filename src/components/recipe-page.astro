@@ -1,0 +1,291 @@
+---
+import { recipeCategories } from "../data/recipe-categories";
+import Document from "../layouts/document.astro";
+import type { Recipe } from "../lib/recipe-catalog";
+import { formatIngredient, groupIngredients } from "../lib/recipe-ingredients";
+import { getRecipePhoto } from "../lib/recipe-photo";
+import RecipeSection from "./recipe-section.astro";
+import SiteHeader from "./site-header.astro";
+
+interface Props {
+  recipe: Recipe;
+  homeHref: string;
+  preview?: boolean;
+}
+
+const { recipe, homeHref, preview = false } = Astro.props;
+const category = recipeCategories.find(({ id }) => id === recipe.categoryId);
+const difficultyLabels = { facil: "Fácil", media: "Média", dificil: "Difícil" };
+const facts = [
+  {
+    label: "Tempo total",
+    value:
+      recipe.totalMinutes === undefined
+        ? undefined
+        : `${recipe.totalMinutes} min`,
+  },
+  {
+    label: "Rendimento",
+    value:
+      recipe.yield &&
+      `${recipe.yield.quantity.toLocaleString("pt-BR")} ${recipe.yield.unit}`,
+  },
+  {
+    label: "Dificuldade",
+    value: recipe.difficulty && difficultyLabels[recipe.difficulty],
+  },
+].filter(({ value }) => value !== undefined);
+const groups = groupIngredients(recipe.ingredients);
+const canonical =
+  !preview && Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
+const indexable = Boolean(canonical) && recipe.seo?.indexable !== false;
+const author =
+  recipe.authorId === "dona-cristina" ? "Dona Cristina" : undefined;
+const principal = recipe.photos?.find(({ role }) => role === "principal");
+const photo = principal && (await getRecipePhoto(principal));
+const social = recipe.photos?.find(
+  ({ id }) => id === recipe.seo?.socialPhotoId,
+);
+const socialPhoto =
+  canonical && social && social !== principal
+    ? await getRecipePhoto(social)
+    : photo;
+const socialImage =
+  canonical && socialPhoto
+    ? { url: new URL(socialPhoto.src, canonical), alt: socialPhoto.alt }
+    : undefined;
+
+const structuredData =
+  indexable && canonical && photo
+    ? JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Recipe",
+        name: recipe.title,
+        description: recipe.description,
+        image: new URL(photo.src, canonical).href,
+        author: author && { "@type": "Organization", name: author },
+        datePublished: recipe.publishedAt,
+        recipeCategory: category?.label,
+        recipeYield:
+          recipe.yield &&
+          `${recipe.yield.quantity.toLocaleString("pt-BR")} ${recipe.yield.unit}`,
+        prepTime:
+          recipe.prepMinutes !== undefined
+            ? `PT${recipe.prepMinutes}M`
+            : undefined,
+        cookTime:
+          recipe.cookMinutes !== undefined
+            ? `PT${recipe.cookMinutes}M`
+            : undefined,
+        totalTime:
+          recipe.totalMinutes !== undefined
+            ? `PT${recipe.totalMinutes}M`
+            : undefined,
+        recipeIngredient: recipe.ingredients.map(formatIngredient),
+        recipeInstructions: recipe.steps.map(({ instruction }) => ({
+          "@type": "HowToStep",
+          text: instruction,
+        })),
+      }).replaceAll("<", "\\u003c")
+    : undefined;
+---
+
+<Document
+  title={`${recipe.seo?.title ?? recipe.title} | Dona Cristina`}
+  description={recipe.seo?.description ?? recipe.description}
+  canonical={canonical}
+  indexable={indexable}
+  socialImage={socialImage}
+  wide
+>
+  <SiteHeader slot="header" homeHref={homeHref} hasRecipes />
+  {structuredData && (
+    <script
+      slot="metadata"
+      type="application/ld+json"
+      is:inline
+      set:html={structuredData}
+    />
+  )}
+  <article class="recipe" aria-labelledby="titulo-da-receita">
+    <header class:list={["recipe-intro", photo && "recipe-intro--with-photo"]}>
+      <div>
+        <p class="eyebrow">{category?.label}</p>
+        <h1 id="titulo-da-receita">{recipe.title}</h1>
+        <p class="recipe-description">{recipe.description}</p>
+        {preview && (
+          <p class="notice">
+            Prévia editorial. Medidas e preparo aguardam teste de cozinha.
+          </p>
+        )}
+        {!preview && author && <p class="recipe-author">Por {author}</p>}
+        {facts.length > 0 && (
+          <dl class="recipe-facts">
+            {facts.map(({ label, value }) => (
+              <div>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+        {recipe.prepMinutes !== undefined &&
+          recipe.cookMinutes !== undefined && (
+            <p class="recipe-note">
+              {recipe.prepMinutes} min de preparo e {recipe.cookMinutes} min de
+              cozimento.
+            </p>
+          )}
+        {recipe.timeNote && <p class="recipe-note">{recipe.timeNote}</p>}
+        {recipe.yield?.note && <p class="recipe-note">{recipe.yield.note}</p>}
+        <nav class="recipe-shortcuts" aria-label="Seções da receita">
+          <a href="#ingredientes">Ingredientes</a>
+          <a href="#modo-de-preparo">Modo de preparo</a>
+        </nav>
+      </div>
+      {photo && (
+        <figure class="recipe-photo">
+          <img
+            {...photo.attributes}
+            src={photo.src}
+            srcset={photo.srcSet.attribute}
+            alt={photo.alt}
+            loading="eager"
+            fetchpriority="high"
+          />
+          <figcaption>Foto de {photo.credit}</figcaption>
+        </figure>
+      )}
+    </header>
+
+    <div class="recipe-body">
+      <RecipeSection id="ingredientes" title="Ingredientes" heading="h2">
+        {groups.map(({ name, items }) => (
+          <div class="ingredient-group">
+            {name && <h3>{name}</h3>}
+            <ul>
+              {items.map((ingredient) => (
+                <li>{formatIngredient(ingredient)}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </RecipeSection>
+      <RecipeSection id="modo-de-preparo" title="Modo de preparo" heading="h2">
+        <ol>
+          {recipe.steps.map(({ instruction }) => (
+            <li>{instruction}</li>
+          ))}
+        </ol>
+      </RecipeSection>
+    </div>
+    <a class="catalog-return" href={`${homeHref}#receitas`}>
+      Todas as receitas
+    </a>
+  </article>
+</Document>
+
+<style>
+  .recipe-intro {
+    display: grid;
+    gap: var(--dc-space-8);
+    margin-block-end: var(--dc-space-6);
+  }
+
+  .recipe-intro--with-photo {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    align-items: start;
+  }
+
+  .recipe h1 {
+    max-inline-size: 18ch;
+    margin: var(--dc-space-2) 0 var(--dc-space-4);
+    font-size: clamp(2.35rem, 5vw, 4.1rem);
+    overflow-wrap: anywhere;
+  }
+
+  .recipe-intro .eyebrow {
+    margin: 0;
+  }
+
+  .recipe-description {
+    max-inline-size: var(--dc-measure);
+    margin-block: 0 var(--dc-space-4);
+  }
+
+  .recipe-author,
+  .recipe-note,
+  .recipe-photo figcaption {
+    color: var(--dc-text-muted);
+    font-size: 0.9rem;
+  }
+
+  .recipe-facts,
+  .recipe-shortcuts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--dc-space-1) var(--dc-space-6);
+  }
+
+  .recipe-facts {
+    margin-block: var(--dc-space-6) var(--dc-space-3);
+  }
+
+  .recipe-facts dt {
+    color: var(--dc-text-muted);
+    font-size: 0.9rem;
+  }
+
+  .recipe-facts dd {
+    margin: 0;
+    font-weight: 650;
+  }
+
+  .recipe-shortcuts a,
+  .catalog-return {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--dc-touch-target);
+  }
+
+  .recipe-photo {
+    margin: 0;
+  }
+
+  .recipe-photo img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+  }
+
+  .recipe-photo figcaption {
+    padding-block-start: var(--dc-space-2);
+  }
+
+  .recipe-body {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: start;
+    gap: var(--dc-space-4);
+  }
+
+  .ingredient-group + .ingredient-group {
+    margin-block-start: var(--dc-space-4);
+  }
+
+  .ingredient-group h3 {
+    margin: 0 0 var(--dc-space-2);
+    font-size: 1.1rem;
+  }
+
+  .catalog-return {
+    margin-block-start: var(--dc-space-4);
+  }
+
+  @media (max-width: 48rem) {
+    .recipe-intro--with-photo,
+    .recipe-body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

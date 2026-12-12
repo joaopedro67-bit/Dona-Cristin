@@ -1,0 +1,16 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import RecipePage from "../../components/recipe-page.astro";
+import { getPublishedRecipes } from "../../lib/recipe-catalog";
+
+export const getStaticPaths = (async () =>
+  (await getPublishedRecipes()).map(({ data }) => ({
+    params: { slug: data.slug },
+    props: { recipe: data },
+  }))) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { recipe } = Astro.props;
+---
+
+<RecipePage recipe={recipe} homeHref={import.meta.env.BASE_URL} />

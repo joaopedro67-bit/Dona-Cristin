@@ -2,14 +2,22 @@
 interface Props {
   id: string;
   title: string;
+  heading?: "h2" | "h3";
 }
 
-const { id, title } = Astro.props;
+const { id, title, heading: Heading = "h3" } = Astro.props;
 const headingId = `${id}-titulo`;
 ---
 
-<section class="recipe-section" id={id} aria-labelledby={headingId}>
-  <h3 id={headingId}>{title}</h3>
+<section
+  class="recipe-section"
+  id={id}
+  aria-labelledby={headingId}
+  tabindex="-1"
+>
+  <Heading id={headingId} class="recipe-section__title">
+    {title}
+  </Heading>
   <div class="recipe-section__content">
     <slot />
   </div>
@@ -17,12 +25,12 @@ const headingId = `${id}-titulo`;
 
 <style>
   .recipe-section {
-    padding: var(--dc-space-6);
+    padding: clamp(var(--dc-space-4), 4vw, var(--dc-space-6));
     border: 1px solid var(--dc-line);
     background: var(--dc-surface);
   }
 
-  .recipe-section h3 {
+  .recipe-section__title {
     margin: 0 0 var(--dc-space-4);
     font-size: 1.4rem;
   }

@@ -21,6 +21,20 @@ export default defineConfig({
               pattern: "/previa-inicio",
               entrypoint: new URL("./src/previews/home.astro", import.meta.url),
             });
+            injectRoute({
+              pattern: "/previa-receitas",
+              entrypoint: new URL(
+                "./src/previews/recipe-catalog.astro",
+                import.meta.url,
+              ),
+            });
+            injectRoute({
+              pattern: "/previa-receitas/[slug]",
+              entrypoint: new URL(
+                "./src/previews/recipe-review.astro",
+                import.meta.url,
+              ),
+            });
           }
         },
       },

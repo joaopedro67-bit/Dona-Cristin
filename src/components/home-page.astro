@@ -7,10 +7,12 @@ import {
 } from "../data/recipe-categories";
 import Document from "../layouts/document.astro";
 import RecipeCard from "./recipe-card.astro";
+import SiteHeader from "./site-header.astro";
 
 interface Props {
   homeHref?: string;
-  demonstration?: boolean;
+  previewMessage?: string;
+  indexable?: boolean;
   recipes?: readonly {
     categoryId: RecipeCategoryId;
     title: string;
@@ -21,7 +23,8 @@ interface Props {
 
 const {
   homeHref = import.meta.env.BASE_URL,
-  demonstration = false,
+  previewMessage,
+  indexable = false,
   recipes = [],
 } = Astro.props;
 
@@ -32,28 +35,31 @@ const groups = recipeCategories
   }))
   .filter((group) => group.recipes.length > 0);
 const hasRecipes = groups.length > 0;
+const canonical =
+  indexable && hasRecipes && Astro.site
+    ? new URL(homeHref, Astro.site)
+    : undefined;
 ---
 
 <Document
   title={
-    demonstration
+    previewMessage
       ? "Prévia da página inicial | Dona Cristina"
       : "Dona Cristina — Receitas de casa"
   }
+  description="Um caderno de receitas brasileiras para cozinhar no dia a dia."
+  canonical={canonical}
+  indexable={Boolean(canonical)}
   wide
 >
-  <header slot="header" class="site-header">
-    <nav aria-label="Principal">
-      <a class="site-name" href={homeHref} aria-current="page">
-        Dona Cristina
-      </a>
-      {hasRecipes && <a href={`${homeHref}#receitas`}>Receitas</a>}
-    </nav>
-  </header>
+  <SiteHeader
+    slot="header"
+    homeHref={homeHref}
+    hasRecipes={hasRecipes}
+    isHome
+  />
 
-  {demonstration && (
-    <p class="preview-label">Prévia de navegação com receitas de exemplo.</p>
-  )}
+  {previewMessage && <p class="preview-label">{previewMessage}</p>}
 
   <section class="home-hero" aria-labelledby="home-title">
     <div class="home-hero__body">
@@ -137,36 +143,10 @@ const hasRecipes = groups.length > 0;
 </Document>
 
 <style>
-  .site-header {
-    border-bottom: 1px solid var(--dc-line);
-    background: var(--dc-surface);
-  }
-
-  .site-header nav {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--dc-space-2) var(--dc-space-6);
-    max-inline-size: var(--dc-layout-width);
-    margin-inline: auto;
-    padding: var(--dc-space-2) var(--dc-gutter);
-  }
-
-  .site-header a,
   .category-nav a {
     display: inline-flex;
     align-items: center;
     min-block-size: var(--dc-touch-target);
-  }
-
-  .site-name {
-    font: 400 clamp(1.45rem, 3vw, 1.9rem) / 1.2 var(--dc-font-heading);
-    text-decoration: none;
-  }
-
-  .site-name:hover {
-    text-decoration: underline;
   }
 
   .preview-label {

@@ -6,6 +6,7 @@ import { createServer } from "node:net";
 import { join, resolve } from "node:path";
 import process from "node:process";
 import { setTimeout } from "node:timers/promises";
+import { fileURLToPath } from "node:url";
 
 const { AbortSignal, fetch, URL, console } = globalThis;
 const base = (process.argv[2] ?? "/").replace(/\/*$/, "/");
@@ -40,11 +41,11 @@ for (const entry of await readdir(output, {
 
 const index = await readFile(join(output, "index.html"), "utf8");
 const notFound = await readFile(join(output, "404.html"), "utf8");
-const astroDir = resolve("node_modules/astro");
-const { bin } = JSON.parse(
-  await readFile(join(astroDir, "package.json"), "utf8"),
+const astroPackage = new URL(import.meta.resolve("astro/package.json"));
+const { bin } = JSON.parse(await readFile(astroPackage, "utf8"));
+const astro = fileURLToPath(
+  new URL(typeof bin === "string" ? bin : bin.astro, astroPackage),
 );
-const astro = join(astroDir, typeof bin === "string" ? bin : bin.astro);
 
 const socket = createServer().listen(0, "127.0.0.1");
 await once(socket, "listening");
@@ -78,6 +79,12 @@ for (const stream of [preview.stdout, preview.stderr]) {
 
 function request(url) {
   return fetch(url, { redirect: "manual", signal: AbortSignal.timeout(1500) });
+}
+
+function links(html, page) {
+  return [...html.matchAll(/<a\b[^>]*\shref="([^"]+)"/gu)].map(
+    ([, href]) => new URL(href, page),
+  );
 }
 
 async function waitForPreview(url) {
@@ -125,7 +132,7 @@ try {
   assert.equal(missingResponse.status, 404);
   assert.equal(await missingResponse.text(), notFound);
 
-  for (const path of ["design-system/", "previa-inicio/"]) {
+  for (const path of ["design-system/", "previa-inicio/", "previa-receitas/"]) {
     const privatePreview = await request(new URL(path, home));
     assert.equal(
       privatePreview.status,
@@ -145,8 +152,30 @@ try {
 
   await checkCss(index, home);
   await checkCss(notFound, missing);
+
+  const recipes = links(index, home).filter(({ pathname }) =>
+    /\/receitas\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/u.test(pathname),
+  );
+  const catalog = new URL("#receitas", home);
+  for (const url of recipes) {
+    assert(url.origin === origin && url.pathname.startsWith(base), url.href);
+    const response = await request(url);
+    assert.equal(response.status, 200, url.href);
+    const page = await response.text();
+    const destinations = links(page, url).map((link) => link.href);
+    assert(destinations.includes(catalog.href), `Retorno ausente: ${url.href}`);
+    for (const fragment of ["ingredientes", "modo-de-preparo"]) {
+      assert(
+        destinations.includes(new URL(`#${fragment}`, url).href),
+        url.href,
+      );
+      assert(page.includes(`id="${fragment}"`), `Destino ausente: ${fragment}`);
+    }
+    await checkCss(page, url);
+  }
+
   console.log(
-    `Prévia validada em ${base}: HTTP 200, página 404, link de retorno e CSS.`,
+    `Prévia validada em ${base}: home, 404, CSS e ${recipes.length} ficha(s) com links conferidos.`,
   );
 } catch (error) {
   console.error(log);

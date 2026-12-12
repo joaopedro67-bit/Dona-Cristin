@@ -1,0 +1,55 @@
+---
+interface Props {
+  homeHref: string;
+  hasRecipes: boolean;
+  isHome?: boolean;
+}
+
+const { homeHref, hasRecipes, isHome = false } = Astro.props;
+---
+
+<header class="site-header">
+  <nav aria-label="Principal">
+    <a
+      class="site-name"
+      href={homeHref}
+      aria-current={isHome ? "page" : undefined}
+    >
+      Dona Cristina
+    </a>
+    {hasRecipes && <a href={`${homeHref}#receitas`}>Receitas</a>}
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid var(--dc-line);
+    background: var(--dc-surface);
+  }
+
+  .site-header nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--dc-space-2) var(--dc-space-6);
+    max-inline-size: var(--dc-layout-width);
+    margin-inline: auto;
+    padding: var(--dc-space-2) var(--dc-gutter);
+  }
+
+  .site-header a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--dc-touch-target);
+  }
+
+  .site-name {
+    font: 400 clamp(1.45rem, 3vw, 1.9rem) / 1.2 var(--dc-font-heading);
+    text-decoration: none;
+  }
+
+  .site-name:hover {
+    text-decoration: underline;
+  }
+</style>

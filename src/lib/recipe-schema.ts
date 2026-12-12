@@ -25,7 +25,7 @@ const unit = z.enum([
   "pitada",
 ]);
 
-function numericMeasure(measurement: z.infer<typeof measure>): number {
+export function numericMeasure(measurement: z.infer<typeof measure>): number {
   if (typeof measurement === "number") return measurement;
 
   const parts = measurement.split(" ");

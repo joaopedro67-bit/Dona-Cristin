@@ -24,7 +24,11 @@ const examples = [
 ] as const;
 ---
 
-<HomePage homeHref={home} recipes={examples} demonstration>
+<HomePage
+  homeHref={home}
+  recipes={examples}
+  previewMessage="Prévia de navegação com receitas de exemplo."
+>
   <section aria-labelledby="destinos-de-teste">
     <h2 id="destinos-de-teste">Destinos de navegação da prévia</h2>
     {examples.map((example) => (
