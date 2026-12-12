@@ -11,6 +11,8 @@ Estratégia aprovada na etapa 0.2, com documentação oficial consultada em 11/1
 
 Confirmar o destino real e a visibilidade antes de configurar publicação. O GitHub Free oferece Pages para repositórios públicos. O artefato será público e a visibilidade dos fontes deve ser decidida considerando arquivos, direitos e histórico. [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages). [Astro no Pages](https://docs.astro.build/en/guides/deploy/github/).
 
+O repositório `joaopedro67-bit/Dona-Cristina` deve permanecer privado. Isso permite versionamento e CI. A hospedagem desse repositório privado pelo GitHub Pages requer um plano GitHub elegível. Qualquer decisão futura sobre hospedagem ou custo depende de autorização do proprietário. [Disponibilidade do GitHub Pages por plano](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#who-can-use-this-feature).
+
 ## Sequência aprovada no roadmap
 
 - **1.1:** validar build e navegação local em raiz e sob prefixo de teste. A confirmação da conta e do repositório pode ocorrer depois do build local.

@@ -4,7 +4,8 @@
 
 - Workflow de CI em push e pull request para `main`, com build na raiz e em subdiretório.
 - Workflow manual de GitHub Pages que lê o destino real, reutiliza a CI e envia somente `dist/`.
-- Verificador de prévia e artefato executado localmente, com validação da sintaxe dos workflows. Criação do remoto e execução no GitHub pendentes.
+- Verificador de prévia e artefato executado localmente, com validação da sintaxe dos workflows.
+- Destino privado criado pelo proprietário. Revisão do histórico anterior ao primeiro push com Gitleaks, sem credenciais reportadas. Primeiro push e confirmação da CI dependem da autenticação pelo terminal.
 
 ## 1.1 — Build local — 11/12/2026
 
