@@ -1,29 +1,35 @@
-# Proposta de modelo de dados de receitas
+# Modelo de dados de receitas
 
-O plano técnico da etapa 0.2 adota uma ficha YAML por receita em coleção estática. O formato pode ser lido por outras ferramentas e acomoda ingredientes estruturados e instruções de preparo. A definição do esquema e dos vocabulários ocorre na etapa 4.1, com validação no build. Os campos exigidos para publicação podem permanecer pendentes em rascunhos locais.
+A coleção [`receitas`](../src/content.config.ts) carrega uma ficha `.yaml` ou `.yml` por arquivo em [`src/content/receitas/`](../src/content/receitas/). O [esquema](../src/lib/recipe-schema.ts) valida os campos no build. O identificador interno do Astro vem do nome do arquivo, o que permite detectar fichas duplicadas antes que um slug compartilhado possa ocultar um registro.
 
-| Campo | Tipo ou estrutura | Regra proposta |
+| Campo | Tipo ou estrutura | Regra aplicada |
 | --- | --- | --- |
-| `id` | Identificador textual imutável | Único e independente de slug, categoria ou fonte |
-| `slug` | Texto em minúsculas, sem acentos, com hífens | Único entre receitas públicas. Registrar alias e destino para mudanças de URL |
-| `title`, `description` | Texto editorial | Título, descrição própria e úteis para identificação |
-| `categoryId`, `subcategoryId` | Identificadores de taxonomia | Uma categoria principal entre `pratos-principais`, `acompanhamentos` e `sobremesas` no lançamento. Subcategoria opcional e vinculada à principal. Reutilize o [vocabulário da home](../src/data/recipe-categories.ts) e consulte a [taxonomia inicial](UX.md) |
-| `ingredients[]` | Ingrediente com ID local, nome, quantidade, unidade, grupo e observação | Aceitar quantidade exata ou intervalo. Medidas livres, como a gosto, usam texto qualitativo explícito |
-| `steps[]` | Lista ordenada com instrução e referências opcionais a ingredientes e imagens | Pelo menos um passo. Referências válidas, com instrução compreensível sem fotografia |
-| `prepMinutes`, `cookMinutes`, `totalMinutes` | Minutos inteiros verificados | Valores não negativos. Documentar espera e sobreposição de atividades. Zero explicita que a etapa foi dispensada |
-| `yield` | Quantidade, unidade editorial e observação opcional | Quantidade positiva, com porção, unidade, fatia ou outra medida validada |
-| `difficulty` | Enumeração proposta de fácil, média e difícil | Critérios editoriais pendentes de calibração |
-| `photos[]` | Referência ao ativo, dimensões, alt, crédito, licença e papel | Imagem principal licenciada para páginas que pretendam elegibilidade Recipe no Google |
-| `nutrition` | Valores e unidades por porção ou base definida, fonte, método e data de verificação | Opcional. Omitir estimativas sem verificação |
-| `dietary`, `allergens` | Alegações, estados e evidências revisadas | Ausência de registro significa desconhecido. Distinguir presença e risco de contato cruzado quando verificados |
-| `authorId`, `origin`, `license` | Autor, origem, referência e licença ou autorização | Exigir autoria e direitos registrados na publicação |
-| `publishedAt`, `updatedAt` | Datas ISO 8601 | Publicação só após aprovação. Atualização quando houver mudança editorial relevante |
-| `seo` | Título e descrição opcionais, imagem social e indexabilidade | Derivar padrões do conteúdo. Gerar URL canônica pela rota configurada |
-| `review` | Estado, responsável, data e referência da evidência | Estados propostos de rascunho, em revisão, aprovado, publicado e arquivado |
+| `id` | Identificador editorial permanente | Único em toda a coleção. Use letras minúsculas sem acentos, dígitos e hífens |
+| `slug` | Identificador da futura URL | Mesmo formato de `id`, também único em todos os estados. Preserve o slug publicado até haver um redirecionamento |
+| `title`, `description` | Texto editorial | Título em todas as fichas e descrição em fichas aprovadas ou publicadas |
+| `categoryId`, `subcategoryId` | Identificadores de taxonomia | [Categoria principal](../src/data/recipe-categories.ts) obrigatória ao aprovar. Subcategoria opcional, identificada dentro dessa categoria. O vocabulário de subcategorias fica pendente até haver demanda editorial |
+| `ingredients[]` | `id` e `name`, mais `quantity` estruturada | IDs locais únicos. `group` e `note` são opcionais. Consulte as formas de quantidade abaixo |
+| `steps[]` | Lista em ordem de preparo | Cada passo tem `instruction` e pode incluir `ingredientIds` e `photoIds`. Os IDs devem existir na mesma ficha |
+| `prepMinutes`, `cookMinutes`, `totalMinutes` | Minutos inteiros, a partir de zero | O total deve cobrir a etapa mais longa. Se diferir da soma, `timeNote` explica espera ou sobreposição |
+| `yield` | `quantity`, `unit` e `note` opcional | Quantidade positiva e unidade conforme rendimento observado |
+| `difficulty` | `facil`, `media` ou `dificil` | Critérios editoriais pendentes de calibração com o lote piloto |
+| `photos[]` | `id`, `src`, dimensões, `alt`, `credit`, `license` e `role` | IDs únicos, até uma foto `principal` e papéis adicionais `preparo` e `galeria`. `src` usa caminho a partir da raiz do projeto em `src/assets/receitas/`, com nome em minúsculas e extensão WebP, AVIF, JPEG ou PNG |
+| `nutrition` | `basis`, `source`, `method`, `verifiedAt` e uma lista `values` de valores com `name`, `value` e `unit` | Opcional. Registrar a base e o método de cálculo ou medição. Omitir estimativas sem verificação |
+| `dietary[]`, `allergens[]` | Alegação ou alergênico com `evidence` contendo `source` e `verifiedAt` | Ausência de registro significa desconhecido. A ficha distingue `presente`, `risco-contato-cruzado` e `ausencia-verificada` |
+| `authorId`, `origin`, `license` | Identificador editorial do autor, origem com `kind` e `reference`, licença com `name` e `reference` | Origem `propria` ou `licenciada`. Direitos registrados para aprovação e publicação. As fotos usam a mesma estrutura de licença |
+| `publishedAt`, `updatedAt` | Datas de calendário em `AAAA-MM-DD` | Data obrigatória para `publicado` e mantida em fichas publicadas que forem arquivadas. A atualização e a última revisão seguem ordem cronológica |
+| `seo` | `title`, `description`, `socialPhotoId` e `indexable`, todos opcionais | Foto social deve existir na ficha. A indexabilidade fica separada da liberação editorial. As rotas futuras cuidam de canônicas e indexação |
+| `review` | `status`, `reviewerId`, `reviewedAt` e `evidenceRef` | Estados `rascunho`, `em-revisao`, `aprovado`, `publicado` e `arquivado`. Responsável, data e referência são obrigatórios para aprovar ou publicar |
 
-## Validação e publicação
+## Quantidades
 
-- Validar unicidade, relações, unidades do vocabulário culinário, integridade de referências e transições editoriais.
-- Preservar frações e medidas originais. Conversões de volume para massa exigem fator verificado para o ingrediente. Renderizar números conforme `pt-BR`.
-- Manter rascunhos confidenciais e evidências de revisão fora de um repositório público. Versionar apenas arquivos e metadados com autorização de divulgação.
-- Usar somente registros com estado `publicado` para rotas, sitemap e busca. O estado `aprovado` indica que houve revisão editorial e que falta a liberação para publicar. Incluir JSON-LD quando elegível e refletir o conteúdo visível. Consulte [SEO](SEO.md) e [critérios editoriais](CONTENT-STRATEGY.md).
+- `kind: exata` usa `value` e `unit`. Use número positivo ou fração entre aspas, como `"1/2"` e `"1 1/2"`.
+- `kind: intervalo` usa `min`, `max` e `unit`, com o máximo maior que o mínimo. Os limites aceitam os mesmos formatos da medida exata.
+- `kind: texto` usa `text` para medidas livres como “a gosto”.
+- As unidades iniciais são `g`, `kg`, `ml`, `l`, `xicara`, `colher-de-sopa`, `colher-de-cha`, `unidade` e `pitada`. Preserve as medidas originais. Conversões de volume para massa exigem fator verificado para o ingrediente.
+
+## Consulta e publicação
+
+A [consulta do catálogo](../src/lib/recipe-catalog.ts) seleciona somente fichas com estado `publicado`. Reutilize-a na geração de páginas, sitemap e índice de busca quando esses consumidores forem implementados. A home passa a listar as fichas quando as rotas individuais estiverem disponíveis.
+
+O build verifica a estrutura, a unicidade e as referências internas. A revisão humana verifica o preparo, a origem dos dados, os direitos, o histórico de mudanças de estado e os arquivos de imagem. A etapa 4.2 verifica também imagens e dimensões na saída e a elegibilidade do conteúdo para dados estruturados [Recipe](SEO.md). Consulte o [fluxo editorial](CONTENT-STRATEGY.md).

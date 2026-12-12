@@ -97,8 +97,10 @@ async function checkCss(html, page) {
   const stylesheets = [
     ...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/gu),
   ];
+  const inlineStyles = html.matchAll(/<style\b[^>]*>(.*?)<\/style>/gsu);
   assert(
-    stylesheets.length > 0 || /<style[^>]*>[^<]+<\/style>/u.test(html),
+    stylesheets.length > 0 ||
+      Array.from(inlineStyles).some(([, css]) => css.trim().length > 0),
     "CSS ausente.",
   );
   for (const [, href] of stylesheets) {

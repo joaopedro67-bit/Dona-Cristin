@@ -21,6 +21,7 @@ No servidor de desenvolvimento, abra `/previa-inicio/` para explorar a navegaç�
 npm run format:check
 npm run lint
 npm run check
+npm test
 npm run build
 npm run check:preview
 npm run preview
@@ -50,6 +51,7 @@ O [workflow de CI](.github/workflows/ci.yml) repete as verificações em GitHub 
 | [ROADMAP.md](ROADMAP.md), [DECISIONS.md](DECISIONS.md), [BACKLOG.md](BACKLOG.md), [CHANGELOG.md](CHANGELOG.md) | Planejamento, decisões, ideias e histórico |
 | [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) | Contribuição, segurança e tratamento de vulnerabilidades |
 | [docs/](docs/) | Produto, arquitetura, conteúdo, design, qualidade e operação |
+| [src/content/receitas/](src/content/receitas/) | Coleção YAML e instruções para começar uma ficha |
 | [Referências/](Referências/README.md) | Pesquisa de referências brasileiras e internacionais |
 | [Logo/](Logo/README.md) | Orientações para preservar e consultar o logotipo original local |
 

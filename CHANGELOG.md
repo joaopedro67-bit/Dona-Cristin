@@ -1,5 +1,12 @@
 # Histórico de alterações
 
+## 4.1 — Catálogo estruturado — 12/12/2026
+
+- Coleção YAML tipada com validação de IDs, slugs, medidas, referências entre campos, estados e evidências editoriais.
+- Consulta que seleciona apenas fichas publicadas para uso futuro em páginas, sitemap e busca.
+- Documentação do fluxo editorial e testes de esquema incorporados ao workflow de CI.
+- Correção do verificador de prévia para reconhecer CSS embutido com comparações de largura em media queries.
+
 ## 3.2 — Página inicial e navegação — 12/12/2026
 
 - Página inicial responsiva no estilo Caderno da Cristina, com capa ilustrativa otimizada e apresentação do futuro catálogo.

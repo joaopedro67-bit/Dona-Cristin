@@ -41,3 +41,10 @@ Após a implementação, execute a verificação pertinente antes de concluir ca
 - Prettier, ESLint e Astro Check aprovados. O build e o teste de prévia passaram na raiz e sob `/validacao-local/`. O verificador conferiu a 404, o link de retorno, o CSS e a ausência de `/design-system/` e `/previa-inicio/` na saída estática.
 - No Chrome, a home e a 404 passaram em 320, 375, 1024 e 1280 px, na raiz e em subdiretório, com JavaScript desativado. Foram conferidos ausência de rolagem horizontal, carregamento da variante responsiva da capa, atalho de teclado, foco no conteúdo e funcionamento dos links.
 - Na prévia de desenvolvimento, os 24 percursos pelos três grupos chegaram ao respectivo cartão, ao destino de demonstração e de volta à lista. A revisão com leitores de tela e fichas reais segue pendente.
+
+## Cobertura local da etapa 4.1
+
+- Os quatro testes de `npm test` cobrem estados editoriais, campos para publicação, quantidades, tempos, referências, datas e evidências. O workflow de CI inclui o comando.
+- Em uma cópia temporária, fichas de teste percorreram os cinco estados editoriais. O build normal gerou apenas a home e a 404. Uma rota temporária alimentada pela consulta retornou somente a ficha publicada, sem dados das outras fichas no artefato. O build rejeitou IDs duplicados, slugs duplicados e a publicação incompleta, e foi recuperado após a remoção da ficha inválida.
+- Prettier, ESLint, Astro Check, build e prévia HTTP local aprovados na raiz e em `/validacao-local/`. O verificador aceitou a folha embutida com comparação de largura em media query. O aviso de coleção vazia é esperado até a primeira ficha.
+- A validade editorial do lote, a existência e as dimensões das fotos e a renderização das páginas de receita dependem do conteúdo e das rotas da etapa 4.2.

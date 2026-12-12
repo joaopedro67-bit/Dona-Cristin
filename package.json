@@ -12,10 +12,11 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "test": "node --test",
     "check:preview": "node scripts/check-preview.mjs",
-    "lint": "eslint --max-warnings 0 src scripts *.mjs",
-    "format": "prettier --write src scripts .github/workflows astro.config.mjs eslint.config.mjs prettier.config.mjs package.json tsconfig.json",
-    "format:check": "prettier --check src scripts .github/workflows astro.config.mjs eslint.config.mjs prettier.config.mjs package.json tsconfig.json"
+    "lint": "eslint --max-warnings 0 src scripts tests *.mjs",
+    "format": "prettier --write src scripts tests .github/workflows astro.config.mjs eslint.config.mjs prettier.config.mjs package.json tsconfig.json",
+    "format:check": "prettier --check src scripts tests .github/workflows astro.config.mjs eslint.config.mjs prettier.config.mjs package.json tsconfig.json"
   },
   "dependencies": {
     "astro": "7.5.1"

@@ -28,10 +28,18 @@ Execute `npm run dev` para ver a raiz e a rota `/previa-inicio/`, que demonstra 
 
 O trabalho da etapa 3.2 está em `main` local. Na última verificação remota, `origin/main` estava em `6af6d33`, a CI desse commit passou e o repositório permaneceu privado. O deploy tem autorização própria.
 
+## Catálogo estruturado — 12/12/2026
+
+A etapa 4.1 criou a [coleção YAML](src/content.config.ts), o [esquema](src/lib/recipe-schema.ts) e a [consulta das fichas publicadas](src/lib/recipe-catalog.ts). O diretório de fichas começa vazio. O Astro emite um aviso esperado de coleção sem arquivos. A próxima etapa pode usar a consulta para gerar rotas e alimentar os cartões da home. Use o caminho base ao montar cada URL.
+
+O [fluxo editorial](docs/CONTENT-STRATEGY.md) diferencia aprovação de publicação e mantém evidências fora do Git. A validação em build checa a estrutura, as referências internas, os estados e a unicidade global de ID e slug. A preparação do lote piloto inclui verificação humana de preparo, direitos e fotos.
+
+Os testes em uma cópia temporária do projeto exercitaram os cinco estados, colisões de ID e slug, publicação incompleta e recuperação após remover uma ficha inválida. Consulte a [cobertura](docs/TESTING.md). Esta etapa foi versionada localmente. A última CI remota verificada continua sendo a de `6af6d33`.
+
 ## Retomada
 
 1. Siga o protocolo de [AGENTS.md](AGENTS.md) e reconcilie [STATUS.md](STATUS.md) com o Git local.
 2. Leia a [comparação de arquiteturas](docs/ARCHITECTURE.md), o [plano de hospedagem](docs/DEPLOYMENT.md), a [proposta de dados](docs/DATA-MODEL.md) e o [roadmap](ROADMAP.md).
 3. Consulte as duas fichas com acesso parcial no [índice de referências](Referências/README.md) se uma decisão exigir detalhes de suas páginas iniciais.
-4. Confira [DECISIONS.md](DECISIONS.md) e [STATUS.md](STATUS.md). Aguarde autorização expressa para a etapa 4.1. Nela, valide a proposta de dados e prepare a coleção e o fluxo editorial. As fichas e o fluxo com receitas reais pertencem à 4.2. Preserve a visibilidade privada e mantenha o deploy sujeito a autorização própria.
+4. Confira [DECISIONS.md](DECISIONS.md) e [STATUS.md](STATUS.md). Aguarde autorização expressa para a etapa 4.2. Nela, prepare e revise o lote piloto, implemente as páginas individuais e valide o percurso a partir da home. Preserve a visibilidade privada e obtenha autorização própria para o deploy.
 5. Na próxima atualização do Astro ou do SVGO, reavalie o ajuste temporário registrado em D016 e repita a auditoria e o teste de otimização.

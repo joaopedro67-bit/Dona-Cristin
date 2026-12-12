@@ -20,6 +20,7 @@
 ## Convenções de implementação
 
 - O [vocabulário de categorias](src/data/recipe-categories.ts) registra os identificadores usados pelos cartões e pelas âncoras da home. Os cartões ilustrativos ficam nas prévias de desenvolvimento. O catálogo deve alimentar a home quando houver fichas liberadas com destinos disponíveis.
+- As fichas YAML usam IDs permanentes e slugs únicos em todos os estados. A [consulta pública do catálogo](src/lib/recipe-catalog.ts) seleciona apenas `publicado`. A revisão humana e a liberação do proprietário continuam necessárias. Consulte o [modelo de dados](docs/DATA-MODEL.md) e o [fluxo editorial](docs/CONTENT-STRATEGY.md).
 
 ## Convenção de estado
 
