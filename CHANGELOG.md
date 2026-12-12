@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 2.2 — Sistema visual Caderno da Cristina — 11/12/2026
+
+- Formalização das cores de creme e vinho, da tipografia editorial, do espaçamento responsivo e dos estados de interface.
+- Cartão e seção de receita reutilizáveis, com prévia de desenvolvimento em `/design-system/` e foto ilustrativa criada para testar o cartão.
+- Verificação em celular e desktop, navegação por teclado e checagem da ausência da rota de demonstração no build estático.
+
 ## 2.1 — Exploração de marca — 11/12/2026
 
 - Análise do logotipo original e comparação das direções Caderno da Cristina, Mesa brasileira e Cozinha cotidiana.

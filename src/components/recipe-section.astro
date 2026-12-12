@@ -1,0 +1,43 @@
+---
+interface Props {
+  id: string;
+  title: string;
+}
+
+const { id, title } = Astro.props;
+const headingId = `${id}-titulo`;
+---
+
+<section class="recipe-section" id={id} aria-labelledby={headingId}>
+  <h3 id={headingId}>{title}</h3>
+  <div class="recipe-section__content">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .recipe-section {
+    padding: var(--dc-space-6);
+    border: 1px solid var(--dc-line);
+    background: var(--dc-surface);
+  }
+
+  .recipe-section h3 {
+    margin: 0 0 var(--dc-space-4);
+    font-size: 1.4rem;
+  }
+
+  .recipe-section__content :global(ul),
+  .recipe-section__content :global(ol) {
+    margin: 0;
+    padding-inline-start: var(--dc-space-6);
+  }
+
+  .recipe-section__content :global(li + li) {
+    margin-block-start: var(--dc-space-2);
+  }
+
+  .recipe-section__content :global(li::marker) {
+    color: var(--dc-action);
+  }
+</style>

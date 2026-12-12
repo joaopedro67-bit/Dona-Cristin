@@ -25,4 +25,6 @@
 | D019 | Encerrado por D020 | Definir o repositório de destino | O proprietário criou o repositório e confirmou a visibilidade privada. |
 | D020 | Aprovado | Manter `joaopedro67-bit/Dona-Cristina` privado e enviar `main` após autenticação | O proprietário criou o repositório e confirmou o destino. Esta decisão resolve D019. O deploy e a próxima etapa continuam sujeitos a autorização expressa. |
 | D021 | Aprovado no escopo | Executar 2.1, exploração de marca | Comparar propostas usando a logo original. Definição e implementação do sistema visual pertencem à 2.2 após escolha e autorização expressa. |
-| D022 | Proposta | Adotar Caderno da Cristina como direção visual | Creme, vinho e tipografia editorial dialogam com a marca existente. O proprietário pode escolher ou solicitar ajustes nas três direções testadas. Consulte [design system](docs/DESIGN-SYSTEM.md). |
+| D022 | Aprovada em D023 | Adotar Caderno da Cristina como direção visual | Creme, vinho e tipografia editorial dialogam com a marca existente. Consulte [design system](docs/DESIGN-SYSTEM.md). |
+| D023 | Aprovado | Caderno da Cristina com visual de blog de receitas e execução da etapa 2.2 | O proprietário confirmou a direção e as cores da proposta. Os tokens e componentes são a base para as etapas posteriores. |
+| D024 | Adotado em 2.2 | Isolar os exemplos do sistema visual em uma rota de desenvolvimento | A revisão de cartões, fotos ilustrativas e estados pode ocorrer em `/design-system/`. A rota e a imagem de demonstração ficam fora do artefato estático. |

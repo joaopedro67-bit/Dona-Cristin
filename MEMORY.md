@@ -14,6 +14,7 @@
 - A base local da 1.1 usa o Node fixado em [.node-version](.node-version) e o npm que acompanha a distribuição oficial. Use o lockfile e mantenha o caminho base configurável pela opção `--base` do Astro.
 - A CI valida o build na raiz e em subdiretório. A publicação no Pages tem acionamento manual, usa a origem e a base informadas pelo GitHub e depende de autorização do proprietário. Consulte [o guia de operação](docs/DEPLOYMENT.md).
 - O repositório de destino é `joaopedro67-bit/Dona-Cristina`. Sua visibilidade deve permanecer privada conforme decisão do proprietário.
+- O proprietário aprovou Caderno da Cristina como direção visual de blog de receitas, com creme e vinho, títulos em Georgia e texto em fonte do sistema. Consulte o [design system](docs/DESIGN-SYSTEM.md) para aplicar a identidade aprovada.
 
 ## Convenção de estado
 

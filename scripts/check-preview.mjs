@@ -123,6 +123,14 @@ try {
   assert.equal(missingResponse.status, 404);
   assert.equal(await missingResponse.text(), notFound);
 
+  const designPreview = await request(new URL("design-system/", home));
+  assert.equal(
+    designPreview.status,
+    404,
+    "A prévia do design system entrou no build.",
+  );
+  await designPreview.arrayBuffer();
+
   const [, href] = notFound.match(/<a href="([^"]+)"/u) ?? [];
   assert(href, "Link de retorno ausente na página 404.");
   assert.equal(

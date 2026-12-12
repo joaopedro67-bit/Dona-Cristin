@@ -1,0 +1,29 @@
+:root {
+  color-scheme: light;
+
+  --dc-background: #faf0e2;
+  --dc-surface: #fff9f0;
+  --dc-text: #2b1a15;
+  --dc-text-muted: #6b4c3e;
+  --dc-action: #75211f;
+  --dc-on-action: #fff9f0;
+  --dc-focus: #952c25;
+  --dc-line: #8c6958;
+
+  --dc-font-heading: Georgia, "Times New Roman", serif;
+  --dc-font-body: system-ui, "Segoe UI", sans-serif;
+  --dc-display: clamp(2.5rem, 6vw, 5rem);
+  --dc-heading: clamp(1.55rem, 3.2vw, 2.5rem);
+  --dc-measure: 66ch;
+  --dc-layout-width: 68rem;
+
+  --dc-space-1: 0.25rem;
+  --dc-space-2: 0.5rem;
+  --dc-space-3: 0.75rem;
+  --dc-space-4: 1rem;
+  --dc-space-6: 1.5rem;
+  --dc-space-8: 2rem;
+  --dc-space-12: 3rem;
+  --dc-gutter: clamp(var(--dc-space-4), 4vw, var(--dc-space-12));
+  --dc-touch-target: 2.75rem;
+}

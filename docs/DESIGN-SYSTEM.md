@@ -12,7 +12,7 @@ O original é um PNG RGBA de 2068 × 760 px, com proporção aproximada de 2,72:
 | **Mesa brasileira** | Títulos em Palatino, com Georgia ou serifada como alternativas. Verde oliva escuro nas chamadas e fundo palha nas categorias. Logotipo centralizado em uma faixa clara. As categorias em linha passam a uma coluna no celular. | Composição com ingredientes, louças e utensílios que ajudem a situar o prato, com indicação editorial de sua origem quando verificada. |
 | **Cozinha cotidiana** | Títulos, textos e controles em `system-ui`, com petróleo nas ações e fundo neutro. Cabeçalho compacto e hierarquia voltada à leitura dos ingredientes e do modo de preparo. | Enquadramentos neutros e próximos que mostrem o resultado e esclareçam um passo quando necessário. |
 
-**Recomendação técnica.** Caderno da Cristina. O creme e o vinho dialogam diretamente com o original, enquanto a fonte do sistema mantém os controles e o texto corrido simples de ler. Antes de definir a densidade da ficha de receita, comparar a hierarquia de leitura ilustrada pela Cozinha cotidiana.
+**Direção aprovada na etapa 2.2.** Caderno da Cristina, com aparência de blog de receitas. O creme e o vinho dialogam com o original. Georgia dá destaque aos títulos e o texto corrido usa a fonte do sistema.
 
 As três direções são propostas de estudo em modo claro. Os exemplos ilustram cabeçalho, entrada por categorias e leitura culinária. Horários de preparo, avaliações e conteúdo de receita ficam reservados ao catálogo editorial revisado.
 
@@ -42,9 +42,28 @@ As três direções foram testadas em larguras de viewport de 320, 375 e 1024 px
 
 Na comparação visual a 172 px, o fundo escuro `#231B17` reduziu a legibilidade da palavra “Dona” e dos traços em vinho. Para aplicações escuras futuras, a proposta inicial é usar uma superfície clara atrás da marca original. A necessidade de uma versão específica para fundo escuro será avaliada com o proprietário.
 
-## O que depende de aprovação
+## Sistema visual da etapa 2.2
 
-- Escolher a direção de marca e ratificar as cores e fontes antes de formalizar tokens.
-- Na etapa 2.2, definir espaçamentos, iconografia, componentes e estados de foco, erro e carregamento. Conferir contraste no HTML real de cada componente.
-- Confirmar a autorização para colocar a logo em ativos públicos e avaliar favicon e versão para fundos escuros. Qualquer recorte, simplificação, recoloração ou versão derivada exige aval do proprietário.
-- Validar as direções de fotografia com imagens próprias ou licenciadas, com recortes móveis e créditos.
+- Os [tokens CSS](../src/styles/tokens.css) reúnem a paleta aprovada, a escala de espaçamento de 4 a 48 px na raiz padrão e a largura de leitura de 66 caracteres. As margens internas variam de 16 a 48 px. A grade editorial da amostra passa para uma coluna em telas de até 48 rem.
+- O [cartão de receita](../src/components/recipe-card.astro) aceita título, categoria, descrição, destino e uma imagem opcional. Use-o em uma seção com título de nível 2. Quando a foto estiver presente, forneça texto alternativo e dimensões. A ordem visual segue a ordem do HTML, e o link do título é o ponto de interação do cartão.
+- A [seção de receita](../src/components/recipe-section.astro) identifica ingredientes ou preparo pelo título e admite listas semânticas. As listas ordenadas deixam a sequência compreensível independentemente da cor. As seções da amostra usam títulos de nível 3 dentro da ficha, cujo título é de nível 2.
+- Os [estilos base](../src/styles/base.css) oferecem ação principal, foco visível, botão desabilitado e aviso com título e corpo. Ações, títulos clicáveis de cartão e atalhos da ficha têm altura mínima de 44 px na raiz padrão. Para carregamento, use um rótulo explícito e sinalize o estado com `aria-busy`. Para erro inserido dinamicamente, use uma região anunciável de acordo com a interação. A prévia mostra estados estáticos.
+- Em componentes futuros, usar ícones de traço simples acompanhados de texto ou nome acessível. Setas, sucesso e erro devem ter significado compreensível pela estrutura, pelo rótulo ou pela forma. A primeira versão usa os marcadores semânticos do HTML.
+
+## Prévia local
+
+Execute `npm run dev` e abra `/design-system/` na origem mostrada no terminal. A [prévia](../src/previews/design-system.astro) apresenta um cartão com fotografia, ingredientes, preparo e estados de interface. A rota é registrada somente em desenvolvimento. O verificador do build exige resposta 404 para essa rota na saída estática.
+
+A [foto de demonstração](../src/previews/assets/bolo-de-fuba-demonstracao.webp) foi criada com ImageGen integrado e otimizada para WebP. O texto alternativo descreve a imagem e a legenda identifica sua origem ilustrativa. Use a foto como referência de luz e enquadramento. As receitas publicáveis precisam de imagens e preparos revisados.
+
+<details>
+<summary>Prompt da foto de demonstração</summary>
+
+> Use case: photorealistic-natural. Asset type: single editorial food photo for a private Brazilian recipe blog component preview. Subject: a round Brazilian bolo de fubá with a sun-yellow cornmeal crumb and one visibly cut slice on a plain cream ceramic plate, on a light warm linen table. Landscape image, around 4:3, camera at three-quarter angle, cake centred with comfortable margins for responsive cropping. Soft window light from the left, realistic porous crumb, matte surfaces, a restrained warm ivory and terracotta background. Looks like a genuinely homemade unglazed cake. Frame only the plate, cake and one neutral linen napkin. No text, logos, people, hands, frosting, flowers, watermark or decorative props.
+
+</details>
+
+## Pendências visuais
+
+- Confirmar o uso da logo em ativos públicos e avaliar favicon e aplicação em fundos escuros. Qualquer recorte, simplificação, recoloração ou versão derivada exige aval do proprietário.
+- Validar a direção fotográfica com imagens próprias ou licenciadas, incluindo recortes móveis e créditos.

@@ -1,0 +1,223 @@
+---
+import { Image } from "astro:assets";
+import RecipeCard from "../components/recipe-card.astro";
+import RecipeSection from "../components/recipe-section.astro";
+import Document from "../layouts/document.astro";
+import boloDeFuba from "./assets/bolo-de-fuba-demonstracao.webp";
+---
+
+<Document title="Prévia do Caderno da Cristina" wide>
+  <header class="masthead">
+    <span>Dona Cristina</span>
+    <span class="eyebrow">Prévia de componentes</span>
+  </header>
+
+  <div class="preview-start">
+    <section class="preview-intro" aria-labelledby="preview-title">
+      <p class="eyebrow">Blog de receitas</p>
+      <h1 id="preview-title">Receitas de casa</h1>
+      <p>Uma amostra da leitura e dos cartões do Caderno da Cristina.</p>
+      <a class="action" href="#bolo-de-fuba">
+        Ver ficha de exemplo
+      </a>
+      <ul class="preview-categories" aria-label="Tipos de prato">
+        <li>Pratos principais</li>
+        <li>Acompanhamentos</li>
+        <li>Sobremesas</li>
+      </ul>
+    </section>
+
+    <section class="preview-feature" aria-labelledby="card-example">
+      <h2 id="card-example" class="visually-hidden">
+        Exemplo de cartão de receita
+      </h2>
+      <RecipeCard
+        title="Bolo de fubá"
+        category="Sobremesas"
+        description="Um clássico para o café da tarde."
+        href="#bolo-de-fuba"
+      >
+        <figure slot="image" class="preview-photo">
+          <Image
+            src={boloDeFuba}
+            alt="Fatia de bolo de fubá em um prato de cerâmica"
+            widths={[360, 640, 900]}
+            sizes="(max-width: 48rem) 94vw, 48vw"
+            loading="eager"
+          />
+          <figcaption>Imagem ilustrativa gerada por IA</figcaption>
+        </figure>
+      </RecipeCard>
+    </section>
+  </div>
+
+  <article
+    class="preview-recipe"
+    id="bolo-de-fuba"
+    aria-labelledby="recipe-title"
+  >
+    <p class="eyebrow">Ficha de demonstração</p>
+    <h2 id="recipe-title">Bolo de fubá</h2>
+    <p>Amostra de formatação de ingredientes e etapas.</p>
+    <nav class="preview-links" aria-label="Seções da ficha de demonstração">
+      <a href="#ingredientes">Ingredientes</a>
+      <a href="#preparo">Modo de preparo</a>
+    </nav>
+    <div class="preview-sections">
+      <RecipeSection id="ingredientes" title="Ingredientes">
+        <ul>
+          <li>Fubá</li>
+          <li>Ovos</li>
+          <li>Leite</li>
+        </ul>
+      </RecipeSection>
+      <RecipeSection id="preparo" title="Modo de preparo">
+        <ol>
+          <li>Separar os ingredientes e utensílios.</li>
+          <li>Acompanhar o ponto indicado em cada etapa.</li>
+        </ol>
+      </RecipeSection>
+    </div>
+  </article>
+
+  <section class="preview-states" aria-labelledby="states-title">
+    <h2 id="states-title">Estados dos componentes</h2>
+    <div class="preview-actions">
+      <button class="action" type="button" disabled>
+        Receita indisponível
+      </button>
+      <button class="action" type="button" disabled aria-busy="true">
+        Carregando receita…
+      </button>
+    </div>
+    <div class="notice">
+      <strong>Não foi possível carregar a receita.</strong>
+      <p>Tente novamente mais tarde.</p>
+    </div>
+  </section>
+</Document>
+
+<style>
+  .masthead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--dc-space-2) var(--dc-space-4);
+    padding-block-end: var(--dc-space-4);
+    border-bottom: 1px solid var(--dc-line);
+  }
+
+  .masthead span:first-child {
+    color: var(--dc-action);
+    font: 400 clamp(1.55rem, 4vw, 2.1rem) / 1.15 var(--dc-font-heading);
+  }
+
+  .preview-start {
+    display: grid;
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+    align-items: center;
+    gap: clamp(var(--dc-space-6), 5vw, var(--dc-space-12));
+    padding-block: var(--dc-space-8) var(--dc-space-12);
+  }
+
+  .preview-intro > :is(p, h1) {
+    margin: 0;
+  }
+
+  .preview-intro h1 {
+    margin-block: var(--dc-space-2) var(--dc-space-4);
+    max-inline-size: 11ch;
+  }
+
+  .preview-intro .action {
+    margin-block: var(--dc-space-6) var(--dc-space-8);
+  }
+
+  .preview-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--dc-space-2) var(--dc-space-4);
+    margin: 0;
+    padding: var(--dc-space-3) 0 0;
+    border-top: 1px solid var(--dc-line);
+    list-style: none;
+  }
+
+  .preview-categories li {
+    color: var(--dc-text-muted);
+    font-size: 0.85rem;
+  }
+
+  .preview-photo {
+    margin: 0;
+  }
+
+  .preview-photo img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .preview-photo figcaption {
+    padding: var(--dc-space-2) var(--dc-space-6);
+    color: var(--dc-text-muted);
+    font-size: 0.8rem;
+  }
+
+  .preview-recipe,
+  .preview-states {
+    padding-block: var(--dc-space-8);
+    border-top: 1px solid var(--dc-line);
+  }
+
+  .preview-recipe > :is(h2, p),
+  .preview-states h2 {
+    margin: 0 0 var(--dc-space-2);
+  }
+
+  .preview-links,
+  .preview-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--dc-space-2) var(--dc-space-6);
+    margin-block: var(--dc-space-3) var(--dc-space-4);
+  }
+
+  .preview-links a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--dc-touch-target);
+  }
+
+  .preview-sections {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--dc-space-4);
+  }
+
+  .visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 48rem) {
+    .preview-start,
+    .preview-sections {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .preview-intro h1 {
+      max-inline-size: none;
+    }
+  }
+</style>

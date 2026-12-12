@@ -12,12 +12,14 @@ Na etapa 1.2, `origin` foi configurado para o repositório privado `joaopedro67-
 
 A primeira execução de CI passou na instalação reproduzível, na formatação, no lint, nos tipos e nas prévias na raiz e em subdiretório. [Execução da CI](https://github.com/joaopedro67-bit/Dona-Cristina/actions/runs/48913751649).
 
-A etapa 2.1, autorizada pelo proprietário, desenvolveu três direções visuais em modo claro. [DESIGN-SYSTEM.md](docs/DESIGN-SYSTEM.md) registra as paletas, a análise do PNG original, os pares de contraste e as aplicações de cada direção. O comparativo foi criado para revisão privada e o PNG original permaneceu íntegro. Caderno da Cristina é a recomendação técnica. A escolha é do proprietário.
+A etapa 2.1 desenvolveu três direções visuais em modo claro. O proprietário escolheu Caderno da Cristina, com aparência de blog de receitas, mantendo o creme e o vinho da prévia. O PNG original permaneceu íntegro.
+
+A etapa 2.2 formalizou tokens, estilos base, cartão e seção de receita. Execute `npm run dev` e abra `/design-system/` para conferir exemplos, fotografia ilustrativa e estados de interface. A rota e seus exemplos ficam fora do build estático. [DESIGN-SYSTEM.md](docs/DESIGN-SYSTEM.md) reúne as regras e [TESTING.md](docs/TESTING.md) registra as verificações.
 
 ## Retomada
 
 1. Siga o protocolo de [AGENTS.md](AGENTS.md) e reconcilie [STATUS.md](STATUS.md) com o Git local.
 2. Leia a [comparação de arquiteturas](docs/ARCHITECTURE.md), o [plano de hospedagem](docs/DEPLOYMENT.md), a [proposta de dados](docs/DATA-MODEL.md) e o [roadmap](ROADMAP.md).
 3. Consulte as duas fichas com acesso parcial no [índice de referências](Referências/README.md) se uma decisão exigir detalhes de suas páginas iniciais.
-4. Confira [DECISIONS.md](DECISIONS.md) e [STATUS.md). Aguarde a escolha da direção e a autorização expressa da etapa 2.2. Preserve a visibilidade privada e mantenha o deploy sujeito a autorização própria.
+4. Confira [DECISIONS.md](DECISIONS.md) e [STATUS.md](STATUS.md). Aguarde autorização expressa para a etapa 3.1. Reaproveite o sistema visual aprovado ao mapear a navegação e os grupos de receitas. Preserve a visibilidade privada e mantenha o deploy sujeito a autorização própria.
 5. Na próxima atualização do Astro ou do SVGO, reavalie o ajuste temporário registrado em D016 e repita a auditoria e o teste de otimização.

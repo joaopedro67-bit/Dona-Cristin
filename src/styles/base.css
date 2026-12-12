@@ -1,16 +1,112 @@
+@import "./tokens.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
-  line-height: 1.5;
+  background: var(--dc-background);
+  color: var(--dc-text);
+  font: 1rem/1.6 var(--dc-font-body);
 }
 
-main {
-  max-inline-size: 64ch;
+.page-shell {
+  max-inline-size: calc(var(--dc-measure) + 2 * var(--dc-gutter));
   margin-inline: auto;
-  padding: clamp(1rem, 5vw, 3rem);
+  padding: var(--dc-gutter);
 }
 
-a:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
+.page-shell--wide {
+  max-inline-size: var(--dc-layout-width);
+}
+
+h1,
+h2,
+h3 {
+  color: var(--dc-text);
+  font-family: var(--dc-font-heading);
+  font-weight: 400;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--dc-display);
+  letter-spacing: -0.045em;
+}
+
+h2 {
+  font-size: var(--dc-heading);
+  letter-spacing: -0.025em;
+}
+
+a {
+  color: var(--dc-action);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: max(1px, 0.075em);
+}
+
+:focus-visible {
+  outline: 2px solid var(--dc-focus);
+  outline-offset: 3px;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--dc-touch-target);
+  max-inline-size: 100%;
+  padding: var(--dc-space-2) var(--dc-space-4);
+  border: 1px solid var(--dc-action);
+  background: var(--dc-action);
+  color: var(--dc-on-action);
+  font: 600 0.95rem/1.35 var(--dc-font-body);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.action:not(:disabled):hover {
+  background: var(--dc-focus);
+  border-color: var(--dc-focus);
+  text-decoration: underline;
+}
+
+.action:not(:disabled):active {
+  background: var(--dc-text);
+  border-color: var(--dc-text);
+}
+
+.action:disabled {
+  background: var(--dc-surface);
+  border-color: var(--dc-line);
+  color: var(--dc-text-muted);
+  cursor: default;
+}
+
+.notice {
+  max-inline-size: var(--dc-measure);
+  padding: var(--dc-space-3) var(--dc-space-4);
+  border: 1px solid var(--dc-line);
+  border-inline-start: 4px solid var(--dc-action);
+  background: var(--dc-surface);
+}
+
+.notice strong {
+  color: var(--dc-action);
+}
+
+.notice p {
+  margin: var(--dc-space-1) 0 0;
+}
+
+.eyebrow {
+  color: var(--dc-text-muted);
+  font-size: 0.83rem;
+  font-weight: 650;
+  letter-spacing: 0.055em;
 }

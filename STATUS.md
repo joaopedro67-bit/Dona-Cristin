@@ -8,15 +8,16 @@ Atualização de 11/12/2026.
 | Etapa 0.2 | Concluída com aprovação do proprietário para Astro estático com TypeScript, recorte inicial e roadmap |
 | Etapa 1.1 | Concluída. Base estática Astro, configurações de qualidade, lockfile e instruções de execução local |
 | Etapa 1.2 | Concluída. CI verificada no GitHub e verificador do artefato validado em raiz e subdiretório |
-| Etapa 2.1 | Três propostas de marca disponíveis para revisão. Caderno da Cristina recomendado. Escolha do proprietário pendente |
+| Etapa 2.1 | Concluída. Caderno da Cristina escolhido pelo proprietário para o blog de receitas |
+| Etapa 2.2 | Concluída. Tokens, componentes, estados e prévia local do sistema visual disponíveis |
 | Verificações locais | Instalação pelo lockfile, Prettier, ESLint, Astro Check e actionlint aprovados. Builds e prévias passaram na raiz e em subdiretório. O Gitleaks não reportou credenciais na revisão pré-push |
 | Dependências | Auditoria final do npm com zero vulnerabilidades reportadas. O ajuste temporário de dependências do SVGO está registrado em D016 |
 | Git | `main` acompanha `origin/main`. O primeiro push foi validado pela igualdade do commit e da árvore completa de 51 arquivos |
 | GitHub | Visibilidade privada verificada. A primeira [execução da CI](https://github.com/joaopedro67-bit/Dona-Cristina/actions/runs/48913751649) terminou com sucesso |
-| Marca | PNG original intacto. Provas responsivas e contraste dos pares de cores registrados em [design system](docs/DESIGN-SYSTEM.md) |
+| Marca | PNG original intacto. Creme, vinho e tipografia editorial aplicados nos [componentes e estilos](docs/DESIGN-SYSTEM.md) |
 | Referências | Sete fichas com fontes. Acesso parcial a Receiteria e Receitas Globo, detalhado nos registros respectivos |
-| Aplicação e publicação | Página técnica e 404 disponíveis em prévia, com `noindex`. O deploy e a verificação de HTTPS público aguardam autorização |
+| Aplicação e publicação | Página técnica e 404 disponíveis no build. Exemplos de receitas e foto ilustrativa acessíveis em `/design-system/` no desenvolvimento. O deploy e a verificação de HTTPS público aguardam autorização |
 
 ## Próxima etapa
 
-Escolher uma direção de marca ou solicitar ajustes nas propostas. Após essa decisão e autorização expressa, a etapa 2.2 formaliza tokens, componentes e estados. Antes de uma publicação futura, confirmar a hospedagem elegível para o repositório privado. Consulte [ROADMAP.md](ROADMAP.md) e [o guia de operação](docs/DEPLOYMENT.md).
+A etapa 3.1, arquitetura da informação, aguarda autorização expressa. Ela mapeará a navegação, os grupos de receitas e os caminhos de descoberta com a direção visual aprovada. Consulte [ROADMAP.md](ROADMAP.md).

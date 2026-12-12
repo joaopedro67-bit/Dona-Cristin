@@ -13,6 +13,8 @@ npm run dev
 
 Abra o endereço local exibido pelo Astro. A página inicial desta etapa identifica o ambiente de validação técnica.
 
+Use o link **Ver a prévia do blog de receitas** ou abra `/design-system/` nesse endereço para conferir os cartões, a ficha de receita e os estados dos componentes. O exemplo está disponível apenas no servidor de desenvolvimento.
+
 ### Verificações
 
 ```sh

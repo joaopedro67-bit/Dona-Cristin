@@ -23,3 +23,9 @@ Após a implementação, execute a verificação pertinente antes de concluir ca
 - Sintaxe e expressões de ambos os workflows validadas com actionlint. Instalação limpa, formatação, lint e tipos executados localmente com os mesmos comandos da CI.
 - `npm run check:preview` verificou os builds em raiz, em `/validacao-local/` e com parâmetros de origem e base de teste. O verificador rejeitou o link de retorno quando executado com base diferente da compilada.
 - A CI no runner do GitHub concluiu a instalação pelo lockfile, a formatação, o lint, os tipos, o build e as prévias nos dois caminhos base. A verificação de HTTPS público permanece vinculada ao deploy autorizado. [Execução de CI no GitHub](https://github.com/joaopedro67-bit/Dona-Cristina/actions/runs/48913751649).
+
+## Cobertura local da etapa 2.2
+
+- Prettier, ESLint e Astro Check aprovados. Builds estáticos e prévias em raiz e subdiretório conferidos. `/design-system/` retornou 404 na prévia de produção e a amostra de fotografia ficou fora de `dist/`.
+- No Chrome, a prévia de desenvolvimento passou em 320, 375, 1024 e 1280 px na raiz e em 375 px sob `/validacao-local/`. Foram conferidos os estilos computados, o texto alternativo e o carregamento da foto, a ausência de rolagem horizontal e a navegação por teclado com JavaScript desativado.
+- Botões desabilitados, estado de carregamento e aviso de erro foram inspecionados na amostra. Navegação e testes de leitores de tela da aplicação serão retomados quando houver fluxos reais.
