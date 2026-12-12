@@ -26,16 +26,39 @@ export async function getPublishedRecipes() {
   });
 }
 
+export function isIndexableRecipe({
+  review,
+  seo,
+}: Pick<Recipe, "review" | "seo">) {
+  return review.status === "publicado" && seo?.indexable !== false;
+}
+
+export function publishedRecipeBase(home: string) {
+  return `${home}receitas/`;
+}
+
+export function principalPhoto(recipe: Recipe, preview: boolean) {
+  return recipe.photos?.find(
+    ({ role, illustrative }) =>
+      role === "principal" && (preview || !illustrative),
+  );
+}
+
 export function recipeCards(
   entries: readonly RecipeEntry[],
   routeBase: string,
+  preview = false,
 ) {
   return entries
-    .map(({ data: { title, description, categoryId, slug } }) => ({
-      title,
-      description,
-      categoryId,
-      href: `${routeBase}${slug}/`,
-    }))
+    .map(({ data }) => {
+      const { title, description, categoryId, slug } = data;
+      return {
+        title,
+        description,
+        categoryId,
+        href: `${routeBase}${slug}/`,
+        photo: principalPhoto(data, preview),
+      };
+    })
     .sort((first, second) => first.title.localeCompare(second.title, "pt-BR"));
 }

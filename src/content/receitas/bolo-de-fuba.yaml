@@ -37,5 +37,27 @@ steps:
   - instruction: Misture o fermento com movimentos suaves e transfira a massa para a forma.
     ingredientIds: [fermento]
   - instruction: Asse até a superfície dourar e um palito sair limpo do centro. Deixe amornar antes de desenformar.
+estimate:
+  prepMinutes: [10, 15]
+  cookMinutes: [35, 45]
+  totalMinutes: [55, 70]
+  yield: 10 a 12 fatias
+  sources:
+    - title: Receitas Globo — bolo de fubá simples
+      url: https://receitas.globo.com/ana-maria-braga/doces/bolo-de-fuba-simples.ghtml
+    - title: Dr. Oetker — bolo de fubá fácil
+      url: https://www.oetker.com.br/receitas/r/bolo-de-fuba-facil
+photos:
+  - id: ilustracao
+    src: src/previews/assets/receitas/bolo-de-fuba-ilustracao.webp
+    width: 1080
+    height: 810
+    alt: Bolo de fubá em formato de anel com uma fatia cortada que mostra o miolo amarelo
+    credit: Dona Cristina
+    license:
+      name: Ilustração gerada para a prévia do Dona Cristina
+      reference: docs/CONTENT-LICENSING.md
+    role: principal
+    illustrative: true
 review:
   status: rascunho

@@ -16,7 +16,7 @@ A geração assistida pode apoiar pautas e revisão. Todo texto publicável pass
 
 ## Lote piloto da etapa 4.2
 
-As seis fichas foram redigidas para a prévia editorial. As quantidades são propostas de preparo. O teste de cozinha determina as medidas finais, os tempos, o rendimento e a dificuldade. Cada ficha permanece em `rascunho` até haver evidência da revisão.
+As seis fichas foram redigidas para a prévia editorial. As quantidades são propostas de preparo. Os tempos e rendimentos são estimativas próprias com referências de receitas semelhantes, consultadas em 12/12/2026 e vinculadas em cada ficha. O tempo total contempla esperas e etapas simultâneas quando aplicáveis. As imagens dos pratos foram geradas para ilustrar os rascunhos. O teste de cozinha determina as medidas finais, os tempos, o rendimento e a dificuldade. Cada ficha permanece em `rascunho` até a revisão.
 
 | Ficha | Tipo de prato | O que observar no teste |
 | --- | --- | --- |

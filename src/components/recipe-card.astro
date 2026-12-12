@@ -1,10 +1,15 @@
 ---
+import type { ImageMetadata } from "astro";
+import { getRecipePhoto, type RecipePhoto } from "../lib/recipe-photo";
+
 interface Props {
   title: string;
   category: string;
   description: string;
   href: string;
   heading?: "h3" | "h4";
+  photo?: RecipePhoto;
+  previewAsset?: ImageMetadata;
 }
 
 const {
@@ -13,14 +18,30 @@ const {
   description,
   href,
   heading: Heading = "h3",
+  photo,
+  previewAsset,
 } = Astro.props;
+
+const cover = photo && (await getRecipePhoto(photo, true, previewAsset));
 ---
 
 <article class="recipe-card">
-  {Astro.slots.has("image") && (
-    <div class="recipe-card__media">
-      <slot name="image" />
-    </div>
+  {cover ? (
+    <img
+      class="recipe-card__cover"
+      {...cover.attributes}
+      src={cover.src}
+      srcset={cover.srcSet.attribute}
+      alt=""
+      loading="lazy"
+      decoding="async"
+    />
+  ) : (
+    Astro.slots.has("image") && (
+      <div class="recipe-card__media">
+        <slot name="image" />
+      </div>
+    )
   )}
   <div class="recipe-card__content">
     <p class="eyebrow">{category}</p>
@@ -59,7 +80,16 @@ const {
     min-block-size: var(--dc-touch-target);
   }
 
-  .recipe-card__media {
+  .recipe-card__media,
+  .recipe-card__cover {
     border-bottom: 1px solid var(--dc-line);
+  }
+
+  .recipe-card__cover {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
   }
 </style>

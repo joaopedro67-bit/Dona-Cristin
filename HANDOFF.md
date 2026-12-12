@@ -44,6 +44,10 @@ As seis fichas permanecem em rascunho. O [lote piloto e o roteiro de teste](docs
 
 A CI remota de `6af6d33` segue como última execução verificada. O trabalho da etapa 4.2 ficou em `main` local. O plano de [publicação](docs/DEPLOYMENT.md) preserva a visibilidade privada e mantém o deploy sujeito a autorização.
 
+Na continuação da etapa 4.2, o proprietário pediu pesquisa de tempos, imagens de todos os pratos e a logo no cabeçalho. A prévia agora mostra os intervalos e o rendimento com fontes por ficha e identifica as imagens geradas. Os arquivos e prompts estão no [registro de ativos](docs/CONTENT-LICENSING.md). O build de lançamento usa fotos e dados de preparo verificados.
+
+O [sitemap](docs/SEO.md) foi validado nas bases `/` e `/validacao-local/` com fichas sintéticas isoladas. Em um build só com rascunhos ou sem origem configurada, o arquivo fica ausente. A CI remota e o deploy permanecem pendentes de autorização para sincronização e publicação.
+
 ## Retomada
 
 1. Siga o protocolo de [AGENTS.md](AGENTS.md) e reconcilie [STATUS.md](STATUS.md) com o Git local.

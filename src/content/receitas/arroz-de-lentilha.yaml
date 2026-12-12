@@ -38,5 +38,27 @@ steps:
     ingredientIds: [arroz, cebola]
   - instruction: Na frigideira, doure a cebola em fogo médio com o restante do azeite, mexendo sempre que começar a pegar no fundo. Solte os grãos com um garfo e distribua a cebola por cima.
     ingredientIds: [cebola, azeite]
+estimate:
+  prepMinutes: [8, 12]
+  cookMinutes: [30, 40]
+  totalMinutes: [40, 55]
+  yield: 4 porções
+  sources:
+    - title: Panelinha — arroz com lentilha
+      url: https://panelinha.com.br/receita/arroz-com-lentilhas
+    - title: Receitas Globo — arroz com lentilha e cebola dourada
+      url: https://receitas.globo.com/ana-maria-braga/salgados/arroz-com-lentilha-e-cebola-dourada.ghtml
+photos:
+  - id: ilustracao
+    src: src/previews/assets/receitas/arroz-de-lentilha-ilustracao.webp
+    width: 1080
+    height: 810
+    alt: Arroz branco com lentilhas e tiras de cebola dourada em uma tigela de cerâmica
+    credit: Dona Cristina
+    license:
+      name: Ilustração gerada para a prévia do Dona Cristina
+      reference: docs/CONTENT-LICENSING.md
+    role: principal
+    illustrative: true
 review:
   status: rascunho

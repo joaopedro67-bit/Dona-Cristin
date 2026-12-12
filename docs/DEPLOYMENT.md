@@ -29,7 +29,7 @@ Mantenha o repositório privado. A primeira opção continua sendo GitHub Pages 
 
 - [CI](../.github/workflows/ci.yml) roda em push para `main`, pull requests para `main` e acionamento manual. Instala as dependências pelo lockfile e verifica formatação, lint, tipos, build e prévia nas bases `/` e `/validacao-local/`.
 - [Publicação](../.github/workflows/pages.yml) tem acionamento manual em `main`. Reutiliza a CI e consulta o GitHub Pages para obter a origem e o caminho base reais. Usa esses valores no build, valida a prévia e envia somente `dist/`. O job de publicação usa o ambiente `github-pages`, com `pages: write` e `id-token: write`.
-- O [verificador da prévia](../scripts/check-preview.mjs) confere os arquivos da página técnica e da 404, a resposta HTTP, o link de retorno, a folha de estilos inicial e a ausência de links físicos e simbólicos no artefato. Estender a cobertura a rotas, imagens, fontes, canônicas e sitemap quando entrarem no build.
+- O [verificador da prévia](../scripts/check-preview.mjs) confere a home, a 404, o CSS, a navegação das fichas publicadas e a correspondência entre o sitemap e as canônicas indexáveis. Também verifica os arquivos e o isolamento das rotas de desenvolvimento.
 
 ## Operação no GitHub
 

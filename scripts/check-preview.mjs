@@ -87,6 +87,15 @@ function links(html, page) {
   );
 }
 
+function indexableCanonical(html) {
+  if (html.includes('<meta name="robots" content="noindex"')) return undefined;
+
+  const [, canonical] =
+    html.match(/<link rel="canonical" href="([^"]+)"/u) ?? [];
+  assert(canonical, "Página indexável sem canônica.");
+  return canonical;
+}
+
 async function waitForPreview(url) {
   let lastError;
   for (let attempt = 0; attempt < 60 && preview.exitCode === null; attempt++) {
@@ -153,6 +162,10 @@ try {
   await checkCss(index, home);
   await checkCss(notFound, missing);
 
+  const expectedSitemapUrls = [];
+  const homeCanonical = indexableCanonical(index);
+  if (homeCanonical) expectedSitemapUrls.push(homeCanonical);
+
   const recipes = links(index, home).filter(({ pathname }) =>
     /\/receitas\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/u.test(pathname),
   );
@@ -172,10 +185,33 @@ try {
       assert(page.includes(`id="${fragment}"`), `Destino ausente: ${fragment}`);
     }
     await checkCss(page, url);
+    const canonical = indexableCanonical(page);
+    if (canonical) expectedSitemapUrls.push(canonical);
+  }
+
+  const sitemap = await request(new URL("sitemap.xml", home));
+  if (expectedSitemapUrls.length > 0) {
+    assert.equal(sitemap.status, 200, "Sitemap indisponível.");
+    assert.match(
+      sitemap.headers.get("content-type") ?? "",
+      /^(application|text)\/xml\b/u,
+    );
+    const xml = await sitemap.text();
+    const sitemapUrls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/gu)].map(
+      ([, loc]) => loc,
+    );
+    assert.deepEqual(
+      sitemapUrls.sort(),
+      expectedSitemapUrls.sort(),
+      "O sitemap deve listar exatamente as canônicas indexáveis.",
+    );
+  } else {
+    assert.equal(sitemap.status, 404, "Sitemap gerado sem URLs indexáveis.");
+    await sitemap.arrayBuffer();
   }
 
   console.log(
-    `Prévia validada em ${base}: home, 404, CSS e ${recipes.length} ficha(s) com links conferidos.`,
+    `Prévia validada em ${base}: home, 404, CSS, ${recipes.length} ficha(s) e ${expectedSitemapUrls.length} URL(s) indexáveis.`,
   );
 } catch (error) {
   console.error(log);

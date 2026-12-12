@@ -35,5 +35,25 @@ steps:
     ingredientIds: [tomate, alho, sal]
   - instruction: Volte a abobrinha para a frigideira, misture o macarrão e adicione a água reservada aos poucos, só até o molho envolver a massa.
     ingredientIds: [abobrinha, macarrao]
+estimate:
+  prepMinutes: [8, 12]
+  cookMinutes: [18, 25]
+  totalMinutes: [25, 35]
+  yield: 3 porções
+  sources:
+    - title: Share the Pasta — macarrão com abobrinha e tomate
+      url: https://sharethepasta.org/recipes/simple-weeknight-zucchini-pasta/
+photos:
+  - id: ilustracao
+    src: src/previews/assets/receitas/macarrao-com-abobrinha-ilustracao.webp
+    width: 1080
+    height: 810
+    alt: Macarrão curto com molho de tomate e meias-luas de abobrinha dourada
+    credit: Dona Cristina
+    license:
+      name: Ilustração gerada para a prévia do Dona Cristina
+      reference: docs/CONTENT-LICENSING.md
+    role: principal
+    illustrative: true
 review:
   status: rascunho

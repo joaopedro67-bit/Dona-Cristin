@@ -28,5 +28,27 @@ steps:
     ingredientIds: [farinha, manteiga]
   - instruction: Desligue o fogo, acerte o sal e misture o cheiro-verde antes de servir.
     ingredientIds: [sal, cheiro-verde]
+estimate:
+  prepMinutes: [4, 6]
+  cookMinutes: [8, 14]
+  totalMinutes: [15, 20]
+  yield: 4 porções de acompanhamento
+  sources:
+    - title: Fio de Azeite — farofa de cebola e salsinha
+      url: https://www.fiodeazeite.com.br/receitas/farofa-de-cebola-e-salsinha
+    - title: Fundepar — farofa de cebola e farinha de mandioca
+      url: https://www.fundepar.pr.gov.br/sites/fundepar/arquivos_restritos/files/documento/2022-11/nota_tecnica_029-2022_-_receitas_com_farinha_de_mandioca.pdf#page=3
+photos:
+  - id: ilustracao
+    src: src/previews/assets/receitas/farofa-de-cebola-ilustracao.webp
+    width: 1080
+    height: 810
+    alt: Farofa dourada com tiras de cebola e cheiro-verde em uma tigela clara
+    credit: Dona Cristina
+    license:
+      name: Ilustração gerada para a prévia do Dona Cristina
+      reference: docs/CONTENT-LICENSING.md
+    role: principal
+    illustrative: true
 review:
   status: rascunho

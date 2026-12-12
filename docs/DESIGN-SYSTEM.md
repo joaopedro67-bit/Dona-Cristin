@@ -67,7 +67,9 @@ A [foto de demonstração](../src/previews/assets/bolo-de-fuba-demonstracao.webp
 
 A [home](../src/components/home-page.astro) aplica as cores e a tipografia do caderno ao cabeçalho, à capa e à seção editorial. Em telas estreitas, o texto antecede a fotografia em uma única coluna. O [layout](../src/layouts/document.astro) oferece um atalho visível ao receber foco para pular ao conteúdo quando há cabeçalho.
 
+O [cabeçalho](../src/components/site-header.astro) mostra a logo oficial completa sobre a superfície creme. A imagem usa variantes WebP para telas normais e de alta densidade, com proporção original. Os cartões da prévia usam imagens em proporção 4:3. As fichas posicionam a imagem após a introdução em telas estreitas.
+
 ## Pendências visuais
 
-- Confirmar o uso da logo em ativos públicos e avaliar favicon e aplicação em fundos escuros. Qualquer recorte, simplificação, recoloração ou versão derivada exige aval do proprietário.
+- Avaliar favicon e aplicação em fundos escuros. Qualquer recorte, simplificação ou recoloração do desenho exige aval do proprietário.
 - Validar a direção fotográfica com imagens próprias ou licenciadas, incluindo recortes móveis e créditos.

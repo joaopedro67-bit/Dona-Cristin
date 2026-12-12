@@ -22,5 +22,27 @@ steps:
     ingredientIds: [banana, manteiga]
   - instruction: Doure o outro lado, passe para um prato e polvilhe a canela. Sirva morna.
     ingredientIds: [banana, canela]
+estimate:
+  prepMinutes: [2, 4]
+  cookMinutes: [4, 6]
+  totalMinutes: [8, 10]
+  yield: 2 porções
+  sources:
+    - title: Receitas Globo — banana grelhada na frigideira
+      url: https://receitas.globo.com/receitas-da-tv/bela-cozinha/como-fazer-banana-grelhada-na-frigideira-gnt.ghtml
+    - title: TudoGostoso — bananas douradas na manteiga
+      url: https://www.tudogostoso.com.br/receita/107883-bananas.html
+photos:
+  - id: ilustracao
+    src: src/previews/assets/receitas/banana-dourada-ilustracao.webp
+    width: 1080
+    height: 810
+    alt: Metades de banana douradas na frigideira e polvilhadas com canela
+    credit: Dona Cristina
+    license:
+      name: Ilustração gerada para a prévia do Dona Cristina
+      reference: docs/CONTENT-LICENSING.md
+    role: principal
+    illustrative: true
 review:
   status: rascunho

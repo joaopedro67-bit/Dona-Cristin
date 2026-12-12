@@ -1,4 +1,7 @@
 ---
+import { Image } from "astro:assets";
+import logo from "../assets/logo-dona-cristina.png";
+
 interface Props {
   homeHref: string;
   hasRecipes: boolean;
@@ -15,7 +18,15 @@ const { homeHref, hasRecipes, isHome = false } = Astro.props;
       href={homeHref}
       aria-current={isHome ? "page" : undefined}
     >
-      Dona Cristina
+      <Image
+        src={logo}
+        alt="Dona Cristina"
+        width={200}
+        widths={[140, 200, 280, 400]}
+        sizes="(max-width: 36rem) 140px, 200px"
+        format="webp"
+        loading="eager"
+      />
     </a>
     {hasRecipes && <a href={`${homeHref}#receitas`}>Receitas</a>}
   </nav>
@@ -44,12 +55,9 @@ const { homeHref, hasRecipes, isHome = false } = Astro.props;
     min-block-size: var(--dc-touch-target);
   }
 
-  .site-name {
-    font: 400 clamp(1.45rem, 3vw, 1.9rem) / 1.2 var(--dc-font-heading);
-    text-decoration: none;
-  }
-
-  .site-name:hover {
-    text-decoration: underline;
+  .site-name img {
+    display: block;
+    inline-size: clamp(8.75rem, 27vw, 12.5rem);
+    block-size: auto;
   }
 </style>

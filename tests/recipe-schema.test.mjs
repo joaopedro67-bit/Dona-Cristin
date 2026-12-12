@@ -152,3 +152,37 @@ test("valida taxonomia, cronologia e evidência de alegações", () => {
     "allergens.0.evidence",
   );
 });
+
+test("mantém estimativas de planejamento separadas de dados verificados", () => {
+  const estimate = {
+    prepMinutes: [5, 8],
+    cookMinutes: [10, 15],
+    totalMinutes: [15, 23],
+    yield: "2 porções estimadas",
+    sources: [
+      { title: "Referência de teste", url: "https://receita.example/" },
+    ],
+  };
+  const planned = recipeSchema.parse({ ...draft, estimate });
+  assert.equal(planned.totalMinutes, undefined);
+  assert.deepEqual(planned.estimate, estimate);
+  expectErrors(
+    { ...draft, estimate: { ...estimate, prepMinutes: [8, 5] } },
+    "estimate.prepMinutes",
+  );
+  expectErrors(
+    {
+      ...draft,
+      estimate: {
+        ...estimate,
+        sources: [{ title: "Teste", url: "http://receita.example/" }],
+      },
+    },
+    "estimate.sources.0.url",
+  );
+  expectErrors(
+    { ...draft, estimate, review: { status: "publicado" } },
+    "totalMinutes",
+    "yield",
+  );
+});

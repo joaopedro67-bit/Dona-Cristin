@@ -34,7 +34,7 @@ Todos os caminhos abaixo são relativos à base do Astro. Em um host com subdire
 
 | Rótulo ou entrada | Destino relativo à base | Quando exibir |
 | --- | --- | --- |
-| Dona Cristina | `/` | Link da marca para o início. Usar o nome em texto enquanto o uso do PNG em ativos públicos depender de autorização. |
+| Dona Cristina | `/` | O logotipo oficial leva ao início e tem nome acessível. |
 | Receitas | `/#receitas` | Quando houver ao menos uma receita disponível. Agrupar os cartões por tipo de prato na home. |
 | Pratos principais, Acompanhamentos, Sobremesas | `/#pratos-principais`, `/#acompanhamentos`, `/#sobremesas` | Exibir somente grupos com receitas disponíveis. |
 | Título da receita | `/receitas/<slug>/` | Quando a ficha correspondente estiver liberada. A primeira entrega de páginas individuais está na fase 4. |

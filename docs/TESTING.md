@@ -55,3 +55,10 @@ Após a implementação, execute a verificação pertinente antes de concluir ca
 - O build regular passou na raiz e em subdiretório, com a home e a 404. As prévias e os seis rascunhos ficaram fora da saída.
 - Em cópia isolada, um registro sintético publicado percorreu o build e a prévia nas duas bases. O teste conferiu status HTTP, links, canônica, variante responsiva da foto, Open Graph e equivalência entre o JSON-LD e o preparo visível. Os outros cinco slugs retornaram 404, o ativo de rascunho ficou fora do build e a divergência de dimensões da foto bloqueou a compilação.
 - Formatação, lint, tipos e testes de esquema passaram. A validação de leitores de tela e do lote em uma cozinha permanece pendente.
+
+### Prévia ilustrada e sitemap
+
+- Os 48 percursos foram repetidos em quatro larguras e duas bases após a aplicação da logo e das ilustrações. Foram verificados o carregamento das seis capas e imagens de ficha, os links de fontes em cada painel de estimativas e o retorno ao catálogo por teclado, com JavaScript desativado.
+- A comparação SHA-256 confirmou que a cópia da logo é idêntica ao original. O build gera variantes WebP e mantém as seis ilustrações do piloto fora da saída, inclusive em um teste com ficha sintética publicada e foto carregada na home e na receita.
+- Fichas sintéticas foram usadas para validar o XML, as canônicas e `lastmod` na raiz e em subdiretório. O sitemap omitiu prévias, fichas aprovadas e fichas marcadas com `noindex`. Com a origem ausente ou com o catálogo só em rascunho, o endereço respondeu 404.
+- Prettier, ESLint, Astro Check e cinco testes de esquema passaram. Os dados pesquisados e as ilustrações são recursos da prévia e aguardam validação culinária do lote.

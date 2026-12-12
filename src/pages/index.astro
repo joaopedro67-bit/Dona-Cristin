@@ -1,9 +1,13 @@
 ---
 import HomePage from "../components/home-page.astro";
-import { getPublishedRecipes, recipeCards } from "../lib/recipe-catalog";
+import {
+  getPublishedRecipes,
+  publishedRecipeBase,
+  recipeCards,
+} from "../lib/recipe-catalog";
 
 const entries = await getPublishedRecipes();
 const home = import.meta.env.BASE_URL;
 ---
 
-<HomePage recipes={recipeCards(entries, `${home}receitas/`)} indexable />
+<HomePage recipes={recipeCards(entries, publishedRecipeBase(home))} indexable />

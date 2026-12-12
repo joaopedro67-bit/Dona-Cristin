@@ -25,5 +25,27 @@ steps:
     ingredientIds: [abobora, azeite, alecrim, sal]
   - instruction: Asse até dourar a parte em contato com a assadeira. Vire os pedaços e continue até que um garfo entre no centro com facilidade.
     ingredientIds: [abobora]
+estimate:
+  prepMinutes: [8, 12]
+  cookMinutes: [35, 45]
+  totalMinutes: [45, 55]
+  yield: 4 porções de acompanhamento
+  sources:
+    - title: Panelinha — abóbora assada em cubos
+      url: https://panelinha.com.br/receita/abobora-assada-em-cubos
+    - title: Vitat — cabotiá assada com alecrim
+      url: https://vitat.com.br/receitas/86152-abobora-cabotia-assada-com-alecrim
+photos:
+  - id: ilustracao
+    src: src/previews/assets/receitas/abobora-assada-ilustracao.webp
+    width: 1080
+    height: 810
+    alt: Pedaços de abóbora cabotiá assada com alecrim em uma travessa de cerâmica
+    credit: Dona Cristina
+    license:
+      name: Ilustração gerada para a prévia do Dona Cristina
+      reference: docs/CONTENT-LICENSING.md
+    role: principal
+    illustrative: true
 review:
   status: rascunho

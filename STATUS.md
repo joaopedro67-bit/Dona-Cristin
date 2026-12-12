@@ -13,12 +13,12 @@ Atualização de 12/12/2026.
 | Etapa 3.1 | Concluída. Mapa de navegação, taxonomia e fluxos registrados. Foram verificados 24 percursos de navegação em protótipo |
 | Etapa 3.2 | Concluída. Página inicial responsiva, navegação por teclado e prévia local dos três grupos |
 | Etapa 4.1 | Concluída. Coleção YAML, esquema, consulta de fichas publicadas e fluxo editorial |
-| Etapa 4.2 | Páginas individuais implementadas e validadas localmente. Seis fichas em rascunho. O aceite editorial aguarda testes de cozinha, fotos e revisão humana |
+| Etapa 4.2 | Páginas individuais e sitemap implementados e validados localmente. Seis fichas com estimativas e ilustrações de prévia. O aceite editorial aguarda testes de cozinha, fotos do preparo e revisão humana |
 | Verificações locais | Instalação pelo lockfile, Prettier, ESLint, Astro Check e actionlint aprovados. Builds e prévias passaram na raiz e em subdiretório. O Gitleaks não reportou credenciais na revisão pré-push |
 | Dependências | Auditoria final do npm com zero vulnerabilidades reportadas. O ajuste temporário de dependências do SVGO está registrado em D016 |
 | Git | `main` acompanha `origin/main`. O trabalho das etapas 2.1 a 4.2 permanece nos commits locais |
 | GitHub | Na última verificação, o repositório estava privado e a [CI do commit `6af6d33`](https://github.com/joaopedro67-bit/Dona-Cristina/actions/runs/48914011194) passou |
-| Marca | PNG original intacto. Creme, vinho e tipografia editorial aplicados nos [componentes e estilos](docs/DESIGN-SYSTEM.md) |
+| Marca | Logo oficial no cabeçalho, com variantes WebP e PNG original intacto. Consulte os [componentes e estilos](docs/DESIGN-SYSTEM.md) |
 | Referências | Sete fichas com fontes. Acesso parcial a Receiteria e Receitas Globo, detalhado nos registros respectivos |
 | Aplicação e publicação | Home e 404 no build atual. As seis fichas piloto estão em `/previa-receitas/` no desenvolvimento. O lançamento depende da revisão do lote, do destino confirmado e de autorização expressa |
 

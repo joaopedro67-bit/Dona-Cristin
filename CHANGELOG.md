@@ -6,6 +6,8 @@
 - Páginas estáticas para publicações liberadas, com atalhos para ingredientes e preparo, retorno ao catálogo e capa responsiva quando disponível.
 - Metadados individuais e dados estruturados condicionados à origem e à elegibilidade da ficha.
 - Verificador de prévia ampliado para conferir o percurso e as âncoras das fichas publicadas.
+- Seis ilustrações dos pratos e referências de tempo e rendimento exibidas na prévia editorial, com a logo oficial no cabeçalho.
+- Sitemap estático com URLs canônicas, caminho base configurável e exclusão de fichas fora do índice.
 
 ## 4.1 — Catálogo estruturado — 12/12/2026
 

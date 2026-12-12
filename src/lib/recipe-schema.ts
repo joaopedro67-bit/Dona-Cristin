@@ -64,20 +64,48 @@ const step = z.strictObject({
 });
 
 const rights = z.strictObject({ name: text, reference: text });
-const photo = z.strictObject({
-  id: identifier,
-  src: z
-    .string()
-    .regex(
-      /^src\/assets\/receitas\/[a-z0-9]+(?:-[a-z0-9]+)*\.(?:avif|jpe?g|png|webp)$/u,
-    ),
-  width: z.int().positive(),
-  height: z.int().positive(),
-  alt: text,
-  credit: text,
-  license: rights,
-  role: z.enum(["principal", "preparo", "galeria"]),
+const timeRange = z
+  .tuple([minutes, minutes])
+  .refine(([min, max]) => min <= max, {
+    message: "O fim do intervalo deve ser igual ou maior que o início.",
+  });
+const estimate = z.strictObject({
+  prepMinutes: timeRange,
+  cookMinutes: timeRange,
+  totalMinutes: timeRange,
+  yield: text,
+  sources: z
+    .array(
+      z.strictObject({ title: text, url: z.url({ protocol: /^https$/u }) }),
+    )
+    .min(1),
 });
+
+const photo = z
+  .strictObject({
+    id: identifier,
+    src: z
+      .string()
+      .regex(
+        /^src\/(?:previews\/)?assets\/receitas\/[a-z0-9]+(?:-[a-z0-9]+)*\.(?:avif|jpe?g|png|webp)$/u,
+      ),
+    width: z.int().positive(),
+    height: z.int().positive(),
+    alt: text,
+    credit: text,
+    license: rights,
+    role: z.enum(["principal", "preparo", "galeria"]),
+    illustrative: z.boolean().optional(),
+  })
+  .refine(
+    ({ src, illustrative }) =>
+      src.startsWith("src/previews/") === Boolean(illustrative),
+    {
+      path: ["src"],
+      message:
+        "Guarde ilustrações na pasta de prévia e fotos verificadas nos ativos públicos.",
+    },
+  );
 
 const evidence = z.strictObject({ source: text, verifiedAt: date });
 const nutrition = evidence.extend({
@@ -144,6 +172,7 @@ export const recipeSchema = z
     review,
     subcategoryId: identifier.optional(),
     timeNote: text.optional(),
+    estimate: estimate.optional(),
     photos: z.array(photo).optional(),
     nutrition: nutrition.optional(),
     dietary: z.array(dietary).optional(),
