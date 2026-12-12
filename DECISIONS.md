@@ -22,5 +22,5 @@
 | D016 | Adotado em 1.1 | Ajuste temporário de `css-select` e `css-what` limitado ao SVGO 4.1.0 | Revisar ao atualizar Astro ou SVGO. Retirar o ajuste quando a cadeia padrão incluir a correção e passar na auditoria e na otimização de SVG. [Correções do css-what](https://github.com/fb55/css-what/releases/tag/v8.1.0). |
 | D017 | Aprovado no escopo | Iniciar 1.2, CI e hospedagem | Preparar e validar os workflows. A publicação do site tem autorização própria. |
 | D018 | Adotado em 1.2 | CI em `main`, publicação manual e ações fixadas por SHA completo | A CI usa permissão de leitura, valida a saída nos dois caminhos base e é obrigatória antes do build de publicação. Só o job de publicação tem permissão para gravar no Pages. |
-| D019 | Pendente | Criar o repositório GitHub | O proprietário informou que o repositório ainda não existe. O nome `dona-cristina` foi proposto. Confirmar conta, visibilidade e autenticação antes do primeiro push. |
+| D019 | Encerrado por D020 | Definir o repositório de destino | O proprietário criou o repositório e confirmou a visibilidade privada. |
 | D020 | Aprovado | Manter `joaopedro67-bit/Dona-Cristina` privado e enviar `main` após autenticação | O proprietário criou o repositório e confirmou o destino. Esta decisão resolve D019. O deploy e a próxima etapa continuam sujeitos a autorização expressa. |
