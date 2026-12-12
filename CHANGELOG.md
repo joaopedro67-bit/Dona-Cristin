@@ -1,5 +1,11 @@
 # Histórico de alterações
 
+## 0.2 — Aprovação do plano — 11/12/2026
+
+- Atualização da comparação técnica com validação de dados, formato editorial e critérios de migração.
+- Aprovação de Astro estático com TypeScript, do recorte móvel, do lote piloto de seis receitas e do roadmap.
+- Refinamento do roadmap para validar build local, CI e preparação editorial antes da publicação autorizada.
+
 ## 0.1 — Fundação do projeto — 11/12/2026
 
 - Incorporação do protocolo de continuidade, memória, histórico de decisões e regras de contribuição e segurança.

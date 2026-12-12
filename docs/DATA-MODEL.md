@@ -1,6 +1,6 @@
 # Proposta de modelo de dados de receitas
 
-A modelagem será revisada antes da implementação. Um esquema validará as entradas no build. Os campos exigidos para publicação podem permanecer pendentes em rascunhos.
+O plano técnico da etapa 0.2 adota uma ficha YAML por receita em coleção estática. O formato pode ser lido por outras ferramentas e acomoda ingredientes estruturados e instruções de preparo. A definição do esquema e dos vocabulários ocorre na etapa 4.1, com validação no build. Os campos exigidos para publicação podem permanecer pendentes em rascunhos locais.
 
 | Campo | Tipo ou estrutura | Regra proposta |
 | --- | --- | --- |
@@ -25,5 +25,5 @@ A modelagem será revisada antes da implementação. Um esquema validará as ent
 
 - Validar unicidade, relações, unidades do vocabulário culinário, integridade de referências e transições editoriais.
 - Preservar frações e medidas originais. Conversões de volume para massa exigem fator verificado para o ingrediente. Renderizar números conforme `pt-BR`.
-- Definir na fase 4 se a revisão e as evidências ficam no catálogo local ou em registro editorial privado. O build público exporta apenas os campos aprovados.
-- Excluir rascunhos e arquivados das páginas, sitemap e busca. Incluir JSON-LD quando elegível e refletir o conteúdo visível. Consulte [SEO](SEO.md) e [critérios editoriais](CONTENT-STRATEGY.md).
+- Manter rascunhos confidenciais e evidências de revisão fora de um repositório público. Versionar apenas arquivos e metadados com autorização de divulgação.
+- Usar somente registros com estado `publicado` para rotas, sitemap e busca. O estado `aprovado` indica que houve revisão editorial e que falta a liberação para publicar. Incluir JSON-LD quando elegível e refletir o conteúdo visível. Consulte [SEO](SEO.md) e [critérios editoriais](CONTENT-STRATEGY.md).

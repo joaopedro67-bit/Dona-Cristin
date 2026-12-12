@@ -1,19 +1,19 @@
-# Roadmap preliminar
+# Roadmap
 
-Aprovação do proprietário pendente. As dependências indicam pré-requisitos técnicos e editoriais. Cada nova etapa exige autorização expressa.
+O proprietário aprovou o plano na etapa 0.2. As dependências indicam pré-requisitos técnicos e editoriais. Cada nova etapa exige autorização expressa.
 
 | Etapa | Objetivo | Dependências | Critério de conclusão | Entregável |
 | --- | --- | --- | --- | --- |
 | **0.1 — Fundação e contexto** | Organizar memória, pesquisa e propostas | Solicitação do proprietário | Documentos completos, links conferidos e commit preparado | Fundação versionável |
 | **0.2 — Validar o plano** | Definir recorte inicial, arquitetura e sequência de entregas | 0.1 e autorização expressa | Alternativas e pendências revisadas, com registro das decisões aprovadas | Escopo inicial e decisões consolidadas |
-| **1.1 — Build local** | Criar a base estática e o padrão técnico | 0.2 e arquitetura aprovada | Instalação reproduzível, lint, formatação, tipos e build aprovados | Projeto mínimo, documentação de execução e lockfile |
-| **1.2 — CI e hospedagem** | Preparar a entrega ao GitHub Pages | 1.1, remoto real, termos atendidos e autorização de ativação | CI, HTTPS, 404, links e ativos sob o caminho base verificados | Workflows, artefato estático e guia de operação |
+| **1.1 — Build local** | Criar a base estática e o padrão técnico | 0.2 e arquitetura aprovada | Instalação reproduzível, lint, formatação, tipos e build local em raiz e subdiretório | Projeto mínimo, documentação de execução e lockfile |
+| **1.2 — CI e hospedagem** | Preparar a entrega ao GitHub Pages | 1.1, remoto real e termos atendidos | CI e artefato aprovados, com 404, links e ativos testados em prévia. Publicação e HTTPS são verificados após autorização | Workflows, artefato estático e guia de operação |
 | **2.1 — Exploração de marca** | Usar o original para explorar identidade e opções para celular | Análise do PNG e autorização sobre ativos | Alternativas legíveis e contraste medido para a revisão | Propostas de identidade e aplicações |
 | **2.2 — Design system** | Formalizar os elementos visuais selecionados | 2.1 e aprovação visual | Tokens e estados revistos em mobile, desktop e teclado | Tokens e componentes reutilizáveis |
-| **3.1 — Arquitetura da informação** | Mapear primeira navegação, seções e caminhos de descoberta | 0.2 e proposta de UX | Jornada e rótulos revisados em celular e desktop | Mapa de navegação e fluxos |
+| **3.1 — Arquitetura da informação** | Mapear primeira navegação, grupos editoriais e caminhos de descoberta | 0.2 e proposta de UX | Jornada, taxonomia inicial e rótulos revisados em celular e desktop | Mapa de navegação, taxonomia inicial e fluxos |
 | **3.2 — Página inicial** | Construir a página inicial e navegação | 1.1, 2.2 e 3.1 | Navegação responsiva e por teclado, sem links de produto vazios | Página inicial e layouts |
-| **4.1 — Catálogo estruturado** | Implementar validação e fluxo editorial | 1.1 e modelo de dados aprovado | IDs e slugs únicos, status editorial validado e rascunhos excluídos do build | Coleção, esquema e processo editorial |
-| **4.2 — Páginas de receita** | Publicar o catálogo inicial revisado | 4.1, 2.2 e autorização para publicar | Conteúdo, ativos, dados estruturados e experiência móvel validados em amostras | Páginas individuais e receitas originais aprovadas |
+| **4.1 — Catálogo estruturado** | Implementar validação e fluxo editorial | 1.1, 3.1 e modelo de dados aprovado | IDs e slugs únicos, status editorial validado e rascunhos excluídos da saída pública | Coleção, esquema e processo editorial |
+| **4.2 — Páginas de receita e lançamento** | Validar a navegação da home para as receitas e propor o lançamento editorial | 1.2, 3.2 e 4.1. Publicação exige autorização expressa | Todas as receitas piloto revisadas, links e experiência móvel validados. Após publicação autorizada, HTTPS e URLs conferidos | Páginas individuais e lote editorial apto à publicação |
 | **5.1 — Busca estática** | Escolher e integrar uma solução de pesquisa | 4.2 e corpus inicial | Relevância em português, índice restrito a conteúdo elegível e uso móvel verificados | Busca e relatório comparativo |
 | **5.2 — Categorias e filtros** | Organizar categorias e refinar resultados | 4.1, 4.2 e 5.1 | Combinações de filtros, estados vazios e navegação por teclado testados | Páginas de categorias e filtros |
 | **6.1 — Medidas e porções** | Apoiar conversões e ajuste de rendimento | 4.1 e regras culinárias validadas | Frações, arredondamento e medidas dependentes do ingrediente cobertos | Conversor e ajuste de porções |

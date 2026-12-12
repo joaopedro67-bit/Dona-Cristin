@@ -4,7 +4,7 @@ Itens propostos para triagem. Consulte o [roadmap](ROADMAP.md) para dependência
 
 | Fase candidata | Ideias ou pendências |
 | --- | --- |
-| 0–1 | Confirmar arquitetura, conta, repositório, visibilidade, licença do código e estratégia de publicação |
+| 1 | Confirmar conta, repositório, visibilidade e licença do código antes de ativar o destino remoto |
 | 2–3 | Paleta, tipografia, favicon, fotografia, componentes e navegação orientada a tarefas |
 | 4 | Catálogo editorial original com receitas econômicas e regionais brasileiras |
 | 5 | Categorias, subcategorias, busca em português e filtros por ingredientes, tempo e dificuldade |

@@ -1,6 +1,6 @@
 # Publicação e hospedagem
 
-Estratégia proposta com documentação oficial consultada em 11/12/2026. O destino e o momento da primeira publicação dependem de autorização.
+Estratégia aprovada na etapa 0.2, com documentação oficial consultada em 11/12/2026. O GitHub Pages é a primeira opção para o lançamento editorial gratuito. O destino real e a autorização para publicar serão definidos na etapa correspondente.
 
 ## GitHub Pages e caminho base
 
@@ -10,6 +10,12 @@ Estratégia proposta com documentação oficial consultada em 11/12/2026. O dest
 | Usuário ou organização | `https://<conta>.github.io/` | Repositório `<conta>.github.io` e base na raiz |
 
 Confirmar o destino real e a visibilidade antes de configurar publicação. O GitHub Free oferece Pages para repositórios públicos. O artefato será público e a visibilidade dos fontes deve ser decidida considerando arquivos, direitos e histórico. [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages). [Astro no Pages](https://docs.astro.build/en/guides/deploy/github/).
+
+## Sequência aprovada no roadmap
+
+- **1.1:** validar build e navegação local em raiz e sob prefixo de teste. A confirmação da conta e do repositório pode ocorrer depois do build local.
+- **1.2:** configurar CI quando houver destino real, validar o artefato e deixar o deploy pronto para acionamento autorizado. Verificar o caminho público e o HTTPS após uma publicação autorizada.
+- **4.2:** propor a primeira publicação editorial depois da revisão de design, conteúdo, direitos, privacidade e finalidade do serviço. Se o lançamento exigir uma operação comercial incompatível com o Pages, reavaliar a hospedagem antes de publicar.
 
 ## Workflow proposto
 

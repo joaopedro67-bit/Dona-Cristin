@@ -17,4 +17,4 @@ Esta etapa contém documentação de fundação. Para consultar os arquivos, abr
 | [Referências/](Referências/README.md) | Pesquisa de referências brasileiras e internacionais |
 | [Logo/](Logo/README.md) | Orientações para preservar e consultar o logotipo original local |
 
-A [proposta de arquitetura](docs/ARCHITECTURE.md) avalia Astro, TypeScript e coleções estáticas. A [estratégia de publicação](docs/DEPLOYMENT.md) depende da confirmação do repositório real e da autorização da fase correspondente.
+A [arquitetura aprovada](docs/ARCHITECTURE.md) usa Astro estático, TypeScript e coleções de conteúdo. A [estratégia de publicação](docs/DEPLOYMENT.md) depende da confirmação do repositório real e da autorização da fase correspondente.

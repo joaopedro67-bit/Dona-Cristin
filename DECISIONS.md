@@ -12,3 +12,8 @@
 | D006 | Proposta | Roadmap em fases 0 a 11, com autorização por etapa | Revisar recorte, dependências e critérios com o proprietário. |
 | D007 | Hipótese | Pagefind pode atender à busca inicial em português | Comparar relevância, indexação, filtros e tamanho do índice na fase 5. |
 | D008 | Pendente | Destino GitHub, autorização de publicação do original, licença do código e estratégia de monetização | Obter as definições no momento pertinente. Rever hospedagem se houver operação comercial incompatível. |
+| D009 | Aprovado no escopo | Iniciar a etapa 0.2 | O proprietário autorizou a revisão do plano. A aprovação da proposta e a autorização para implementar a 1.1 são decisões separadas. |
+| D010 | Aprovado | Astro estático com TypeScript | A comparação revisada, critérios de migração e escopo do build estão em [arquitetura](docs/ARCHITECTURE.md). |
+| D011 | Aprovado | Primeira entrega com home, navegação móvel e seis receitas editoriais gratuitas em três grupos | O lote piloto permite validar descoberta e preparo com uma carga editorial limitada. Consulte [produto](docs/PRODUCT.md). |
+| D012 | Aprovado | Roadmap com build local em 1.1, CI em 1.2, proposta de lançamento em 4.2 e busca e filtros na fase 5 | GitHub Pages é a primeira opção se o destino real, a visibilidade e a finalidade forem compatíveis. A autorização de cada etapa segue obrigatória. Consulte [roadmap](ROADMAP.md) e [hospedagem](docs/DEPLOYMENT.md). |
+| D013 | Adotado no plano técnico | npm com lockfile, fichas YAML para receitas e Markdown para textos editoriais | Os formatos mantêm os dados portáveis e suportam validação no build. A versão das ferramentas será fixada na implementação autorizada. |
