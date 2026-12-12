@@ -60,3 +60,4 @@ O [workflow de CI](.github/workflows/ci.yml) repete as verificações em GitHub 
 | [Logo/](Logo/README.md) | Orientações para preservar e consultar o logotipo original local |
 
 A [arquitetura aprovada](docs/ARCHITECTURE.md) usa Astro estático, TypeScript e coleções de conteúdo. A [estratégia de publicação](docs/DEPLOYMENT.md) depende da confirmação do repositório real e da autorização da fase correspondente.
+"# Dona-Cristin" 
